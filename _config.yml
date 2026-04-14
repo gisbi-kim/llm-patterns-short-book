@@ -26,10 +26,10 @@ html:
   use_repository_button: true
   use_edit_page_button: false
   home_page_in_navbar: true
-  baseurl: "https://gisbi-kim.github.io/llm-design-patterns-ebook/"
+  baseurl: "https://gisbi-kim.github.io/llm-patterns-short-book/"
 
 repository:
-  url: "https://github.com/gisbi-kim/llm-design-patterns-ebook"
+  url: "https://github.com/gisbi-kim/llm-patterns-short-book"
   branch: main
 
 sphinx:
