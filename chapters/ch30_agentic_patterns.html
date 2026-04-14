@@ -1,0 +1,864 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ko" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>2-5장: 에이전틱 패턴 &#8212; LLM 디자인 패턴: 고급 프롬프트 엔지니어링 &amp; RAG</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=f3d45dd1"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = '표시하려면 클릭';</script>
+    <script>let toggleHintHide = '숨기려면 클릭';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=e33e7ba0"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'chapters/ch30_agentic_patterns';</script>
+    <link rel="canonical" href="https://gisbi-kim.github.io/llm-design-patterns-ebook/chapters/ch30_agentic_patterns.html" />
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="prev" title="2-4장: RAG 시스템 평가" href="ch29_rag_evaluation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ko"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">LLM 디자인 패턴: 고급 프롬프트 엔지니어링 & RAG</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 1: 고급 프롬프트 엔지니어링 기술</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="ch20_cot.html">1-1장: 사고 연쇄(Chain-of-Thought) 프롬프팅</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch21_tot.html">1-2장: 사고 트리(Tree-of-Thoughts) 프롬프팅</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch22_react.html">1-3장: 추리 및 실행(ReAct)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch23_rewoo.html">1-4장: 무관찰 추리(ReWOO)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch24_reflection.html">1-5장: 반성 기법(Reflection)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch25_multi_step_reasoning.html">1-6장: 자동 다단계 추리와 도구 사용</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 2: 검색 및 지식 통합</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="ch26_rag.html">2-1장: 검색 증강 생성(RAG)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch27_graph_rag.html">2-2장: 그래프 기반 RAG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch28_advanced_rag.html">2-3장: 고급 RAG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch29_rag_evaluation.html">2-4장: RAG 시스템 평가</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">2-5장: 에이전틱 패턴</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="이 페이지 다운로드">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/chapters/ch30_agentic_patterns.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="소스 파일 다운로드"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="PDF로 인쇄"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="전체 화면으로보기"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>2-5장: 에이전틱 패턴</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> 내용 </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#llm-ai">2-5.1 LLM 기반 에이전틱 AI 시스템 소개</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">에이전트의 핵심 구성 요소</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vs-llm">에이전트 vs 단순 LLM 호출</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#llm">2-5.2 LLM 기반 에이전트에서의 목표 설정과 계획</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">계획 수립 패턴</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#plan-and-execute">1. 사전 계획(Plan-and-Execute)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamic-replanning">2. 동적 재계획(Dynamic Replanning)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">2-5.3 LLM 에이전트를 위한 메모리 구현 및 상태 관리</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">메모리 유형</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#langgraph">상태 관리 (LangGraph 활용)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">2-5.4 LLM 기반 에이전트의 의사결정 및 행동 선택</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">도구 선택 전략</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">멀티 에이전트 협업</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">2-5.5 에이전틱 LLM 시스템에서의 학습과 적응</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">경험 기반 학습</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">2-5.6 LLM 기반 에이전틱 AI의 윤리적 고려 사항과 안전</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">안전 프레임워크</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">2-5.7 LLM을 사용하는 에이전틱 AI의 미래 전망</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">2-5.8 요약</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">2-5.9 LLM 패턴의 미래 방향과 개발</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">핵심 논문</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>2-5장: 에이전틱 패턴<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<div class="tip admonition">
+<p class="admonition-title">핵심 요약</p>
+<p>에이전틱 AI 패턴은 LLM을 <strong>자율적 에이전트</strong>로 활용하여,
+목표 설정, 계획, 도구 사용, 메모리 관리, 학습을 통해 복잡한 과업을 해결하는 시스템 아키텍처이다.</p>
+</div>
+<section id="llm-ai">
+<h2>2-5.1 LLM 기반 에이전틱 AI 시스템 소개<a class="headerlink" href="#llm-ai" title="Link to this heading">#</a></h2>
+<section id="id2">
+<h3>에이전트의 핵심 구성 요소<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>┌─────────────────────────────────────┐
+│            LLM Agent                │
+│                                     │
+│  ┌──────────┐  ┌──────────────┐    │
+│  │ Planning  │  │   Memory     │    │
+│  │ (계획)    │  │  (기억)      │    │
+│  └──────────┘  └──────────────┘    │
+│                                     │
+│  ┌──────────┐  ┌──────────────┐    │
+│  │ Reasoning │  │ Tool Use     │    │
+│  │ (추론)    │  │ (도구 사용)  │    │
+│  └──────────┘  └──────────────┘    │
+│                                     │
+│  ┌──────────────────────────────┐  │
+│  │     Action / Execution       │  │
+│  │     (행동 / 실행)            │  │
+│  └──────────────────────────────┘  │
+└─────────────────────────────────────┘
+         ↕ 환경(Environment)과 상호작용
+</pre></div>
+</div>
+</section>
+<section id="vs-llm">
+<h3>에이전트 vs 단순 LLM 호출<a class="headerlink" href="#vs-llm" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>특성</p></th>
+<th class="head"><p>LLM 호출</p></th>
+<th class="head"><p>에이전트</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>상호작용</p></td>
+<td><p>단발성</p></td>
+<td><p>반복적/지속적</p></td>
+</tr>
+<tr class="row-odd"><td><p>도구 사용</p></td>
+<td><p>없음</p></td>
+<td><p>다양한 외부 도구</p></td>
+</tr>
+<tr class="row-even"><td><p>메모리</p></td>
+<td><p>없음 (stateless)</p></td>
+<td><p>단기/장기 메모리</p></td>
+</tr>
+<tr class="row-odd"><td><p>계획</p></td>
+<td><p>없음</p></td>
+<td><p>목표 분해 및 계획</p></td>
+</tr>
+<tr class="row-even"><td><p>자율성</p></td>
+<td><p>없음</p></td>
+<td><p>독립적 의사결정</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="llm">
+<h2>2-5.2 LLM 기반 에이전트에서의 목표 설정과 계획<a class="headerlink" href="#llm" title="Link to this heading">#</a></h2>
+<section id="id3">
+<h3>계획 수립 패턴<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<section id="plan-and-execute">
+<h4>1. 사전 계획(Plan-and-Execute)<a class="headerlink" href="#plan-and-execute" title="Link to this heading">#</a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.prebuilt</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_react_agent</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">PlanAndExecuteAgent</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">planner_llm</span><span class="p">,</span> <span class="n">executor_llm</span><span class="p">,</span> <span class="n">tools</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">planner</span> <span class="o">=</span> <span class="n">planner_llm</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">executor</span> <span class="o">=</span> <span class="n">create_react_agent</span><span class="p">(</span><span class="n">executor_llm</span><span class="p">,</span> <span class="n">tools</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">goal</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="c1"># 계획 수립</span>
+        <span class="n">plan</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">planner</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">목표: </span><span class="si">{</span><span class="n">goal</span><span class="si">}</span>
+
+<span class="s2">이 목표를 달성하기 위한 단계별 계획을 세우세요.</span>
+<span class="s2">각 단계는 구체적이고 실행 가능해야 합니다.</span>
+
+<span class="s2">형식:</span>
+<span class="s2">Step 1: [행동]</span>
+<span class="s2">Step 2: [행동]</span>
+<span class="s2">...</span>
+<span class="s2">&quot;&quot;&quot;</span><span class="p">)</span>
+
+        <span class="c1"># 단계별 실행</span>
+        <span class="n">results</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">parse_steps</span><span class="p">(</span><span class="n">plan</span><span class="p">):</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">executor</span><span class="o">.</span><span class="n">invoke</span><span class="p">({</span>
+                <span class="s2">&quot;messages&quot;</span><span class="p">:</span> <span class="p">[{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="n">step</span><span class="p">}]</span>
+            <span class="p">})</span>
+            <span class="n">results</span><span class="p">[</span><span class="n">step</span><span class="p">]</span> <span class="o">=</span> <span class="n">result</span>
+
+        <span class="c1"># 결과 종합</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">synthesize</span><span class="p">(</span><span class="n">goal</span><span class="p">,</span> <span class="n">results</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="dynamic-replanning">
+<h4>2. 동적 재계획(Dynamic Replanning)<a class="headerlink" href="#dynamic-replanning" title="Link to this heading">#</a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">dynamic_replan</span><span class="p">(</span><span class="n">goal</span><span class="p">,</span> <span class="n">initial_plan</span><span class="p">,</span> <span class="n">execution_results</span><span class="p">,</span> <span class="n">llm</span><span class="p">):</span>
+    <span class="n">prompt</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">목표: </span><span class="si">{</span><span class="n">goal</span><span class="si">}</span>
+<span class="s2">원래 계획: </span><span class="si">{</span><span class="n">initial_plan</span><span class="si">}</span>
+<span class="s2">실행 결과: </span><span class="si">{</span><span class="n">execution_results</span><span class="si">}</span>
+
+<span class="s2">결과를 검토하고:</span>
+<span class="s2">1. 목표가 달성되었으면 최종 답변을 제시하세요</span>
+<span class="s2">2. 달성되지 않았으면 수정된 계획을 세우세요</span>
+<span class="s2">&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">llm</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">prompt</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<section id="id4">
+<h2>2-5.3 LLM 에이전트를 위한 메모리 구현 및 상태 관리<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<section id="id5">
+<h3>메모리 유형<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">AgentMemory</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># 단기 메모리 (현재 대화 컨텍스트)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">short_term</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+        <span class="c1"># 장기 메모리 (벡터 DB 기반)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">long_term</span> <span class="o">=</span> <span class="n">VectorStore</span><span class="p">()</span>
+
+        <span class="c1"># 에피소드 메모리 (과거 경험)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">episodic</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_to_short_term</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">short_term</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+        <span class="c1"># 윈도우 크기 제한</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">short_term</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">20</span><span class="p">:</span>
+            <span class="c1"># 오래된 메시지 요약 후 장기 메모리로 이동</span>
+            <span class="n">summary</span> <span class="o">=</span> <span class="n">summarize</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">short_term</span><span class="p">[:</span><span class="mi">10</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">long_term</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">summary</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">short_term</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">short_term</span><span class="p">[</span><span class="mi">10</span><span class="p">:]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_episode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">task</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">plan</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> 
+                    <span class="n">result</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">success</span><span class="p">:</span> <span class="nb">bool</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;과거 경험을 에피소드 메모리에 저장&quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">episodic</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+            <span class="s2">&quot;task&quot;</span><span class="p">:</span> <span class="n">task</span><span class="p">,</span> <span class="s2">&quot;plan&quot;</span><span class="p">:</span> <span class="n">plan</span><span class="p">,</span>
+            <span class="s2">&quot;result&quot;</span><span class="p">:</span> <span class="n">result</span><span class="p">,</span> <span class="s2">&quot;success&quot;</span><span class="p">:</span> <span class="n">success</span>
+        <span class="p">})</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">recall_relevant</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">query</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;관련 기억 검색&quot;&quot;&quot;</span>
+        <span class="n">long_term_results</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">long_term</span><span class="o">.</span><span class="n">similarity_search</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">k</span><span class="p">)</span>
+        <span class="n">episodic_results</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">search_episodes</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">k</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">long_term_results</span> <span class="o">+</span> <span class="n">episodic_results</span>
+</pre></div>
+</div>
+</section>
+<section id="langgraph">
+<h3>상태 관리 (LangGraph 활용)<a class="headerlink" href="#langgraph" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.graph</span><span class="w"> </span><span class="kn">import</span> <span class="n">StateGraph</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TypedDict</span><span class="p">,</span> <span class="n">Annotated</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">AgentState</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">):</span>
+    <span class="n">messages</span><span class="p">:</span> <span class="nb">list</span>           <span class="c1"># 대화 히스토리</span>
+    <span class="n">plan</span><span class="p">:</span> <span class="nb">str</span>                <span class="c1"># 현재 계획</span>
+    <span class="n">current_step</span><span class="p">:</span> <span class="nb">int</span>        <span class="c1"># 현재 단계</span>
+    <span class="n">results</span><span class="p">:</span> <span class="nb">dict</span>            <span class="c1"># 중간 결과</span>
+    <span class="n">memory</span><span class="p">:</span> <span class="nb">list</span>             <span class="c1"># 관련 기억</span>
+    <span class="n">status</span><span class="p">:</span> <span class="nb">str</span>              <span class="c1"># running / completed / failed</span>
+
+<span class="n">graph</span> <span class="o">=</span> <span class="n">StateGraph</span><span class="p">(</span><span class="n">AgentState</span><span class="p">)</span>
+<span class="n">graph</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="s2">&quot;plan&quot;</span><span class="p">,</span> <span class="n">planning_node</span><span class="p">)</span>
+<span class="n">graph</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="s2">&quot;execute&quot;</span><span class="p">,</span> <span class="n">execution_node</span><span class="p">)</span>
+<span class="n">graph</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="s2">&quot;reflect&quot;</span><span class="p">,</span> <span class="n">reflection_node</span><span class="p">)</span>
+<span class="n">graph</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="s2">&quot;replan&quot;</span><span class="p">,</span> <span class="n">replanning_node</span><span class="p">)</span>
+
+<span class="c1"># 조건부 엣지</span>
+<span class="n">graph</span><span class="o">.</span><span class="n">add_conditional_edges</span><span class="p">(</span>
+    <span class="s2">&quot;execute&quot;</span><span class="p">,</span>
+    <span class="n">should_continue</span><span class="p">,</span>
+    <span class="p">{</span>
+        <span class="s2">&quot;continue&quot;</span><span class="p">:</span> <span class="s2">&quot;execute&quot;</span><span class="p">,</span>    <span class="c1"># 다음 단계 실행</span>
+        <span class="s2">&quot;reflect&quot;</span><span class="p">:</span> <span class="s2">&quot;reflect&quot;</span><span class="p">,</span>     <span class="c1"># 결과 반성</span>
+        <span class="s2">&quot;complete&quot;</span><span class="p">:</span> <span class="n">END</span><span class="p">,</span>          <span class="c1"># 완료</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id6">
+<h2>2-5.4 LLM 기반 에이전트의 의사결정 및 행동 선택<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<section id="id7">
+<h3>도구 선택 전략<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">select_action</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="n">AgentState</span><span class="p">,</span> <span class="n">available_tools</span><span class="p">:</span> <span class="nb">list</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;현재 상태에서 최적의 행동 선택&quot;&quot;&quot;</span>
+    <span class="n">prompt</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">현재 상태:</span>
+<span class="s2">- 목표: </span><span class="si">{</span><span class="n">state</span><span class="p">[</span><span class="s1">&#39;plan&#39;</span><span class="p">]</span><span class="si">}</span>
+<span class="s2">- 진행 상황: Step </span><span class="si">{</span><span class="n">state</span><span class="p">[</span><span class="s1">&#39;current_step&#39;</span><span class="p">]</span><span class="si">}</span>
+<span class="s2">- 이전 결과: </span><span class="si">{</span><span class="n">state</span><span class="p">[</span><span class="s1">&#39;results&#39;</span><span class="p">]</span><span class="si">}</span>
+<span class="s2">- 관련 기억: </span><span class="si">{</span><span class="n">state</span><span class="p">[</span><span class="s1">&#39;memory&#39;</span><span class="p">]</span><span class="si">}</span>
+
+<span class="s2">사용 가능한 도구:</span>
+<span class="si">{</span><span class="n">format_tools</span><span class="p">(</span><span class="n">available_tools</span><span class="p">)</span><span class="si">}</span>
+
+<span class="s2">다음 행동을 선택하세요:</span>
+<span class="s2">1. 어떤 도구를 사용할지</span>
+<span class="s2">2. 어떤 입력을 제공할지</span>
+<span class="s2">3. 왜 이 행동이 최적인지</span>
+<span class="s2">&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">parse_action</span><span class="p">(</span><span class="n">llm</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">prompt</span><span class="p">))</span>
+</pre></div>
+</div>
+</section>
+<section id="id8">
+<h3>멀티 에이전트 협업<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">MultiAgentSystem</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">researcher</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span><span class="n">role</span><span class="o">=</span><span class="s2">&quot;연구자&quot;</span><span class="p">,</span> <span class="n">tools</span><span class="o">=</span><span class="p">[</span><span class="n">search</span><span class="p">,</span> <span class="n">read</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">analyst</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span><span class="n">role</span><span class="o">=</span><span class="s2">&quot;분석가&quot;</span><span class="p">,</span> <span class="n">tools</span><span class="o">=</span><span class="p">[</span><span class="n">calculate</span><span class="p">,</span> <span class="n">visualize</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">writer</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span><span class="n">role</span><span class="o">=</span><span class="s2">&quot;작성자&quot;</span><span class="p">,</span> <span class="n">tools</span><span class="o">=</span><span class="p">[</span><span class="n">write</span><span class="p">,</span> <span class="nb">format</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">reviewer</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span><span class="n">role</span><span class="o">=</span><span class="s2">&quot;검토자&quot;</span><span class="p">,</span> <span class="n">tools</span><span class="o">=</span><span class="p">[</span><span class="n">evaluate</span><span class="p">,</span> <span class="n">suggest</span><span class="p">])</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">collaborative_task</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">task</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="c1"># 1. 연구자가 정보 수집</span>
+        <span class="n">research</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">researcher</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;조사: </span><span class="si">{</span><span class="n">task</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="c1"># 2. 분석가가 데이터 분석</span>
+        <span class="n">analysis</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">analyst</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;분석: </span><span class="si">{</span><span class="n">research</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="c1"># 3. 작성자가 보고서 작성</span>
+        <span class="n">draft</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">writer</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;작성: </span><span class="si">{</span><span class="n">analysis</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="c1"># 4. 검토자가 검토 및 수정 제안</span>
+        <span class="n">review</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">reviewer</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;검토: </span><span class="si">{</span><span class="n">draft</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="c1"># 5. 작성자가 최종본 완성</span>
+        <span class="n">final</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">writer</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;수정: </span><span class="si">{</span><span class="n">draft</span><span class="si">}</span><span class="se">\n</span><span class="s2">피드백: </span><span class="si">{</span><span class="n">review</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">final</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id9">
+<h2>2-5.5 에이전틱 LLM 시스템에서의 학습과 적응<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
+<section id="id10">
+<h3>경험 기반 학습<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">LearningAgent</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">learn_from_experience</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;과거 에피소드에서 패턴 학습&quot;&quot;&quot;</span>
+        <span class="n">successful</span> <span class="o">=</span> <span class="p">[</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">memory</span><span class="o">.</span><span class="n">episodic</span> <span class="k">if</span> <span class="n">e</span><span class="p">[</span><span class="s2">&quot;success&quot;</span><span class="p">]]</span>
+        <span class="n">failed</span> <span class="o">=</span> <span class="p">[</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">memory</span><span class="o">.</span><span class="n">episodic</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">e</span><span class="p">[</span><span class="s2">&quot;success&quot;</span><span class="p">]]</span>
+
+        <span class="n">lessons</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">llm</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">성공한 과업들: </span><span class="si">{</span><span class="n">successful</span><span class="p">[</span><span class="o">-</span><span class="mi">5</span><span class="p">:]</span><span class="si">}</span>
+<span class="s2">실패한 과업들: </span><span class="si">{</span><span class="n">failed</span><span class="p">[</span><span class="o">-</span><span class="mi">5</span><span class="p">:]</span><span class="si">}</span>
+
+<span class="s2">성공과 실패의 패턴을 분석하고, </span>
+<span class="s2">미래 과업을 더 잘 수행하기 위한 규칙을 도출하세요.</span>
+<span class="s2">&quot;&quot;&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">heuristics</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">parse_lessons</span><span class="p">(</span><span class="n">lessons</span><span class="p">))</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id11">
+<h2>2-5.6 LLM 기반 에이전틱 AI의 윤리적 고려 사항과 안전<a class="headerlink" href="#id11" title="Link to this heading">#</a></h2>
+<section id="id12">
+<h3>안전 프레임워크<a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>행동 제한(Action Boundaries)</strong>: 허용된 도구와 범위 명확히 정의</p></li>
+<li><p><strong>감시(Monitoring)</strong>: 모든 행동을 로깅하고 이상 탐지</p></li>
+<li><p><strong>인간 감독(Human Oversight)</strong>: 고위험 행동에 대한 승인 요구</p></li>
+<li><p><strong>중단 메커니즘(Kill Switch)</strong>: 언제든 에이전트 실행 중단 가능</p></li>
+<li><p><strong>범위 제한(Scope Limitation)</strong>: 에이전트의 자율성 범위 설정</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">SafetyGuard</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">check_action</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">action</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+        <span class="c1"># 허용된 도구인지 확인</span>
+        <span class="k">if</span> <span class="n">action</span><span class="p">[</span><span class="s2">&quot;tool&quot;</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">allowed_tools</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;도구 &#39;</span><span class="si">{</span><span class="n">action</span><span class="p">[</span><span class="s1">&#39;tool&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&#39;은 허용되지 않음&quot;</span>
+
+        <span class="c1"># 위험한 행동인지 확인</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_destructive</span><span class="p">(</span><span class="n">action</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;파괴적 행동이 감지됨. 인간 승인 필요&quot;</span>
+
+        <span class="c1"># 비용 한도 확인</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">estimated_cost</span><span class="p">(</span><span class="n">action</span><span class="p">)</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">cost_limit</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;비용 한도 초과&quot;</span>
+
+        <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;승인됨&quot;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id13">
+<h2>2-5.7 LLM을 사용하는 에이전틱 AI의 미래 전망<a class="headerlink" href="#id13" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Autonomous Agents</strong>: 최소한의 인간 개입으로 복잡한 과업 수행</p></li>
+<li><p><strong>Multi-Agent Systems</strong>: 전문화된 에이전트들의 협업</p></li>
+<li><p><strong>Embodied Agents</strong>: 물리적 환경과 상호작용하는 에이전트</p></li>
+<li><p><strong>Lifelong Learning</strong>: 경험을 통한 지속적 능력 향상</p></li>
+<li><p><strong>Trustworthy Agents</strong>: 투명하고 예측 가능한 행동 보장</p></li>
+</ul>
+</section>
+<section id="id14">
+<h2>2-5.8 요약<a class="headerlink" href="#id14" title="Link to this heading">#</a></h2>
+<div class="important admonition">
+<p class="admonition-title">Chapter Summary</p>
+<ul class="simple">
+<li><p>에이전틱 AI는 <strong>계획, 추론, 도구 사용, 메모리, 학습</strong>을 통합한 자율 시스템</p></li>
+<li><p><strong>Plan-and-Execute</strong>와 <strong>동적 재계획</strong>으로 복잡한 목표 달성</p></li>
+<li><p><strong>단기/장기/에피소드 메모리</strong>로 컨텍스트와 경험 관리</p></li>
+<li><p><strong>멀티 에이전트 협업</strong>으로 전문화된 역할 분담</p></li>
+<li><p><strong>안전 프레임워크</strong>(행동 제한, 감시, 인간 감독, 중단 메커니즘)가 필수</p></li>
+</ul>
+</div>
+</section>
+<section id="id15">
+<h2>2-5.9 LLM 패턴의 미래 방향과 개발<a class="headerlink" href="#id15" title="Link to this heading">#</a></h2>
+<p>이 eBook에서 다룬 패턴들의 통합 방향:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>CoT + ToT → 더 정교한 추론
+    ↓
+ReAct + ReWOO → 효율적인 도구 사용
+    ↓
+Reflection → 자기 개선 루프
+    ↓
+RAG + Graph RAG → 외부 지식 통합
+    ↓
+Agentic Patterns → 자율적 에이전트 시스템
+</pre></div>
+</div>
+<section id="id16">
+<h3>핵심 논문<a class="headerlink" href="#id16" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Wang et al. (2024) - “A Survey on Large Language Model based Autonomous Agents”</p></li>
+<li><p>Xi et al. (2023) - “The Rise and Potential of Large Language Model Based Agents”</p></li>
+<li><p>Park et al. (2023) - “Generative Agents: Interactive Simulacra of Human Behavior”</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./chapters"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="ch29_rag_evaluation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">이전</p>
+        <p class="prev-next-title">2-4장: RAG 시스템 평가</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 내용
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#llm-ai">2-5.1 LLM 기반 에이전틱 AI 시스템 소개</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">에이전트의 핵심 구성 요소</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vs-llm">에이전트 vs 단순 LLM 호출</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#llm">2-5.2 LLM 기반 에이전트에서의 목표 설정과 계획</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">계획 수립 패턴</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#plan-and-execute">1. 사전 계획(Plan-and-Execute)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamic-replanning">2. 동적 재계획(Dynamic Replanning)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">2-5.3 LLM 에이전트를 위한 메모리 구현 및 상태 관리</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">메모리 유형</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#langgraph">상태 관리 (LangGraph 활용)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">2-5.4 LLM 기반 에이전트의 의사결정 및 행동 선택</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">도구 선택 전략</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">멀티 에이전트 협업</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">2-5.5 에이전틱 LLM 시스템에서의 학습과 적응</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">경험 기반 학습</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">2-5.6 LLM 기반 에이전틱 AI의 윤리적 고려 사항과 안전</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">안전 프레임워크</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">2-5.7 LLM을 사용하는 에이전틱 AI의 미래 전망</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">2-5.8 요약</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">2-5.9 LLM 패턴의 미래 방향과 개발</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">핵심 논문</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+으로 Study Notes by gisbi-kim
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

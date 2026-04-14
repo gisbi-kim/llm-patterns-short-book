@@ -1,0 +1,811 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ko" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>1-1장: 사고 연쇄(Chain-of-Thought) 프롬프팅 &#8212; LLM 디자인 패턴: 고급 프롬프트 엔지니어링 &amp; RAG</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=f3d45dd1"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = '표시하려면 클릭';</script>
+    <script>let toggleHintHide = '숨기려면 클릭';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=e33e7ba0"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'chapters/ch20_cot';</script>
+    <link rel="canonical" href="https://gisbi-kim.github.io/llm-design-patterns-ebook/chapters/ch20_cot.html" />
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="1-2장: 사고 트리(Tree-of-Thoughts) 프롬프팅" href="ch21_tot.html" />
+    <link rel="prev" title="LLM 디자인 패턴: 고급 프롬프트 엔지니어링 &amp; RAG" href="../intro.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ko"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">LLM 디자인 패턴: 고급 프롬프트 엔지니어링 & RAG</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 1: 고급 프롬프트 엔지니어링 기술</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">1-1장: 사고 연쇄(Chain-of-Thought) 프롬프팅</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch21_tot.html">1-2장: 사고 트리(Tree-of-Thoughts) 프롬프팅</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch22_react.html">1-3장: 추리 및 실행(ReAct)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch23_rewoo.html">1-4장: 무관찰 추리(ReWOO)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch24_reflection.html">1-5장: 반성 기법(Reflection)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch25_multi_step_reasoning.html">1-6장: 자동 다단계 추리와 도구 사용</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 2: 검색 및 지식 통합</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="ch26_rag.html">2-1장: 검색 증강 생성(RAG)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch27_graph_rag.html">2-2장: 그래프 기반 RAG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch28_advanced_rag.html">2-3장: 고급 RAG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch29_rag_evaluation.html">2-4장: RAG 시스템 평가</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch30_agentic_patterns.html">2-5장: 에이전틱 패턴</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="이 페이지 다운로드">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/chapters/ch20_cot.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="소스 파일 다운로드"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="PDF로 인쇄"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="전체 화면으로보기"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>1-1장: 사고 연쇄(Chain-of-Thought) 프롬프팅</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> 내용 </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cot">1-1.1 효과적인 CoT 프롬프트 디자인</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">CoT란 무엇인가?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zero-shot-cot-vs-few-shot-cot">Zero-shot CoT vs Few-shot CoT</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">효과적인 CoT 프롬프트의 원칙</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">1-1.2 문제 해결을 위한 CoT 프롬프팅 사용</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">적용 가능한 문제 유형</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">실전 예시: 다단계 수학 문제</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">1-1.3 CoT 프롬프팅을 다른 기법과 결합하기</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#self-consistency">Self-Consistency (자기 일관성)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cot-few-shot-role-prompting">CoT + Few-shot + Role Prompting</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">1-1.4 CoT 프롬프팅 출력을 평가하기</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">평가 차원</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">평가 지표</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">1-1.5 CoT 프롬프팅의 한계</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">주요 한계점</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">해결 방향</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">1-1.6 미래 방향</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">1-1.7 요약</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">핵심 논문</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="chain-of-thought">
+<h1>1-1장: 사고 연쇄(Chain-of-Thought) 프롬프팅<a class="headerlink" href="#chain-of-thought" title="Link to this heading">#</a></h1>
+<div class="tip admonition">
+<p class="admonition-title">핵심 요약</p>
+<p>Chain-of-Thought(CoT) 프롬프팅은 LLM에게 <strong>중간 추론 단계를 명시적으로 생성</strong>하도록 유도하여,
+복잡한 문제 해결 능력을 비약적으로 향상시키는 기법이다.</p>
+</div>
+<section id="cot">
+<h2>1-1.1 효과적인 CoT 프롬프트 디자인<a class="headerlink" href="#cot" title="Link to this heading">#</a></h2>
+<section id="id1">
+<h3>CoT란 무엇인가?<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<p>CoT 프롬프팅은 Wei et al. (2022)이 제안한 기법으로, LLM이 최종 답변에 도달하기 전에
+**단계별 추론 과정(reasoning steps)**을 생성하도록 유도한다.</p>
+<div class="math notranslate nohighlight">
+\[
+P(\text{answer} | \text{question}) \rightarrow P(\text{step}_1, \text{step}_2, \ldots, \text{step}_n, \text{answer} | \text{question})
+\]</div>
+</section>
+<section id="zero-shot-cot-vs-few-shot-cot">
+<h3>Zero-shot CoT vs Few-shot CoT<a class="headerlink" href="#zero-shot-cot-vs-few-shot-cot" title="Link to this heading">#</a></h3>
+<p><strong>Zero-shot CoT</strong>: 단순히 “단계별로 생각해보자(Let’s think step by step)”를 추가</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">prompt</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">Q: 한 가게에서 사과 5개를 샀고, 각 사과는 800원입니다.</span>
+<span class="s2">   그리고 배 3개를 샀는데, 각 배는 1200원입니다.</span>
+<span class="s2">   총 얼마를 지불했나요?</span>
+
+<span class="s2">A: 단계별로 생각해봅시다.</span>
+<span class="s2">&quot;&quot;&quot;</span>
+</pre></div>
+</div>
+<p><strong>Few-shot CoT</strong>: 추론 과정이 포함된 예시를 함께 제공</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">prompt</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">Q: 연필 3자루를 500원에 샀고, 지우개 2개를 300원에 샀습니다. 총 비용은?</span>
+<span class="s2">A: 연필 비용 = 3 × 500 = 1500원</span>
+<span class="s2">   지우개 비용 = 2 × 300 = 600원</span>
+<span class="s2">   총 비용 = 1500 + 600 = 2100원</span>
+<span class="s2">   답: 2100원</span>
+
+<span class="s2">Q: 한 가게에서 사과 5개를 샀고, 각 사과는 800원입니다.</span>
+<span class="s2">   그리고 배 3개를 샀는데, 각 배는 1200원입니다.</span>
+<span class="s2">   총 얼마를 지불했나요?</span>
+<span class="s2">A:</span>
+<span class="s2">&quot;&quot;&quot;</span>
+</pre></div>
+</div>
+</section>
+<section id="id2">
+<h3>효과적인 CoT 프롬프트의 원칙<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>분해 가능성(Decomposability)</strong>: 문제를 논리적 하위 단계로 나눌 수 있어야 함</p></li>
+<li><p><strong>명시성(Explicitness)</strong>: 각 단계의 추론 근거를 명확히 서술</p></li>
+<li><p><strong>일관성(Consistency)</strong>: 예시 간 추론 스타일의 통일</p></li>
+<li><p><strong>점진성(Gradualism)</strong>: 작은 단계에서 큰 단계로 점진적 확장</p></li>
+</ol>
+<div class="note admonition">
+<p class="admonition-title">연구자 팁</p>
+<p>CoT는 <strong>모델 크기가 클수록</strong> 효과가 두드러진다.
+일반적으로 100B+ 파라미터 모델에서 가장 큰 성능 향상을 보인다 (emergent ability).
+소형 모델에서는 오히려 성능이 떨어질 수 있다.</p>
+</div>
+</section>
+</section>
+<section id="id3">
+<h2>1-1.2 문제 해결을 위한 CoT 프롬프팅 사용<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<section id="id4">
+<h3>적용 가능한 문제 유형<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>문제 유형</p></th>
+<th class="head"><p>CoT 효과</p></th>
+<th class="head"><p>예시</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>산술 추론</p></td>
+<td><p>매우 높음</p></td>
+<td><p>GSM8K, MATH</p></td>
+</tr>
+<tr class="row-odd"><td><p>상식 추론</p></td>
+<td><p>높음</p></td>
+<td><p>CommonsenseQA</p></td>
+</tr>
+<tr class="row-even"><td><p>기호 추론</p></td>
+<td><p>높음</p></td>
+<td><p>Last Letter Concatenation</p></td>
+</tr>
+<tr class="row-odd"><td><p>논리 추론</p></td>
+<td><p>중간~높음</p></td>
+<td><p>연역/귀납 문제</p></td>
+</tr>
+<tr class="row-even"><td><p>코드 생성</p></td>
+<td><p>중간</p></td>
+<td><p>알고리즘 문제 분해</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id5">
+<h3>실전 예시: 다단계 수학 문제<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">openai</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenAI</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">OpenAI</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">solve_with_cot</span><span class="p">(</span><span class="n">question</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">completions</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+        <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4&quot;</span><span class="p">,</span>
+        <span class="n">messages</span><span class="o">=</span><span class="p">[</span>
+            <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;system&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="s2">&quot;복잡한 문제를 단계별로 풀어주세요. &quot;</span>
+                                          <span class="s2">&quot;각 단계에서 중간 결과를 명시하세요.&quot;</span><span class="p">},</span>
+            <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="n">question</span><span class="p">}</span>
+        <span class="p">],</span>
+        <span class="n">temperature</span><span class="o">=</span><span class="mi">0</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">response</span><span class="o">.</span><span class="n">choices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">message</span><span class="o">.</span><span class="n">content</span>
+
+<span class="c1"># 예시</span>
+<span class="n">question</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">어떤 공장에서 하루에 제품 A를 120개, 제품 B를 80개 생산합니다.</span>
+<span class="s2">제품 A의 불량률은 5%, 제품 B의 불량률은 3%입니다.</span>
+<span class="s2">하루에 생산되는 전체 불량품 수와 전체 불량률을 구하세요.</span>
+<span class="s2">&quot;&quot;&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">solve_with_cot</span><span class="p">(</span><span class="n">question</span><span class="p">))</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id6">
+<h2>1-1.3 CoT 프롬프팅을 다른 기법과 결합하기<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<section id="self-consistency">
+<h3>Self-Consistency (자기 일관성)<a class="headerlink" href="#self-consistency" title="Link to this heading">#</a></h3>
+<p>Wang et al. (2022)이 제안한 방법으로, <strong>여러 번의 CoT 추론 경로를 샘플링</strong>한 뒤
+**다수결(majority voting)**로 최종 답을 선택한다.</p>
+<div class="math notranslate nohighlight">
+\[
+\hat{a} = \arg\max_{a} \sum_{i=1}^{N} \mathbb{1}[\text{CoT}_i \rightarrow a]
+\]</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">collections</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">self_consistency_cot</span><span class="p">(</span><span class="n">question</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">n_samples</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="n">answers</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_samples</span><span class="p">):</span>
+        <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">completions</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+            <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4&quot;</span><span class="p">,</span>
+            <span class="n">messages</span><span class="o">=</span><span class="p">[</span>
+                <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;system&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="s2">&quot;단계별로 풀어주세요.&quot;</span><span class="p">},</span>
+                <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="n">question</span><span class="p">}</span>
+            <span class="p">],</span>
+            <span class="n">temperature</span><span class="o">=</span><span class="mf">0.7</span>  <span class="c1"># 다양한 추론 경로 생성</span>
+        <span class="p">)</span>
+        <span class="c1"># 최종 답변 추출 (실제로는 파싱 로직 필요)</span>
+        <span class="n">answer</span> <span class="o">=</span> <span class="n">extract_final_answer</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">choices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">message</span><span class="o">.</span><span class="n">content</span><span class="p">)</span>
+        <span class="n">answers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">answer</span><span class="p">)</span>
+
+    <span class="c1"># 다수결</span>
+    <span class="n">counter</span> <span class="o">=</span> <span class="n">collections</span><span class="o">.</span><span class="n">Counter</span><span class="p">(</span><span class="n">answers</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">counter</span><span class="o">.</span><span class="n">most_common</span><span class="p">(</span><span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+</pre></div>
+</div>
+</section>
+<section id="cot-few-shot-role-prompting">
+<h3>CoT + Few-shot + Role Prompting<a class="headerlink" href="#cot-few-shot-role-prompting" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">prompt</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">당신은 수학 교수입니다. 문제를 풀 때 다음 원칙을 따르세요:</span>
+<span class="s2">1. 주어진 조건을 먼저 정리하세요</span>
+<span class="s2">2. 필요한 공식이나 개념을 명시하세요</span>
+<span class="s2">3. 단계별로 계산하세요</span>
+<span class="s2">4. 최종 답을 검증하세요</span>
+
+<span class="s2">[예시]</span>
+<span class="s2">Q: 반지름 5cm인 원의 넓이는?</span>
+<span class="s2">A:</span>
+<span class="s2">- 주어진 조건: r = 5cm</span>
+<span class="s2">- 사용할 공식: A = πr²</span>
+<span class="s2">- 계산: A = π × 5² = π × 25 = 25π ≈ 78.54 cm²</span>
+<span class="s2">- 검증: √(A/π) = √25 = 5 ✓</span>
+<span class="s2">- 답: 약 78.54 cm²</span>
+
+<span class="s2">Q: </span><span class="si">{user_question}</span>
+<span class="s2">A:</span>
+<span class="s2">&quot;&quot;&quot;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id7">
+<h2>1-1.4 CoT 프롬프팅 출력을 평가하기<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
+<section id="id8">
+<h3>평가 차원<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>정확성(Correctness)</strong>: 최종 답이 올바른가?</p></li>
+<li><p><strong>추론 충실성(Faithfulness)</strong>: 추론 과정이 논리적으로 타당한가?</p></li>
+<li><p><strong>완전성(Completeness)</strong>: 필요한 모든 단계가 포함되어 있는가?</p></li>
+<li><p><strong>효율성(Efficiency)</strong>: 불필요한 단계 없이 간결한가?</p></li>
+</ol>
+</section>
+<section id="id9">
+<h3>평가 지표<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">evaluate_cot</span><span class="p">(</span><span class="n">question</span><span class="p">,</span> <span class="n">predicted_steps</span><span class="p">,</span> <span class="n">predicted_answer</span><span class="p">,</span> 
+                 <span class="n">gold_steps</span><span class="p">,</span> <span class="n">gold_answer</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;CoT 출력 평가&quot;&quot;&quot;</span>
+    <span class="n">metrics</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="c1"># 1. 최종 답 정확도</span>
+    <span class="n">metrics</span><span class="p">[</span><span class="s2">&quot;answer_accuracy&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">predicted_answer</span> <span class="o">==</span> <span class="n">gold_answer</span><span class="p">)</span>
+
+    <span class="c1"># 2. 단계별 정확도</span>
+    <span class="n">correct_steps</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">predicted_steps</span><span class="p">,</span> <span class="n">gold_steps</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">p</span> <span class="o">==</span> <span class="n">g</span><span class="p">)</span>
+    <span class="n">metrics</span><span class="p">[</span><span class="s2">&quot;step_accuracy&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">correct_steps</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">gold_steps</span><span class="p">)</span>
+
+    <span class="c1"># 3. 추론 일관성 (각 단계가 이전 단계로부터 논리적으로 도출되는지)</span>
+    <span class="n">metrics</span><span class="p">[</span><span class="s2">&quot;coherence&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">check_logical_coherence</span><span class="p">(</span><span class="n">predicted_steps</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">metrics</span>
+</pre></div>
+</div>
+<div class="warning admonition">
+<p class="admonition-title">중요 관찰</p>
+<p>CoT에서 <strong>추론 과정이 올바른데 답이 틀리는 경우</strong>와
+<strong>추론 과정이 틀린데 답이 맞는 경우</strong> 모두 존재한다.
+따라서 최종 답만으로 평가하면 CoT의 실제 효과를 과대/과소 평가할 수 있다.</p>
+</div>
+</section>
+</section>
+<section id="id10">
+<h2>1-1.5 CoT 프롬프팅의 한계<a class="headerlink" href="#id10" title="Link to this heading">#</a></h2>
+<section id="id11">
+<h3>주요 한계점<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>소형 모델에서의 비효과성</strong>: ~10B 이하 모델에서는 CoT가 오히려 성능을 저하시킬 수 있음</p></li>
+<li><p><strong>추론의 불충실성(Unfaithfulness)</strong>: 모델이 생성한 추론 과정이 실제 내부 연산과 일치하지 않을 수 있음</p></li>
+<li><p><strong>길이 편향(Length Bias)</strong>: 더 긴 추론이 반드시 더 정확하지 않음</p></li>
+<li><p><strong>도메인 한계</strong>: 창의적 과제나 주관적 판단에는 효과가 제한적</p></li>
+<li><p><strong>비용과 지연</strong>: 추론 단계 생성으로 인한 토큰 소비 증가와 응답 시간 증가</p></li>
+</ol>
+</section>
+<section id="id12">
+<h3>해결 방향<a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>한계</p></th>
+<th class="head"><p>해결 접근법</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>소형 모델 비효과</p></td>
+<td><p>Knowledge Distillation으로 CoT 능력 전이</p></td>
+</tr>
+<tr class="row-odd"><td><p>추론 불충실성</p></td>
+<td><p>Process Supervision, Verification</p></td>
+</tr>
+<tr class="row-even"><td><p>길이 편향</p></td>
+<td><p>간결성 제약 추가, Step-level 평가</p></td>
+</tr>
+<tr class="row-odd"><td><p>비용 증가</p></td>
+<td><p>Skeleton-of-Thought (병렬 생성)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="id13">
+<h2>1-1.6 미래 방향<a class="headerlink" href="#id13" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Process Reward Models (PRM)</strong>: 각 추론 단계에 대한 보상 모델 학습</p></li>
+<li><p><strong>Faithful CoT</strong>: 내부 연산과 일치하는 추론 과정 생성</p></li>
+<li><p><strong>Multimodal CoT</strong>: 이미지, 표, 그래프를 포함한 다중 모달 추론</p></li>
+<li><p><strong>Automatic CoT</strong>: 예시 없이도 최적의 CoT를 자동 생성하는 기법</p></li>
+<li><p><strong>Compressed CoT</strong>: 추론의 질은 유지하면서 토큰 효율을 높이는 방법</p></li>
+</ul>
+</section>
+<section id="id14">
+<h2>1-1.7 요약<a class="headerlink" href="#id14" title="Link to this heading">#</a></h2>
+<div class="important admonition">
+<p class="admonition-title">Chapter Summary</p>
+<ul class="simple">
+<li><p>CoT 프롬프팅은 LLM에게 <strong>중간 추론 단계</strong>를 생성하게 하여 복잡한 문제 해결 능력을 향상</p></li>
+<li><p><strong>Zero-shot CoT</strong> (“단계별로 생각하자”)와 <strong>Few-shot CoT</strong> (추론 예시 제공) 두 가지 방식 존재</p></li>
+<li><p><strong>Self-Consistency</strong>와 결합하면 다수결로 더 안정적인 결과 도출 가능</p></li>
+<li><p>대형 모델(100B+)에서 가장 효과적이며, 소형 모델에서는 효과가 제한적</p></li>
+<li><p>평가 시 최종 답뿐 아니라 <strong>추론 과정의 충실성</strong>도 함께 확인해야 함</p></li>
+</ul>
+</div>
+<section id="id15">
+<h3>핵심 논문<a class="headerlink" href="#id15" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Wei et al. (2022) - “Chain-of-Thought Prompting Elicits Reasoning in Large Language Models”</p></li>
+<li><p>Wang et al. (2022) - “Self-Consistency Improves Chain of Thought Reasoning in Language Models”</p></li>
+<li><p>Kojima et al. (2022) - “Large Language Models are Zero-Shot Reasoners”</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./chapters"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../intro.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">이전</p>
+        <p class="prev-next-title">LLM 디자인 패턴: 고급 프롬프트 엔지니어링 &amp; RAG</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="ch21_tot.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">다음</p>
+        <p class="prev-next-title">1-2장: 사고 트리(Tree-of-Thoughts) 프롬프팅</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 내용
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cot">1-1.1 효과적인 CoT 프롬프트 디자인</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">CoT란 무엇인가?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zero-shot-cot-vs-few-shot-cot">Zero-shot CoT vs Few-shot CoT</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">효과적인 CoT 프롬프트의 원칙</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">1-1.2 문제 해결을 위한 CoT 프롬프팅 사용</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">적용 가능한 문제 유형</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">실전 예시: 다단계 수학 문제</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">1-1.3 CoT 프롬프팅을 다른 기법과 결합하기</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#self-consistency">Self-Consistency (자기 일관성)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cot-few-shot-role-prompting">CoT + Few-shot + Role Prompting</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">1-1.4 CoT 프롬프팅 출력을 평가하기</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">평가 차원</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">평가 지표</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">1-1.5 CoT 프롬프팅의 한계</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">주요 한계점</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">해결 방향</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">1-1.6 미래 방향</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">1-1.7 요약</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">핵심 논문</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+으로 Study Notes by gisbi-kim
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
