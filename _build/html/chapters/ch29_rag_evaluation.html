@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>(작성 예정) &#8212; LLM 디자인 패턴: 고급 프롬프트 엔지니어링 &amp; RAG</title>
+    <title>29장: RAG 시스템 평가 &#8212; LLM 디자인 패턴: 고급 프롬프트 엔지니어링 &amp; RAG</title>
   
   
   
@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -61,12 +61,14 @@
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'chapters/ch29_rag_evaluation';</script>
     <link rel="canonical" href="https://gisbi-kim.github.io/llm-design-patterns-ebook/chapters/ch29_rag_evaluation.html" />
     <link rel="index" title="색인" href="../genindex.html" />
     <link rel="search" title="검색" href="../search.html" />
-    <link rel="next" title="(작성 예정)" href="ch30_agentic_patterns.html" />
-    <link rel="prev" title="(작성 예정)" href="ch28_advanced_rag.html" />
+    <link rel="next" title="30장: 에이전틱 패턴" href="ch30_agentic_patterns.html" />
+    <link rel="prev" title="28장: 고급 RAG" href="ch28_advanced_rag.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="ko"/>
   <meta name="docsearch:version" content="" />
@@ -159,19 +161,19 @@
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 4: 고급 프롬프트 엔지니어링 기술</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="ch20_cot.html">20장: 사고 연쇄(Chain-of-Thought) 프롬프팅</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch21_tot.html">(작성 예정)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch22_react.html">(작성 예정)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch23_rewoo.html">(작성 예정)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch24_reflection.html">(작성 예정)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch25_multi_step_reasoning.html">(작성 예정)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch21_tot.html">21장: 사고 트리(Tree-of-Thoughts) 프롬프팅</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch22_react.html">22장: 추리 및 실행(ReAct)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch23_rewoo.html">23장: 무관찰 추리(ReWOO)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch24_reflection.html">24장: 반성 기법(Reflection)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch25_multi_step_reasoning.html">25장: 자동 다단계 추리와 도구 사용</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 5: 검색 및 지식 통합</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="ch26_rag.html">(작성 예정)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch27_graph_rag.html">(작성 예정)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch28_advanced_rag.html">(작성 예정)</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">(작성 예정)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch30_agentic_patterns.html">(작성 예정)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch26_rag.html">26장: 검색 증강 생성(RAG)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch27_graph_rag.html">27장: 그래프 기반 RAG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch28_advanced_rag.html">28장: 고급 RAG</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">29장: RAG 시스템 평가</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch30_agentic_patterns.html">30장: 에이전틱 패턴</a></li>
 </ul>
 
     </div>
@@ -294,7 +296,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -305,11 +309,55 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>(작성 예정)</h1>
+    <h1>29장: RAG 시스템 평가</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> 내용 </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">29.1 RAG 시스템 평가의 도전 과제</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">29.1.1 검색과 생성의 상호작용</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">29.1.2 컨텍스트 민감형 평가</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">29.1.3~29.1.8 기타 도전 과제</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">29.2 검색 품질 평가 지표</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recall-k">29.2.1 Recall@k</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#precision-k">29.2.2 Precision@k</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mrr">29.2.3 평균 역순위(MRR)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ndcg-k">29.2.4 정규화된 할인 누적 이득(NDCG@k)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">29.3 검색 지표에 관한 고려 사항</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">29.4 검색된 정보의 관련성 평가</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#llm-as-judge">29.4.1 LLM-as-Judge로 관련성 평가</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">29.5 검색이 생성 성능에 미치는 영향 측정</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">29.5.1 주요 지표</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ragas">RAGAS 프레임워크</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">29.6 RAG 시스템의 종단 간 평가</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">29.6.1 평가 전략</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">29.7 RAG에 대한 인간 평가 기법</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">29.7.1 인간 평가 모범 사례</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">평가 항목</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">29.8 RAG 평가용 벤치마크와 데이터셋</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">29.9 요약</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">핵심 논문/도구</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -319,9 +367,341 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="id1">
-<h1>(작성 예정)<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
-<p>이 챕터는 곧 추가됩니다.</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="rag">
+<h1>29장: RAG 시스템 평가<a class="headerlink" href="#rag" title="Link to this heading">#</a></h1>
+<div class="tip admonition">
+<p class="admonition-title">핵심 요약</p>
+<p>RAG 시스템 평가는 <strong>검색 품질</strong>과 <strong>생성 품질</strong>을 모두 측정해야 하며,
+자동화된 지표와 인간 평가를 결합한 다면적 접근이 필요하다.</p>
+</div>
+<section id="id1">
+<h2>29.1 RAG 시스템 평가의 도전 과제<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<section id="id2">
+<h3>29.1.1 검색과 생성의 상호작용<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<p>검색이 좋아도 생성이 나쁠 수 있고, 그 반대도 가능하다.
+<strong>어느 컴포넌트가 최종 품질에 영향을 미치는지</strong> 분리(attribution)하기 어렵다.</p>
+</section>
+<section id="id3">
+<h3>29.1.2 컨텍스트 민감형 평가<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<p>같은 질문도 검색된 문서에 따라 답변이 달라지므로, 평가가 검색 결과에 의존적이다.</p>
+</section>
+<section id="id4">
+<h3>29.1.3~29.1.8 기타 도전 과제<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>과제</p></th>
+<th class="head"><p>설명</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>사실적 정확성 넘어서</p></td>
+<td><p>유용성, 완전성, 적시성 등 다차원 평가 필요</p></td>
+</tr>
+<tr class="row-odd"><td><p>자동 지표의 한계</p></td>
+<td><p>BLEU/ROUGE가 의미적 품질을 제대로 반영 못함</p></td>
+</tr>
+<tr class="row-even"><td><p>오류 분석 어려움</p></td>
+<td><p>검색 오류 vs 생성 오류 구분 난이</p></td>
+</tr>
+<tr class="row-odd"><td><p>다양한 시나리오</p></td>
+<td><p>사실형, 추론형, 비교형 등 질문 유형별 평가 필요</p></td>
+</tr>
+<tr class="row-even"><td><p>동적 지식</p></td>
+<td><p>시간에 따라 변하는 정보의 최신성 평가</p></td>
+</tr>
+<tr class="row-odd"><td><p>계산 비용</p></td>
+<td><p>대규모 평가의 시간/비용 부담</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="id5">
+<h2>29.2 검색 품질 평가 지표<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<section id="recall-k">
+<h3>29.2.1 Recall&#64;k<a class="headerlink" href="#recall-k" title="Link to this heading">#</a></h3>
+<p>상위 <span class="math notranslate nohighlight">\(k\)</span>개의 검색 결과에 관련 문서가 포함된 비율:</p>
+<div class="math notranslate nohighlight">
+\[
+\text{Recall&#64;k} = \frac{|\text{relevant docs in top-k}|}{|\text{total relevant docs}|}
+\]</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">recall_at_k</span><span class="p">(</span><span class="n">retrieved_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">relevant_ids</span><span class="p">:</span> <span class="nb">set</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="n">top_k</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">retrieved_ids</span><span class="p">[:</span><span class="n">k</span><span class="p">])</span>
+    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">top_k</span> <span class="o">&amp;</span> <span class="n">relevant_ids</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">relevant_ids</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="precision-k">
+<h3>29.2.2 Precision&#64;k<a class="headerlink" href="#precision-k" title="Link to this heading">#</a></h3>
+<p>상위 <span class="math notranslate nohighlight">\(k\)</span>개 중 실제로 관련 있는 문서의 비율:</p>
+<div class="math notranslate nohighlight">
+\[
+\text{Precision&#64;k} = \frac{|\text{relevant docs in top-k}|}{k}
+\]</div>
+</section>
+<section id="mrr">
+<h3>29.2.3 평균 역순위(MRR)<a class="headerlink" href="#mrr" title="Link to this heading">#</a></h3>
+<p>첫 번째 관련 문서의 순위에 대한 역수:</p>
+<div class="math notranslate nohighlight">
+\[
+\text{MRR} = \frac{1}{|Q|} \sum_{i=1}^{|Q|} \frac{1}{\text{rank}_i}
+\]</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">mrr</span><span class="p">(</span><span class="n">queries_results</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">,</span> <span class="nb">set</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="n">reciprocal_ranks</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">retrieved</span><span class="p">,</span> <span class="n">relevant</span> <span class="ow">in</span> <span class="n">queries_results</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">rank</span><span class="p">,</span> <span class="n">doc_id</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">retrieved</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">doc_id</span> <span class="ow">in</span> <span class="n">relevant</span><span class="p">:</span>
+                <span class="n">reciprocal_ranks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">rank</span><span class="p">)</span>
+                <span class="k">break</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">reciprocal_ranks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">reciprocal_ranks</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">reciprocal_ranks</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="ndcg-k">
+<h3>29.2.4 정규화된 할인 누적 이득(NDCG&#64;k)<a class="headerlink" href="#ndcg-k" title="Link to this heading">#</a></h3>
+<p>순위가 높을수록 가중치를 더 부여:</p>
+<div class="math notranslate nohighlight">
+\[
+\text{DCG&#64;k} = \sum_{i=1}^{k} \frac{2^{rel_i} - 1}{\log_2(i+1)}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\text{NDCG&#64;k} = \frac{\text{DCG&#64;k}}{\text{IDCG&#64;k}}
+\]</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ndcg_at_k</span><span class="p">(</span><span class="n">relevances</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;relevances: 각 검색 결과의 관련도 점수 리스트&quot;&quot;&quot;</span>
+    <span class="n">dcg</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span>
+        <span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="n">rel</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">rel</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">relevances</span><span class="p">[:</span><span class="n">k</span><span class="p">])</span>
+    <span class="p">)</span>
+    <span class="n">ideal</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">relevances</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)[:</span><span class="n">k</span><span class="p">]</span>
+    <span class="n">idcg</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span>
+        <span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="n">rel</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">rel</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ideal</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">dcg</span> <span class="o">/</span> <span class="n">idcg</span> <span class="k">if</span> <span class="n">idcg</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id6">
+<h2>29.3 검색 지표에 관한 고려 사항<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>k 값 선택</strong>: LLM 컨텍스트 윈도우와 비용을 고려하여 결정 (보통 k=3~10)</p></li>
+<li><p><strong>관련도 이진 vs 등급</strong>: 이진(0/1)보다 등급(0~3)이 더 세밀한 평가 가능</p></li>
+<li><p><strong>지표 간 트레이드오프</strong>: Recall을 높이면 Precision이 낮아지는 경향</p></li>
+</ul>
+</section>
+<section id="id7">
+<h2>29.4 검색된 정보의 관련성 평가<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
+<section id="llm-as-judge">
+<h3>29.4.1 LLM-as-Judge로 관련성 평가<a class="headerlink" href="#llm-as-judge" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">llm_relevance_judge</span><span class="p">(</span><span class="n">question</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">document</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">llm</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="n">prompt</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">질문: </span><span class="si">{</span><span class="n">question</span><span class="si">}</span>
+<span class="s2">문서: </span><span class="si">{</span><span class="n">document</span><span class="si">}</span>
+
+<span class="s2">이 문서가 질문에 답하는 데 얼마나 도움이 되는지 평가하세요:</span>
+<span class="s2">- 점수 (1-5): 1=전혀 관련없음, 5=직접적으로 답변 포함</span>
+<span class="s2">- 이유: 한 줄로 설명</span>
+
+<span class="s2">출력 형식:</span>
+<span class="s2">점수: [1-5]</span>
+<span class="s2">이유: [설명]</span>
+<span class="s2">&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">parse_evaluation</span><span class="p">(</span><span class="n">llm</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">prompt</span><span class="p">))</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id8">
+<h2>29.5 검색이 생성 성능에 미치는 영향 측정<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
+<section id="id9">
+<h3>29.5.1 주요 지표<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>지표</p></th>
+<th class="head"><p>설명</p></th>
+<th class="head"><p>측정 방법</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Faithfulness</p></td>
+<td><p>답변이 검색 결과에 기반하는지</p></td>
+<td><p>LLM-as-Judge</p></td>
+</tr>
+<tr class="row-odd"><td><p>Answer Relevancy</p></td>
+<td><p>답변이 질문에 적합한지</p></td>
+<td><p>임베딩 유사도</p></td>
+</tr>
+<tr class="row-even"><td><p>Context Recall</p></td>
+<td><p>관련 정보가 검색되었는지</p></td>
+<td><p>gold answer 대비</p></td>
+</tr>
+<tr class="row-odd"><td><p>Context Precision</p></td>
+<td><p>검색 결과 중 유용한 비율</p></td>
+<td><p>LLM-as-Judge</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="ragas">
+<h3>RAGAS 프레임워크<a class="headerlink" href="#ragas" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ragas</span><span class="w"> </span><span class="kn">import</span> <span class="n">evaluate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ragas.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">faithfulness</span><span class="p">,</span>
+    <span class="n">answer_relevancy</span><span class="p">,</span>
+    <span class="n">context_recall</span><span class="p">,</span>
+    <span class="n">context_precision</span>
+<span class="p">)</span>
+
+<span class="c1"># 평가 데이터 준비</span>
+<span class="n">eval_data</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;question&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;트랜스포머란?&quot;</span><span class="p">],</span>
+    <span class="s2">&quot;answer&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;트랜스포머는 어텐션 메커니즘 기반의...&quot;</span><span class="p">],</span>
+    <span class="s2">&quot;contexts&quot;</span><span class="p">:</span> <span class="p">[[</span><span class="s2">&quot;Vaswani et al. (2017)이 제안한...&quot;</span><span class="p">]],</span>
+    <span class="s2">&quot;ground_truth&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;트랜스포머는 2017년에 제안된 시퀀스 모델...&quot;</span><span class="p">]</span>
+<span class="p">}</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">evaluate</span><span class="p">(</span>
+    <span class="n">dataset</span><span class="o">=</span><span class="n">eval_data</span><span class="p">,</span>
+    <span class="n">metrics</span><span class="o">=</span><span class="p">[</span><span class="n">faithfulness</span><span class="p">,</span> <span class="n">answer_relevancy</span><span class="p">,</span> 
+             <span class="n">context_recall</span><span class="p">,</span> <span class="n">context_precision</span><span class="p">]</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id10">
+<h2>29.6 RAG 시스템의 종단 간 평가<a class="headerlink" href="#id10" title="Link to this heading">#</a></h2>
+<section id="id11">
+<h3>29.6.1 평가 전략<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">RAGEvaluator</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate_end_to_end</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">test_set</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+        <span class="n">metrics</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;retrieval&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;recall&quot;</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">&quot;precision&quot;</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">&quot;mrr&quot;</span><span class="p">:</span> <span class="p">[]},</span>
+            <span class="s2">&quot;generation&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;faithfulness&quot;</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">&quot;relevancy&quot;</span><span class="p">:</span> <span class="p">[],</span> 
+                          <span class="s2">&quot;correctness&quot;</span><span class="p">:</span> <span class="p">[]},</span>
+            <span class="s2">&quot;end_to_end&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;exact_match&quot;</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">&quot;f1&quot;</span><span class="p">:</span> <span class="p">[]}</span>
+        <span class="p">}</span>
+
+        <span class="k">for</span> <span class="n">sample</span> <span class="ow">in</span> <span class="n">test_set</span><span class="p">:</span>
+            <span class="n">question</span> <span class="o">=</span> <span class="n">sample</span><span class="p">[</span><span class="s2">&quot;question&quot;</span><span class="p">]</span>
+            <span class="n">gold_answer</span> <span class="o">=</span> <span class="n">sample</span><span class="p">[</span><span class="s2">&quot;answer&quot;</span><span class="p">]</span>
+            <span class="n">gold_contexts</span> <span class="o">=</span> <span class="n">sample</span><span class="p">[</span><span class="s2">&quot;contexts&quot;</span><span class="p">]</span>
+
+            <span class="c1"># RAG 실행</span>
+            <span class="n">retrieved_docs</span><span class="p">,</span> <span class="n">generated_answer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rag_system</span><span class="p">(</span><span class="n">question</span><span class="p">)</span>
+
+            <span class="c1"># 검색 평가</span>
+            <span class="n">metrics</span><span class="p">[</span><span class="s2">&quot;retrieval&quot;</span><span class="p">][</span><span class="s2">&quot;recall&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">recall_at_k</span><span class="p">(</span><span class="n">retrieved_docs</span><span class="p">,</span> <span class="n">gold_contexts</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+            <span class="p">)</span>
+
+            <span class="c1"># 생성 평가</span>
+            <span class="n">metrics</span><span class="p">[</span><span class="s2">&quot;generation&quot;</span><span class="p">][</span><span class="s2">&quot;faithfulness&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">judge_faithfulness</span><span class="p">(</span><span class="n">generated_answer</span><span class="p">,</span> <span class="n">retrieved_docs</span><span class="p">)</span>
+            <span class="p">)</span>
+
+            <span class="c1"># 종단간 평가</span>
+            <span class="n">metrics</span><span class="p">[</span><span class="s2">&quot;end_to_end&quot;</span><span class="p">][</span><span class="s2">&quot;f1&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">token_f1</span><span class="p">(</span><span class="n">generated_answer</span><span class="p">,</span> <span class="n">gold_answer</span><span class="p">)</span>
+            <span class="p">)</span>
+
+        <span class="k">return</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="p">{</span><span class="n">m</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">metrics</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span> 
+                <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">metrics</span><span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id12">
+<h2>29.7 RAG에 대한 인간 평가 기법<a class="headerlink" href="#id12" title="Link to this heading">#</a></h2>
+<section id="id13">
+<h3>29.7.1 인간 평가 모범 사례<a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>이중 평가</strong>: 최소 2명의 평가자가 독립적으로 평가</p></li>
+<li><p><strong>명확한 가이드라인</strong>: 평가 기준과 예시를 상세히 제공</p></li>
+<li><p><strong>블라인드 평가</strong>: 어떤 시스템의 출력인지 숨김</p></li>
+</ul>
+</section>
+<section id="id14">
+<h3>평가 항목<a class="headerlink" href="#id14" title="Link to this heading">#</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>1. 정확성 (1-5): 답변이 사실적으로 정확한가?
+2. 완전성 (1-5): 질문의 모든 측면에 답했는가?
+3. 관련성 (1-5): 불필요한 정보 없이 적합한 답변인가?
+4. 유용성 (1-5): 실제로 사용자에게 도움이 되는가?
+5. 근거 (1-5): 답변의 근거가 명시되어 있는가?
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id15">
+<h2>29.8 RAG 평가용 벤치마크와 데이터셋<a class="headerlink" href="#id15" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>벤치마크</p></th>
+<th class="head"><p>과업 유형</p></th>
+<th class="head"><p>규모</p></th>
+<th class="head"><p>특징</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Natural Questions</p></td>
+<td><p>오픈도메인 QA</p></td>
+<td><p>307K</p></td>
+<td><p>Wikipedia 기반</p></td>
+</tr>
+<tr class="row-odd"><td><p>HotpotQA</p></td>
+<td><p>멀티홉 QA</p></td>
+<td><p>113K</p></td>
+<td><p>다문서 추론 필요</p></td>
+</tr>
+<tr class="row-even"><td><p>MS MARCO</p></td>
+<td><p>검색+QA</p></td>
+<td><p>1M+</p></td>
+<td><p>실제 검색 쿼리</p></td>
+</tr>
+<tr class="row-odd"><td><p>KILT</p></td>
+<td><p>다양한 지식 과업</p></td>
+<td><p>여러</p></td>
+<td><p>통합 벤치마크</p></td>
+</tr>
+<tr class="row-even"><td><p>RGB</p></td>
+<td><p>RAG 특화</p></td>
+<td><p>-</p></td>
+<td><p>노이즈, 반사실 포함</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id16">
+<h2>29.9 요약<a class="headerlink" href="#id16" title="Link to this heading">#</a></h2>
+<div class="important admonition">
+<p class="admonition-title">Chapter Summary</p>
+<ul class="simple">
+<li><p>RAG 평가는 <strong>검색</strong>(Recall, Precision, MRR, NDCG)과 <strong>생성</strong>(Faithfulness, Relevancy)을 분리 평가</p></li>
+<li><p><strong>RAGAS</strong> 같은 프레임워크로 자동화된 종합 평가 가능</p></li>
+<li><p><strong>LLM-as-Judge</strong>가 인간 평가의 효율적 대안으로 부상</p></li>
+<li><p>인간 평가는 여전히 골드 스탠다드이나 비용이 높음</p></li>
+<li><p>검색-생성 상호작용의 **오류 귀인(attribution)**이 핵심 과제</p></li>
+</ul>
+</div>
+<section id="id17">
+<h3>핵심 논문/도구<a class="headerlink" href="#id17" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Es et al. (2023) - “RAGAS: Automated Evaluation of Retrieval Augmented Generation”</p></li>
+<li><p>Chen et al. (2024) - “Benchmarking Large Language Models in Retrieval-Augmented Generation”</p></li>
+</ul>
+</section>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -360,7 +740,7 @@
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">이전</p>
-        <p class="prev-next-title">(작성 예정)</p>
+        <p class="prev-next-title">28장: 고급 RAG</p>
       </div>
     </a>
     <a class="right-next"
@@ -368,7 +748,7 @@
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">다음</p>
-        <p class="prev-next-title">(작성 예정)</p>
+        <p class="prev-next-title">30장: 에이전틱 패턴</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -378,6 +758,59 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 내용
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">29.1 RAG 시스템 평가의 도전 과제</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">29.1.1 검색과 생성의 상호작용</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">29.1.2 컨텍스트 민감형 평가</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">29.1.3~29.1.8 기타 도전 과제</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">29.2 검색 품질 평가 지표</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recall-k">29.2.1 Recall@k</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#precision-k">29.2.2 Precision@k</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mrr">29.2.3 평균 역순위(MRR)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ndcg-k">29.2.4 정규화된 할인 누적 이득(NDCG@k)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">29.3 검색 지표에 관한 고려 사항</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">29.4 검색된 정보의 관련성 평가</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#llm-as-judge">29.4.1 LLM-as-Judge로 관련성 평가</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">29.5 검색이 생성 성능에 미치는 영향 측정</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">29.5.1 주요 지표</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ragas">RAGAS 프레임워크</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">29.6 RAG 시스템의 종단 간 평가</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">29.6.1 평가 전략</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">29.7 RAG에 대한 인간 평가 기법</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">29.7.1 인간 평가 모범 사례</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">평가 항목</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">29.8 RAG 평가용 벤치마크와 데이터셋</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">29.9 요약</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">핵심 논문/도구</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

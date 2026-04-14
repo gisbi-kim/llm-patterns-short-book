@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>(작성 예정) &#8212; LLM 디자인 패턴: 고급 프롬프트 엔지니어링 &amp; RAG</title>
+    <title>24장: 반성 기법(Reflection) &#8212; LLM 디자인 패턴: 고급 프롬프트 엔지니어링 &amp; RAG</title>
   
   
   
@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -61,12 +61,14 @@
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'chapters/ch24_reflection';</script>
     <link rel="canonical" href="https://gisbi-kim.github.io/llm-design-patterns-ebook/chapters/ch24_reflection.html" />
     <link rel="index" title="색인" href="../genindex.html" />
     <link rel="search" title="검색" href="../search.html" />
-    <link rel="next" title="(작성 예정)" href="ch25_multi_step_reasoning.html" />
-    <link rel="prev" title="(작성 예정)" href="ch23_rewoo.html" />
+    <link rel="next" title="25장: 자동 다단계 추리와 도구 사용" href="ch25_multi_step_reasoning.html" />
+    <link rel="prev" title="23장: 무관찰 추리(ReWOO)" href="ch23_rewoo.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="ko"/>
   <meta name="docsearch:version" content="" />
@@ -159,19 +161,19 @@
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 4: 고급 프롬프트 엔지니어링 기술</span></p>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="ch20_cot.html">20장: 사고 연쇄(Chain-of-Thought) 프롬프팅</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch21_tot.html">(작성 예정)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch22_react.html">(작성 예정)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch23_rewoo.html">(작성 예정)</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">(작성 예정)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch25_multi_step_reasoning.html">(작성 예정)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch21_tot.html">21장: 사고 트리(Tree-of-Thoughts) 프롬프팅</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch22_react.html">22장: 추리 및 실행(ReAct)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch23_rewoo.html">23장: 무관찰 추리(ReWOO)</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">24장: 반성 기법(Reflection)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch25_multi_step_reasoning.html">25장: 자동 다단계 추리와 도구 사용</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 5: 검색 및 지식 통합</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="ch26_rag.html">(작성 예정)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch27_graph_rag.html">(작성 예정)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch28_advanced_rag.html">(작성 예정)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch29_rag_evaluation.html">(작성 예정)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch30_agentic_patterns.html">(작성 예정)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch26_rag.html">26장: 검색 증강 생성(RAG)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch27_graph_rag.html">27장: 그래프 기반 RAG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch28_advanced_rag.html">28장: 고급 RAG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch29_rag_evaluation.html">29장: RAG 시스템 평가</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch30_agentic_patterns.html">30장: 에이전틱 패턴</a></li>
 </ul>
 
     </div>
@@ -294,7 +296,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -305,11 +309,42 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>(작성 예정)</h1>
+    <h1>24장: 반성 기법(Reflection)</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> 내용 </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">24.1 자기반성을 위한 프롬프트 디자인</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">기본 반성 패턴</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">역할 기반 반성</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">24.2 반복적 개선 구현</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reflexion">Reflexion 프레임워크</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">반복 개선의 수렴 패턴</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">24.3 오류 수정</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">오류 유형별 반성 전략</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">코드 디버깅 반성</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">24.5 효과적인 반성 구현의 과제</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">완화 전략</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">24.6 미래 방향</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">24.7 요약</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">핵심 논문</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -319,9 +354,278 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="id1">
-<h1>(작성 예정)<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
-<p>이 챕터는 곧 추가됩니다.</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="reflection">
+<h1>24장: 반성 기법(Reflection)<a class="headerlink" href="#reflection" title="Link to this heading">#</a></h1>
+<div class="tip admonition">
+<p class="admonition-title">핵심 요약</p>
+<p>반성(Reflection)은 LLM이 자신의 출력을 <strong>스스로 검토하고 개선</strong>하는 기법으로,
+반복적인 자기 피드백 루프를 통해 출력 품질을 점진적으로 향상시킨다.</p>
+</div>
+<section id="id1">
+<h2>24.1 자기반성을 위한 프롬프트 디자인<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<section id="id2">
+<h3>기본 반성 패턴<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">basic_reflection</span><span class="p">(</span><span class="n">question</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">max_rounds</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="c1"># 1단계: 초기 답변 생성</span>
+    <span class="n">initial</span> <span class="o">=</span> <span class="n">llm</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;다음 질문에 답하세요: </span><span class="si">{</span><span class="n">question</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="n">current_answer</span> <span class="o">=</span> <span class="n">initial</span>
+    <span class="k">for</span> <span class="nb">round</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_rounds</span><span class="p">):</span>
+        <span class="c1"># 2단계: 자기 반성</span>
+        <span class="n">reflection</span> <span class="o">=</span> <span class="n">llm</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">다음 답변을 비판적으로 검토하세요:</span>
+
+<span class="s2">질문: </span><span class="si">{</span><span class="n">question</span><span class="si">}</span>
+<span class="s2">답변: </span><span class="si">{</span><span class="n">current_answer</span><span class="si">}</span>
+
+<span class="s2">검토 기준:</span>
+<span class="s2">1. 사실적 정확성: 잘못된 정보가 있는가?</span>
+<span class="s2">2. 완전성: 빠진 중요한 내용이 있는가?</span>
+<span class="s2">3. 논리적 일관성: 추론에 오류가 있는가?</span>
+<span class="s2">4. 명확성: 더 명확하게 표현할 수 있는가?</span>
+
+<span class="s2">발견된 문제점:</span>
+<span class="s2">&quot;&quot;&quot;</span><span class="p">)</span>
+
+        <span class="c1"># 문제가 없으면 종료</span>
+        <span class="k">if</span> <span class="s2">&quot;문제가 없&quot;</span> <span class="ow">in</span> <span class="n">reflection</span> <span class="ow">or</span> <span class="s2">&quot;정확하&quot;</span> <span class="ow">in</span> <span class="n">reflection</span><span class="p">:</span>
+            <span class="k">break</span>
+
+        <span class="c1"># 3단계: 개선된 답변 생성</span>
+        <span class="n">current_answer</span> <span class="o">=</span> <span class="n">llm</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">원래 질문: </span><span class="si">{</span><span class="n">question</span><span class="si">}</span>
+<span class="s2">이전 답변: </span><span class="si">{</span><span class="n">current_answer</span><span class="si">}</span>
+<span class="s2">검토 결과: </span><span class="si">{</span><span class="n">reflection</span><span class="si">}</span>
+
+<span class="s2">위 검토 결과를 반영하여 개선된 답변을 작성하세요.</span>
+<span class="s2">&quot;&quot;&quot;</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">current_answer</span>
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h3>역할 기반 반성<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">role_based_reflection</span><span class="p">(</span><span class="n">question</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="c1"># 작성자 역할</span>
+    <span class="n">draft</span> <span class="o">=</span> <span class="n">llm</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">&quot;[작성자] 다음 질문에 대해 상세한 답변을 작성하세요: </span><span class="si">{</span><span class="n">question</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="p">)</span>
+
+    <span class="c1"># 비평가 역할</span>
+    <span class="n">critique</span> <span class="o">=</span> <span class="n">llm</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">[비평가] 다음 답변의 문제점을 찾으세요:</span>
+<span class="si">{</span><span class="n">draft</span><span class="si">}</span>
+
+<span class="s2">구체적인 개선 제안을 포함하세요.</span>
+<span class="s2">&quot;&quot;&quot;</span><span class="p">)</span>
+
+    <span class="c1"># 편집자 역할</span>
+    <span class="n">final</span> <span class="o">=</span> <span class="n">llm</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">[편집자] 원본 답변과 비평을 종합하여 최종 답변을 작성하세요:</span>
+<span class="s2">원본: </span><span class="si">{</span><span class="n">draft</span><span class="si">}</span>
+<span class="s2">비평: </span><span class="si">{</span><span class="n">critique</span><span class="si">}</span>
+<span class="s2">&quot;&quot;&quot;</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">final</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id4">
+<h2>24.2 반복적 개선 구현<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<section id="reflexion">
+<h3>Reflexion 프레임워크<a class="headerlink" href="#reflexion" title="Link to this heading">#</a></h3>
+<p>Shinn et al. (2023)의 Reflexion은 **언어적 강화학습(Verbal Reinforcement Learning)**을 활용한다.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">ReflexionAgent</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">llm</span><span class="p">,</span> <span class="n">evaluator</span><span class="p">,</span> <span class="n">memory_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">llm</span> <span class="o">=</span> <span class="n">llm</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">evaluator</span> <span class="o">=</span> <span class="n">evaluator</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">memory</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># 과거 반성 기록</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">task</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">max_trials</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">trial</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_trials</span><span class="p">):</span>
+            <span class="c1"># 행동 생성 (과거 반성 포함)</span>
+            <span class="n">action</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">act</span><span class="p">(</span><span class="n">task</span><span class="p">)</span>
+
+            <span class="c1"># 평가</span>
+            <span class="n">score</span><span class="p">,</span> <span class="n">feedback</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">evaluator</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">action</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mf">0.9</span><span class="p">:</span>  <span class="c1"># 성공 임계값</span>
+                <span class="k">return</span> <span class="n">action</span>
+
+            <span class="c1"># 반성 생성</span>
+            <span class="n">reflection</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">reflect</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">action</span><span class="p">,</span> <span class="n">feedback</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">memory</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">reflection</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">action</span>  <span class="c1"># 최선의 결과 반환</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">act</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">task</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="n">memory_str</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">memory</span><span class="p">[</span><span class="o">-</span><span class="mi">3</span><span class="p">:])</span>  <span class="c1"># 최근 3개 반성</span>
+        <span class="n">prompt</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">과업: </span><span class="si">{</span><span class="n">task</span><span class="si">}</span>
+
+<span class="s2">과거 시도에서의 교훈:</span>
+<span class="si">{</span><span class="n">memory_str</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">memory_str</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s2">&quot;(첫 시도)&quot;</span><span class="si">}</span>
+
+<span class="s2">위 교훈을 반영하여 과업을 수행하세요.</span>
+<span class="s2">&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">llm</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">prompt</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">reflect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">task</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">action</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">feedback</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="n">prompt</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">과업: </span><span class="si">{</span><span class="n">task</span><span class="si">}</span>
+<span class="s2">나의 행동: </span><span class="si">{</span><span class="n">action</span><span class="si">}</span>
+<span class="s2">결과/피드백: </span><span class="si">{</span><span class="n">feedback</span><span class="si">}</span>
+
+<span class="s2">무엇이 잘못되었는지, 다음에는 어떻게 해야 하는지 반성하세요.</span>
+<span class="s2">구체적이고 실행 가능한 교훈을 도출하세요.</span>
+<span class="s2">&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">llm</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">prompt</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="id5">
+<h3>반복 개선의 수렴 패턴<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<div class="math notranslate nohighlight">
+\[
+\text{Quality}(n) = Q_0 + \sum_{i=1}^{n} \Delta Q_i
+\]</div>
+<p>일반적으로 <span class="math notranslate nohighlight">\(\Delta Q_i\)</span>는 반복이 진행될수록 감소하며, 2~3회 반복에서 대부분의 개선이 이루어진다.</p>
+</section>
+</section>
+<section id="id6">
+<h2>24.3 오류 수정<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<section id="id7">
+<h3>오류 유형별 반성 전략<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>오류 유형</p></th>
+<th class="head"><p>반성 프롬프트 전략</p></th>
+<th class="head"><p>예시</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>사실 오류</p></td>
+<td><p>외부 소스와 교차 검증 요청</p></td>
+<td><p>“이 수치가 정확한지 확인하세요”</p></td>
+</tr>
+<tr class="row-odd"><td><p>논리 오류</p></td>
+<td><p>단계별 추론 재검증</p></td>
+<td><p>“각 추론 단계의 타당성을 검사하세요”</p></td>
+</tr>
+<tr class="row-even"><td><p>누락</p></td>
+<td><p>완전성 체크리스트 제공</p></td>
+<td><p>“다음 항목이 모두 포함되었는지 확인하세요”</p></td>
+</tr>
+<tr class="row-odd"><td><p>형식 오류</p></td>
+<td><p>출력 형식 재확인</p></td>
+<td><p>“JSON 형식이 올바른지 검증하세요”</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id8">
+<h3>코드 디버깅 반성<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">code_reflection</span><span class="p">(</span><span class="n">task</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">code</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">error</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="n">prompt</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">과업: </span><span class="si">{</span><span class="n">task</span><span class="si">}</span>
+<span class="s2">작성한 코드:</span>
+<span class="s2">```python</span>
+<span class="si">{</span><span class="n">code</span><span class="si">}</span>
+</pre></div>
+</div>
+<p>발생한 에러: {error}</p>
+<ol class="arabic simple">
+<li><p>에러의 근본 원인을 분석하세요</p></li>
+<li><p>수정된 코드를 제시하세요</p></li>
+<li><p>왜 이 수정이 문제를 해결하는지 설명하세요
+“””
+return llm.invoke(prompt)</p></li>
+</ol>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>
+## 24.4 반성의 영향 평가
+
+### 평가 메트릭
+
+```python
+def evaluate_reflection_impact(task, initial_answer, reflected_answer, 
+                                gold_answer):
+    metrics = {}
+
+    # 초기 답변 품질
+    metrics[&quot;initial_score&quot;] = compute_score(initial_answer, gold_answer)
+
+    # 반성 후 답변 품질
+    metrics[&quot;reflected_score&quot;] = compute_score(reflected_answer, gold_answer)
+
+    # 개선도
+    metrics[&quot;improvement&quot;] = (
+        metrics[&quot;reflected_score&quot;] - metrics[&quot;initial_score&quot;]
+    )
+
+    # 반성이 도움이 되었는지
+    metrics[&quot;reflection_helpful&quot;] = metrics[&quot;improvement&quot;] &gt; 0
+
+    return metrics
+</pre></div>
+</div>
+<div class="warning admonition">
+<p class="admonition-title">주의사항</p>
+<p>반성이 항상 품질을 향상시키는 것은 아니다.
+연구에 따르면 약 10~20%의 경우 반성 후 오히려 품질이 저하될 수 있다.
+특히 모델이 올바른 답을 잘못된 것으로 판단하여 “과도 수정(overcorrection)”하는 경우가 있다.</p>
+</div>
+</section>
+</section>
+<section id="id9">
+<h2>24.5 효과적인 반성 구현의 과제<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>자기 편향(Self-bias)</strong>: 자신의 출력을 객관적으로 평가하기 어려움</p></li>
+<li><p><strong>과도 수정</strong>: 올바른 내용을 불필요하게 변경</p></li>
+<li><p><strong>수렴 실패</strong>: 무한 루프에 빠져 개선이 이루어지지 않음</p></li>
+<li><p><strong>비용</strong>: 반복마다 추가 LLM 호출 필요</p></li>
+</ol>
+<section id="id10">
+<h3>완화 전략<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>외부 검증자 활용</strong>: 다른 모델이나 규칙 기반 검증자 사용</p></li>
+<li><p><strong>반복 횟수 제한</strong>: 최대 2~3회로 제한</p></li>
+<li><p><strong>변화량 모니터링</strong>: 개선이 미미하면 조기 종료</p></li>
+<li><p><strong>다수결</strong>: 여러 반성 결과의 합의(consensus)</p></li>
+</ul>
+</section>
+</section>
+<section id="id11">
+<h2>24.6 미래 방향<a class="headerlink" href="#id11" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Multi-Agent Reflection</strong>: 여러 에이전트 간 상호 비평과 개선</p></li>
+<li><p><strong>Learned Reflection</strong>: 반성 능력 자체를 파인튜닝으로 학습</p></li>
+<li><p><strong>Selective Reflection</strong>: 반성이 필요한 경우를 자동으로 감지</p></li>
+<li><p><strong>Hierarchical Reflection</strong>: 세부 사항 → 구조 → 전체의 계층적 반성</p></li>
+</ul>
+</section>
+<section id="id12">
+<h2>24.7 요약<a class="headerlink" href="#id12" title="Link to this heading">#</a></h2>
+<div class="important admonition">
+<p class="admonition-title">Chapter Summary</p>
+<ul class="simple">
+<li><p>반성은 LLM이 <strong>자기 출력을 검토하고 개선</strong>하는 반복적 프로세스</p></li>
+<li><p><strong>기본 반성</strong>, <strong>역할 기반 반성</strong>, <strong>Reflexion</strong>(언어적 강화학습) 등의 패턴 존재</p></li>
+<li><p>오류 유형(사실/논리/누락/형식)에 맞는 반성 전략 적용이 효과적</p></li>
+<li><p>2~3회 반복에서 대부분의 개선이 달성됨</p></li>
+<li><p><strong>자기 편향</strong>과 <strong>과도 수정</strong> 문제에 주의 필요</p></li>
+</ul>
+</div>
+<section id="id13">
+<h3>핵심 논문<a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Shinn et al. (2023) - “Reflexion: Language Agents with Verbal Reinforcement Learning”</p></li>
+<li><p>Madaan et al. (2023) - “Self-Refine: Iterative Refinement with Self-Feedback”</p></li>
+</ul>
+</section>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -360,7 +664,7 @@
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">이전</p>
-        <p class="prev-next-title">(작성 예정)</p>
+        <p class="prev-next-title">23장: 무관찰 추리(ReWOO)</p>
       </div>
     </a>
     <a class="right-next"
@@ -368,7 +672,7 @@
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">다음</p>
-        <p class="prev-next-title">(작성 예정)</p>
+        <p class="prev-next-title">25장: 자동 다단계 추리와 도구 사용</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -378,6 +682,46 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 내용
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">24.1 자기반성을 위한 프롬프트 디자인</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">기본 반성 패턴</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">역할 기반 반성</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">24.2 반복적 개선 구현</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reflexion">Reflexion 프레임워크</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">반복 개선의 수렴 패턴</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">24.3 오류 수정</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">오류 유형별 반성 전략</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">코드 디버깅 반성</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">24.5 효과적인 반성 구현의 과제</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">완화 전략</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">24.6 미래 방향</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">24.7 요약</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">핵심 논문</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

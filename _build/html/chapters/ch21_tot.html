@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>(작성 예정) &#8212; LLM 디자인 패턴: 고급 프롬프트 엔지니어링 &amp; RAG</title>
+    <title>21장: 사고 트리(Tree-of-Thoughts) 프롬프팅 &#8212; LLM 디자인 패턴: 고급 프롬프트 엔지니어링 &amp; RAG</title>
   
   
   
@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -61,11 +61,13 @@
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'chapters/ch21_tot';</script>
     <link rel="canonical" href="https://gisbi-kim.github.io/llm-design-patterns-ebook/chapters/ch21_tot.html" />
     <link rel="index" title="색인" href="../genindex.html" />
     <link rel="search" title="검색" href="../search.html" />
-    <link rel="next" title="(작성 예정)" href="ch22_react.html" />
+    <link rel="next" title="22장: 추리 및 실행(ReAct)" href="ch22_react.html" />
     <link rel="prev" title="20장: 사고 연쇄(Chain-of-Thought) 프롬프팅" href="ch20_cot.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="ko"/>
@@ -159,19 +161,19 @@
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 4: 고급 프롬프트 엔지니어링 기술</span></p>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="ch20_cot.html">20장: 사고 연쇄(Chain-of-Thought) 프롬프팅</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">(작성 예정)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch22_react.html">(작성 예정)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch23_rewoo.html">(작성 예정)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch24_reflection.html">(작성 예정)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch25_multi_step_reasoning.html">(작성 예정)</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">21장: 사고 트리(Tree-of-Thoughts) 프롬프팅</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch22_react.html">22장: 추리 및 실행(ReAct)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch23_rewoo.html">23장: 무관찰 추리(ReWOO)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch24_reflection.html">24장: 반성 기법(Reflection)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch25_multi_step_reasoning.html">25장: 자동 다단계 추리와 도구 사용</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 5: 검색 및 지식 통합</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="ch26_rag.html">(작성 예정)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch27_graph_rag.html">(작성 예정)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch28_advanced_rag.html">(작성 예정)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch29_rag_evaluation.html">(작성 예정)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch30_agentic_patterns.html">(작성 예정)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch26_rag.html">26장: 검색 증강 생성(RAG)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch27_graph_rag.html">27장: 그래프 기반 RAG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch28_advanced_rag.html">28장: 고급 RAG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch29_rag_evaluation.html">29장: RAG 시스템 평가</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch30_agentic_patterns.html">30장: 에이전틱 패턴</a></li>
 </ul>
 
     </div>
@@ -294,7 +296,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -305,11 +309,46 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>(작성 예정)</h1>
+    <h1>21장: 사고 트리(Tree-of-Thoughts) 프롬프팅</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> 내용 </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tot">21.1 ToT 프롬프트 설계</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cot-tot">CoT에서 ToT로의 진화</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">핵심 구성 요소</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">ToT 프롬프트 구조</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">21.2 탐색 전략</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bfs">BFS (너비 우선 탐색)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dfs">DFS (깊이 우선 탐색)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bfs-vs-dfs">BFS vs DFS 비교</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">21.3 프루닝과 평가</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pruning">가지치기(Pruning) 전략</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#llm">LLM을 평가자로 활용</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">21.4 다단계 문제를 해결하기 위해 ToT 적용</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">적용 사례: 24 게임</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">적용 사례: 창의적 글쓰기</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">21.5 구현의 도전 과제</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">21.6 미래 방향</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">21.7 요약</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">핵심 논문</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -319,9 +358,273 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="id1">
-<h1>(작성 예정)<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
-<p>이 챕터는 곧 추가됩니다.</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="tree-of-thoughts">
+<h1>21장: 사고 트리(Tree-of-Thoughts) 프롬프팅<a class="headerlink" href="#tree-of-thoughts" title="Link to this heading">#</a></h1>
+<div class="tip admonition">
+<p class="admonition-title">핵심 요약</p>
+<p>Tree-of-Thoughts(ToT)는 CoT를 확장하여, LLM이 <strong>여러 추론 경로를 트리 구조로 탐색</strong>하고
+각 경로를 평가하여 최적의 해를 찾는 기법이다.</p>
+</div>
+<section id="tot">
+<h2>21.1 ToT 프롬프트 설계<a class="headerlink" href="#tot" title="Link to this heading">#</a></h2>
+<section id="cot-tot">
+<h3>CoT에서 ToT로의 진화<a class="headerlink" href="#cot-tot" title="Link to this heading">#</a></h3>
+<p>CoT가 <strong>단일 선형 추론 경로</strong>를 따르는 반면, ToT는 <strong>여러 가능한 추론 경로를 동시에 탐색</strong>한다.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>CoT:  질문 → 단계1 → 단계2 → 단계3 → 답
+
+ToT:  질문 → 단계1a → 단계2a → 답a
+           ↘ 단계1b → 단계2b → 답b (✓ 최적)
+           ↘ 단계1c → (가지치기)
+</pre></div>
+</div>
+</section>
+<section id="id1">
+<h3>핵심 구성 요소<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>사고 분해(Thought Decomposition)</strong>: 문제를 중간 사고 단위로 분해</p></li>
+<li><p><strong>사고 생성(Thought Generation)</strong>: 각 단계에서 여러 후보 사고 생성</p></li>
+<li><p><strong>상태 평가(State Evaluation)</strong>: 각 부분 해(partial solution)의 품질 평가</p></li>
+<li><p><strong>탐색 알고리즘(Search Algorithm)</strong>: BFS 또는 DFS로 트리 탐색</p></li>
+</ol>
+</section>
+<section id="id2">
+<h3>ToT 프롬프트 구조<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">TreeOfThoughts</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">evaluator</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">model</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">evaluator</span> <span class="o">=</span> <span class="n">evaluator</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">generate_thoughts</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;현재 상태에서 k개의 후보 사고 생성&quot;&quot;&quot;</span>
+        <span class="n">prompt</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">현재 상태: </span><span class="si">{</span><span class="n">state</span><span class="si">}</span>
+
+<span class="s2">다음 단계로 가능한 </span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">가지 서로 다른 접근법을 제시하세요.</span>
+<span class="s2">각 접근법은 독립적이고 구체적이어야 합니다.</span>
+
+<span class="s2">접근법 1:</span>
+<span class="s2">접근법 2:</span>
+<span class="s2">접근법 3:</span>
+<span class="s2">&quot;&quot;&quot;</span>
+        <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="n">prompt</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">parse_thoughts</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate_state</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;현재 상태의 품질을 0~1 점수로 평가&quot;&quot;&quot;</span>
+        <span class="n">prompt</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">다음 추론 상태를 평가하세요:</span>
+<span class="si">{</span><span class="n">state</span><span class="si">}</span>
+
+<span class="s2">이 추론이 올바른 답에 얼마나 가까운지 0~1 점수로 평가하세요.</span>
+<span class="s2">- 1.0: 확실히 올바른 방향</span>
+<span class="s2">- 0.5: 불확실</span>
+<span class="s2">- 0.0: 확실히 잘못된 방향</span>
+
+<span class="s2">점수:</span>
+<span class="s2">&quot;&quot;&quot;</span>
+        <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="n">prompt</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">parse_score</span><span class="p">(</span><span class="n">response</span><span class="p">))</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id3">
+<h2>21.2 탐색 전략<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<section id="bfs">
+<h3>BFS (너비 우선 탐색)<a class="headerlink" href="#bfs" title="Link to this heading">#</a></h3>
+<p>각 깊이(depth)에서 가장 유망한 상위 <span class="math notranslate nohighlight">\(b\)</span>개의 상태만 유지한다.</p>
+<div class="math notranslate nohighlight">
+\[
+S_{d+1} = \text{top-}b \left( \bigcup_{s \in S_d} \text{expand}(s) \right)
+\]</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">bfs_search</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">initial_state</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">max_depth</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> 
+               <span class="n">beam_width</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;BFS 기반 ToT 탐색&quot;&quot;&quot;</span>
+    <span class="n">current_states</span> <span class="o">=</span> <span class="p">[</span><span class="n">initial_state</span><span class="p">]</span>
+
+    <span class="k">for</span> <span class="n">depth</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_depth</span><span class="p">):</span>
+        <span class="n">all_candidates</span> <span class="o">=</span> <span class="p">[]</span>
+
+        <span class="k">for</span> <span class="n">state</span> <span class="ow">in</span> <span class="n">current_states</span><span class="p">:</span>
+            <span class="n">thoughts</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">generate_thoughts</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">thought</span> <span class="ow">in</span> <span class="n">thoughts</span><span class="p">:</span>
+                <span class="n">new_state</span> <span class="o">=</span> <span class="n">state</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="n">thought</span>
+                <span class="n">score</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">evaluate_state</span><span class="p">(</span><span class="n">new_state</span><span class="p">)</span>
+                <span class="n">all_candidates</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">new_state</span><span class="p">,</span> <span class="n">score</span><span class="p">))</span>
+
+        <span class="c1"># 상위 beam_width개만 유지</span>
+        <span class="n">all_candidates</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">current_states</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">all_candidates</span><span class="p">[:</span><span class="n">beam_width</span><span class="p">]]</span>
+
+    <span class="c1"># 최종 답변 생성</span>
+    <span class="n">best_state</span> <span class="o">=</span> <span class="n">current_states</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">generate_final_answer</span><span class="p">(</span><span class="n">best_state</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="dfs">
+<h3>DFS (깊이 우선 탐색)<a class="headerlink" href="#dfs" title="Link to this heading">#</a></h3>
+<p>유망한 경로를 끝까지 탐색하되, 평가 점수가 임계값 이하이면 <strong>백트래킹(backtracking)</strong>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">dfs_search</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">depth</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> 
+               <span class="n">max_depth</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="n">threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;DFS 기반 ToT 탐색 (백트래킹 포함)&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">depth</span> <span class="o">&gt;=</span> <span class="n">max_depth</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">generate_final_answer</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+
+    <span class="n">thoughts</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">generate_thoughts</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">thought</span> <span class="ow">in</span> <span class="n">thoughts</span><span class="p">:</span>
+        <span class="n">new_state</span> <span class="o">=</span> <span class="n">state</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="n">thought</span>
+        <span class="n">score</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">evaluate_state</span><span class="p">(</span><span class="n">new_state</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="n">threshold</span><span class="p">:</span>  <span class="c1"># 유망한 경우만 탐색</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dfs_search</span><span class="p">(</span><span class="n">new_state</span><span class="p">,</span> <span class="n">depth</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> 
+                                     <span class="n">max_depth</span><span class="p">,</span> <span class="n">threshold</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">result</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">result</span>
+
+    <span class="k">return</span> <span class="kc">None</span>  <span class="c1"># 백트래킹</span>
+</pre></div>
+</div>
+</section>
+<section id="bfs-vs-dfs">
+<h3>BFS vs DFS 비교<a class="headerlink" href="#bfs-vs-dfs" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>기준</p></th>
+<th class="head"><p>BFS</p></th>
+<th class="head"><p>DFS</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>탐색 패턴</p></td>
+<td><p>넓게 → 깊게</p></td>
+<td><p>깊게 → 넓게</p></td>
+</tr>
+<tr class="row-odd"><td><p>메모리 사용</p></td>
+<td><p>높음 (beam 유지)</p></td>
+<td><p>낮음</p></td>
+</tr>
+<tr class="row-even"><td><p>최적해 보장</p></td>
+<td><p>상대적으로 높음</p></td>
+<td><p>낮음 (운에 의존)</p></td>
+</tr>
+<tr class="row-odd"><td><p>API 호출 수</p></td>
+<td><p>많음</p></td>
+<td><p>적음~보통</p></td>
+</tr>
+<tr class="row-even"><td><p>적합한 문제</p></td>
+<td><p>해의 공간이 넓은 문제</p></td>
+<td><p>깊은 추론이 필요한 문제</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="id4">
+<h2>21.3 프루닝과 평가<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<section id="pruning">
+<h3>가지치기(Pruning) 전략<a class="headerlink" href="#pruning" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>점수 기반 프루닝</strong>: 평가 점수가 임계값 미만이면 해당 경로 폐기</p></li>
+<li><p><strong>다양성 기반 프루닝</strong>: 유사한 경로 중 하나만 유지하여 탐색 다양성 확보</p></li>
+<li><p><strong>자원 기반 프루닝</strong>: API 호출 횟수나 토큰 예산에 따른 조기 종료</p></li>
+</ol>
+</section>
+<section id="llm">
+<h3>LLM을 평가자로 활용<a class="headerlink" href="#llm" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">evaluation_prompt</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">다음 문제에 대한 부분 해결책을 평가하세요:</span>
+
+<span class="s2">문제: </span><span class="si">{problem}</span>
+<span class="s2">현재 진행 상황: </span><span class="si">{partial_solution}</span>
+
+<span class="s2">다음 기준으로 평가하세요:</span>
+<span class="s2">1. 논리적 타당성 (0-3점)</span>
+<span class="s2">2. 목표 달성 가능성 (0-3점)  </span>
+<span class="s2">3. 효율성 (0-2점)</span>
+<span class="s2">4. 완전성 (0-2점)</span>
+
+<span class="s2">총점 (0-10):</span>
+<span class="s2">평가 근거:</span>
+<span class="s2">&quot;&quot;&quot;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id5">
+<h2>21.4 다단계 문제를 해결하기 위해 ToT 적용<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<section id="id6">
+<h3>적용 사례: 24 게임<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<p>숫자 4개로 사칙연산을 사용하여 24를 만드는 문제.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">solve_game_of_24</span><span class="p">(</span><span class="n">numbers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;ToT로 24 게임 풀기&quot;&quot;&quot;</span>
+    <span class="n">tot</span> <span class="o">=</span> <span class="n">TreeOfThoughts</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">gpt4</span><span class="p">,</span> <span class="n">evaluator</span><span class="o">=</span><span class="n">gpt4</span><span class="p">)</span>
+    <span class="n">initial_state</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;숫자: </span><span class="si">{</span><span class="n">numbers</span><span class="si">}</span><span class="s2">, 목표: 24&quot;</span>
+    <span class="k">return</span> <span class="n">tot</span><span class="o">.</span><span class="n">bfs_search</span><span class="p">(</span>
+        <span class="n">initial_state</span><span class="o">=</span><span class="n">initial_state</span><span class="p">,</span>
+        <span class="n">max_depth</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+        <span class="n">beam_width</span><span class="o">=</span><span class="mi">5</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="id7">
+<h3>적용 사례: 창의적 글쓰기<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>단계 1: 3가지 플롯 아이디어 생성 → 평가 → 상위 1개 선택
+단계 2: 선택된 플롯에 대해 3가지 전개 방향 → 평가 → 상위 1개 선택
+단계 3: 선택된 전개에 대해 3가지 결말 → 평가 → 최종 선택
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id8">
+<h2>21.5 구현의 도전 과제<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>비용 문제</strong>: BFS with beam=3, depth=3이면 최소 27회 이상의 API 호출 필요</p></li>
+<li><p><strong>평가의 신뢰성</strong>: LLM 자체가 평가자인 경우 편향 가능성</p></li>
+<li><p><strong>사고 단위의 적절한 크기</strong>: 너무 작으면 비효율, 너무 크면 탐색 공간 부족</p></li>
+<li><p><strong>종료 조건 설정</strong>: 언제 탐색을 멈출 것인가</p></li>
+</ol>
+<div class="note admonition">
+<p class="admonition-title">비용 최적화 팁</p>
+<ul class="simple">
+<li><p>1단계에서는 저렴한 모델(GPT-3.5)로 후보 생성</p></li>
+<li><p>평가 단계에서만 강력한 모델(GPT-4) 사용</p></li>
+<li><p>캐싱을 통해 동일/유사 상태의 중복 평가 방지</p></li>
+</ul>
+</div>
+</section>
+<section id="id9">
+<h2>21.6 미래 방향<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Monte Carlo Tree Search (MCTS)</strong> 통합: AlphaGo 방식의 탐색을 LLM에 적용</p></li>
+<li><p><strong>학습 가능한 평가자</strong>: 별도의 value network 학습</p></li>
+<li><p><strong>적응형 탐색 깊이</strong>: 문제 난이도에 따라 자동으로 탐색 깊이 조절</p></li>
+<li><p><strong>병렬 탐색</strong>: 여러 경로를 동시에 탐색하여 지연 시간 감소</p></li>
+</ul>
+</section>
+<section id="id10">
+<h2>21.7 요약<a class="headerlink" href="#id10" title="Link to this heading">#</a></h2>
+<div class="important admonition">
+<p class="admonition-title">Chapter Summary</p>
+<ul class="simple">
+<li><p>ToT는 CoT의 <strong>트리 구조 확장</strong>으로, 여러 추론 경로를 동시에 탐색</p></li>
+<li><p><strong>BFS</strong>(빔 서치)와 <strong>DFS</strong>(백트래킹) 두 가지 주요 탐색 전략</p></li>
+<li><p><strong>상태 평가</strong>를 통한 가지치기로 탐색 효율 향상</p></li>
+<li><p>복잡한 문제(24게임, 창의적 글쓰기 등)에서 CoT 대비 큰 성능 향상</p></li>
+<li><p>실전에서는 <strong>비용-성능 트레이드오프</strong> 관리가 핵심</p></li>
+</ul>
+</div>
+<section id="id11">
+<h3>핵심 논문<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Yao et al. (2023) - “Tree of Thoughts: Deliberate Problem Solving with Large Language Models”</p></li>
+<li><p>Long (2023) - “Large Language Model Guided Tree-of-Thought”</p></li>
+</ul>
+</section>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -368,7 +671,7 @@
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">다음</p>
-        <p class="prev-next-title">(작성 예정)</p>
+        <p class="prev-next-title">22장: 추리 및 실행(ReAct)</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -378,6 +681,50 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 내용
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tot">21.1 ToT 프롬프트 설계</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cot-tot">CoT에서 ToT로의 진화</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">핵심 구성 요소</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">ToT 프롬프트 구조</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">21.2 탐색 전략</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bfs">BFS (너비 우선 탐색)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dfs">DFS (깊이 우선 탐색)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bfs-vs-dfs">BFS vs DFS 비교</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">21.3 프루닝과 평가</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pruning">가지치기(Pruning) 전략</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#llm">LLM을 평가자로 활용</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">21.4 다단계 문제를 해결하기 위해 ToT 적용</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">적용 사례: 24 게임</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">적용 사례: 창의적 글쓰기</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">21.5 구현의 도전 과제</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">21.6 미래 방향</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">21.7 요약</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">핵심 논문</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

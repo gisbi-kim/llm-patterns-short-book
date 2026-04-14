@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>(작성 예정) &#8212; LLM 디자인 패턴: 고급 프롬프트 엔지니어링 &amp; RAG</title>
+    <title>27장: 그래프 기반 RAG &#8212; LLM 디자인 패턴: 고급 프롬프트 엔지니어링 &amp; RAG</title>
   
   
   
@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -61,12 +61,14 @@
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'chapters/ch27_graph_rag';</script>
     <link rel="canonical" href="https://gisbi-kim.github.io/llm-design-patterns-ebook/chapters/ch27_graph_rag.html" />
     <link rel="index" title="색인" href="../genindex.html" />
     <link rel="search" title="검색" href="../search.html" />
-    <link rel="next" title="(작성 예정)" href="ch28_advanced_rag.html" />
-    <link rel="prev" title="(작성 예정)" href="ch26_rag.html" />
+    <link rel="next" title="28장: 고급 RAG" href="ch28_advanced_rag.html" />
+    <link rel="prev" title="26장: 검색 증강 생성(RAG)" href="ch26_rag.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="ko"/>
   <meta name="docsearch:version" content="" />
@@ -159,19 +161,19 @@
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 4: 고급 프롬프트 엔지니어링 기술</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="ch20_cot.html">20장: 사고 연쇄(Chain-of-Thought) 프롬프팅</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch21_tot.html">(작성 예정)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch22_react.html">(작성 예정)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch23_rewoo.html">(작성 예정)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch24_reflection.html">(작성 예정)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch25_multi_step_reasoning.html">(작성 예정)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch21_tot.html">21장: 사고 트리(Tree-of-Thoughts) 프롬프팅</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch22_react.html">22장: 추리 및 실행(ReAct)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch23_rewoo.html">23장: 무관찰 추리(ReWOO)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch24_reflection.html">24장: 반성 기법(Reflection)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch25_multi_step_reasoning.html">25장: 자동 다단계 추리와 도구 사용</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 5: 검색 및 지식 통합</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="ch26_rag.html">(작성 예정)</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">(작성 예정)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch28_advanced_rag.html">(작성 예정)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch29_rag_evaluation.html">(작성 예정)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch30_agentic_patterns.html">(작성 예정)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch26_rag.html">26장: 검색 증강 생성(RAG)</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">27장: 그래프 기반 RAG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch28_advanced_rag.html">28장: 고급 RAG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch29_rag_evaluation.html">29장: RAG 시스템 평가</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch30_agentic_patterns.html">30장: 에이전틱 패턴</a></li>
 </ul>
 
     </div>
@@ -294,7 +296,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -305,11 +309,50 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>(작성 예정)</h1>
+    <h1>27장: 그래프 기반 RAG</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> 내용 </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">27.1 그래프 기반 지식 표현 개요</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#knowledge-graph">지식 그래프(Knowledge Graph)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#triple">트리플(Triple) 구조</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#llm">LLM을 활용한 지식 그래프 구축</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">27.2 그래프 기반 RAG 아키텍처 설계</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">하이브리드 RAG 아키텍처</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#neo4j">Neo4j 기반 구현</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#llm-cypher">LLM이 생성하는 Cypher 쿼리 예시</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">27.3 그래프 임베딩을 활용한 검색 성능 향상</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-embedding">그래프 임베딩(Graph Embedding)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">텍스트 + 그래프 임베딩 결합</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">27.4 그래프 구조를 사용한 질의 확장과 생성 통합</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#query-expansion">질의 확장 (Query Expansion)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">컨텍스트 그래프 구성</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">27.5 그래프 RAG 활용 사례</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">27.6 그래프 기반 RAG의 과제와 해결 방안</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">주요 과제</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">해결 방안</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">27.7 요약</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">핵심 논문</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -319,9 +362,265 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="id1">
-<h1>(작성 예정)<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
-<p>이 챕터는 곧 추가됩니다.</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="rag">
+<h1>27장: 그래프 기반 RAG<a class="headerlink" href="#rag" title="Link to this heading">#</a></h1>
+<div class="tip admonition">
+<p class="admonition-title">핵심 요약</p>
+<p>Graph RAG는 전통적 벡터 기반 RAG를 **지식 그래프(Knowledge Graph)**와 결합하여,
+엔티티 간 관계와 구조적 정보를 활용한 더 정확한 검색과 생성을 달성한다.</p>
+</div>
+<section id="id1">
+<h2>27.1 그래프 기반 지식 표현 개요<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<section id="knowledge-graph">
+<h3>지식 그래프(Knowledge Graph)<a class="headerlink" href="#knowledge-graph" title="Link to this heading">#</a></h3>
+<p>엔티티(노드)와 관계(엣지)로 구조화된 지식 표현:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">GPT</span><span class="o">-</span><span class="mi">4</span><span class="p">)</span> <span class="o">--</span><span class="p">[</span><span class="n">developed_by</span><span class="p">]</span><span class="o">--&gt;</span> <span class="p">(</span><span class="n">OpenAI</span><span class="p">)</span>
+<span class="p">(</span><span class="n">GPT</span><span class="o">-</span><span class="mi">4</span><span class="p">)</span> <span class="o">--</span><span class="p">[</span><span class="n">is_a</span><span class="p">]</span><span class="o">--&gt;</span> <span class="p">(</span><span class="n">LLM</span><span class="p">)</span>
+<span class="p">(</span><span class="n">GPT</span><span class="o">-</span><span class="mi">4</span><span class="p">)</span> <span class="o">--</span><span class="p">[</span><span class="n">uses</span><span class="p">]</span><span class="o">--&gt;</span> <span class="p">(</span><span class="n">Transformer</span><span class="p">)</span>
+<span class="p">(</span><span class="n">Transformer</span><span class="p">)</span> <span class="o">--</span><span class="p">[</span><span class="n">proposed_in</span><span class="p">]</span><span class="o">--&gt;</span> <span class="p">(</span><span class="n">Attention</span> <span class="n">Is</span> <span class="n">All</span> <span class="n">You</span> <span class="n">Need</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="triple">
+<h3>트리플(Triple) 구조<a class="headerlink" href="#triple" title="Link to this heading">#</a></h3>
+<div class="math notranslate nohighlight">
+\[
+\text{Knowledge Graph} = \{(h, r, t) | h \in E, r \in R, t \in E\}
+\]</div>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(h\)</span>: head entity (주어)</p></li>
+<li><p><span class="math notranslate nohighlight">\(r\)</span>: relation (관계)</p></li>
+<li><p><span class="math notranslate nohighlight">\(t\)</span>: tail entity (목적어)</p></li>
+</ul>
+</section>
+<section id="llm">
+<h3>LLM을 활용한 지식 그래프 구축<a class="headerlink" href="#llm" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_experimental.graph_transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">LLMGraphTransformer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.documents</span><span class="w"> </span><span class="kn">import</span> <span class="n">Document</span>
+
+<span class="n">llm_transformer</span> <span class="o">=</span> <span class="n">LLMGraphTransformer</span><span class="p">(</span><span class="n">llm</span><span class="o">=</span><span class="n">ChatOpenAI</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4&quot;</span><span class="p">))</span>
+
+<span class="n">documents</span> <span class="o">=</span> <span class="p">[</span><span class="n">Document</span><span class="p">(</span><span class="n">page_content</span><span class="o">=</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">트랜스포머는 Vaswani et al.이 2017년에 제안했다.</span>
+<span class="s2">BERT는 트랜스포머의 인코더를 사용하며, Google이 개발했다.</span>
+<span class="s2">GPT는 트랜스포머의 디코더를 사용하며, OpenAI가 개발했다.</span>
+<span class="s2">&quot;&quot;&quot;</span><span class="p">)]</span>
+
+<span class="n">graph_documents</span> <span class="o">=</span> <span class="n">llm_transformer</span><span class="o">.</span><span class="n">convert_to_graph_documents</span><span class="p">(</span><span class="n">documents</span><span class="p">)</span>
+
+<span class="c1"># 결과: 노드와 엣지 목록</span>
+<span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">graph_documents</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">nodes</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Node: </span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">rel</span> <span class="ow">in</span> <span class="n">graph_documents</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">relationships</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Edge: </span><span class="si">{</span><span class="n">rel</span><span class="o">.</span><span class="n">source</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2"> --[</span><span class="si">{</span><span class="n">rel</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2">]--&gt; </span><span class="si">{</span><span class="n">rel</span><span class="o">.</span><span class="n">target</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id2">
+<h2>27.2 그래프 기반 RAG 아키텍처 설계<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<section id="id3">
+<h3>하이브리드 RAG 아키텍처<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>[사용자 질문]
+    ↓
+[1. 엔티티 추출] → 질문에서 핵심 엔티티 식별
+    ↓
+[2a. 벡터 검색]  → 유사 문서 검색 (기존 RAG)
+[2b. 그래프 검색] → 관련 엔티티/관계 탐색 (Graph RAG)
+    ↓
+[3. 결과 통합] → 벡터 + 그래프 결과 결합
+    ↓
+[4. 생성] → 통합된 컨텍스트로 답변 생성
+</pre></div>
+</div>
+</section>
+<section id="neo4j">
+<h3>Neo4j 기반 구현<a class="headerlink" href="#neo4j" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_community.graphs</span><span class="w"> </span><span class="kn">import</span> <span class="n">Neo4jGraph</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chains</span><span class="w"> </span><span class="kn">import</span> <span class="n">GraphCypherQAChain</span>
+
+<span class="c1"># Neo4j 연결</span>
+<span class="n">graph</span> <span class="o">=</span> <span class="n">Neo4jGraph</span><span class="p">(</span>
+    <span class="n">url</span><span class="o">=</span><span class="s2">&quot;bolt://localhost:7687&quot;</span><span class="p">,</span>
+    <span class="n">username</span><span class="o">=</span><span class="s2">&quot;neo4j&quot;</span><span class="p">,</span>
+    <span class="n">password</span><span class="o">=</span><span class="s2">&quot;password&quot;</span>
+<span class="p">)</span>
+
+<span class="c1"># 그래프 QA 체인</span>
+<span class="n">chain</span> <span class="o">=</span> <span class="n">GraphCypherQAChain</span><span class="o">.</span><span class="n">from_llm</span><span class="p">(</span>
+    <span class="n">llm</span><span class="o">=</span><span class="n">ChatOpenAI</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4&quot;</span><span class="p">),</span>
+    <span class="n">graph</span><span class="o">=</span><span class="n">graph</span><span class="p">,</span>
+    <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span>
+
+<span class="c1"># LLM이 자연어 질문 → Cypher 쿼리 → 그래프 검색 → 답변 생성</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">chain</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">&quot;GPT-4를 개발한 회사와 그 회사의 다른 모델들은?&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="llm-cypher">
+<h3>LLM이 생성하는 Cypher 쿼리 예시<a class="headerlink" href="#llm-cypher" title="Link to this heading">#</a></h3>
+<div class="highlight-cypher notranslate"><div class="highlight"><pre><span></span><span class="k">MATCH</span><span class="w"> </span><span class="p">(</span><span class="n">m</span><span class="p">:</span><span class="n">Model</span><span class="w"> </span><span class="p">{</span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;GPT-4&#39;</span><span class="p">})</span><span class="o">-[</span><span class="p">:</span><span class="n">DEVELOPED_BY</span><span class="o">]-&gt;</span><span class="p">(</span><span class="n">c</span><span class="p">:</span><span class="n">Company</span><span class="p">)</span>
+<span class="k">MATCH</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="o">-[</span><span class="p">:</span><span class="n">DEVELOPED</span><span class="o">]-&gt;</span><span class="p">(</span><span class="n">other</span><span class="p">:</span><span class="n">Model</span><span class="p">)</span>
+<span class="k">RETURN</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">company</span><span class="p">,</span><span class="w"> </span><span class="k">collect</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">models</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id4">
+<h2>27.3 그래프 임베딩을 활용한 검색 성능 향상<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<section id="graph-embedding">
+<h3>그래프 임베딩(Graph Embedding)<a class="headerlink" href="#graph-embedding" title="Link to this heading">#</a></h3>
+<p>노드와 엣지를 벡터 공간에 매핑하여 유사도 검색 가능:</p>
+<div class="math notranslate nohighlight">
+\[
+\text{TransE}: \mathbf{h} + \mathbf{r} \approx \mathbf{t}
+\]</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Node2Vec으로 그래프 임베딩 생성</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">node2vec</span><span class="w"> </span><span class="kn">import</span> <span class="n">Node2Vec</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
+
+<span class="n">G</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">Graph</span><span class="p">()</span>
+<span class="c1"># 그래프 구축...</span>
+<span class="n">node2vec</span> <span class="o">=</span> <span class="n">Node2Vec</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">dimensions</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span> <span class="n">walk_length</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">num_walks</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">node2vec</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">min_count</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="c1"># 노드 유사도 검색</span>
+<span class="n">similar_nodes</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">wv</span><span class="o">.</span><span class="n">most_similar</span><span class="p">(</span><span class="s2">&quot;GPT-4&quot;</span><span class="p">,</span> <span class="n">topn</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="id5">
+<h3>텍스트 + 그래프 임베딩 결합<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">hybrid_embedding</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">entity</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> 
+                     <span class="n">text_model</span><span class="p">,</span> <span class="n">graph_model</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;텍스트와 그래프 임베딩의 가중 결합&quot;&quot;&quot;</span>
+    <span class="n">text_emb</span> <span class="o">=</span> <span class="n">text_model</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+    <span class="n">graph_emb</span> <span class="o">=</span> <span class="n">graph_model</span><span class="o">.</span><span class="n">wv</span><span class="p">[</span><span class="n">entity</span><span class="p">]</span>
+
+    <span class="c1"># 차원 정렬 (프로젝션)</span>
+    <span class="n">graph_emb_projected</span> <span class="o">=</span> <span class="n">projection_layer</span><span class="p">(</span><span class="n">graph_emb</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">alpha</span> <span class="o">*</span> <span class="n">text_emb</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">alpha</span><span class="p">)</span> <span class="o">*</span> <span class="n">graph_emb_projected</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id6">
+<h2>27.4 그래프 구조를 사용한 질의 확장과 생성 통합<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<section id="query-expansion">
+<h3>질의 확장 (Query Expansion)<a class="headerlink" href="#query-expansion" title="Link to this heading">#</a></h3>
+<p>그래프의 이웃 관계를 활용하여 검색 범위 확대:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">graph_query_expansion</span><span class="p">(</span><span class="n">question</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">graph</span><span class="p">,</span> <span class="n">llm</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="c1"># 1. 질문에서 엔티티 추출</span>
+    <span class="n">entities</span> <span class="o">=</span> <span class="n">extract_entities</span><span class="p">(</span><span class="n">question</span><span class="p">,</span> <span class="n">llm</span><span class="p">)</span>
+
+    <span class="c1"># 2. 그래프에서 관련 엔티티 탐색 (1-hop, 2-hop)</span>
+    <span class="n">expanded_entities</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">entity</span> <span class="ow">in</span> <span class="n">entities</span><span class="p">:</span>
+        <span class="n">neighbors</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">get_neighbors</span><span class="p">(</span><span class="n">entity</span><span class="p">,</span> <span class="n">max_hops</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+        <span class="n">expanded_entities</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">neighbors</span><span class="p">)</span>
+
+    <span class="c1"># 3. 확장된 엔티티로 추가 질의 생성</span>
+    <span class="n">expanded_queries</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">question</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">entity</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">entity</span> <span class="ow">in</span> <span class="n">expanded_entities</span>
+    <span class="p">]</span>
+    <span class="k">return</span> <span class="n">expanded_queries</span>
+</pre></div>
+</div>
+</section>
+<section id="id7">
+<h3>컨텍스트 그래프 구성<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">build_context_subgraph</span><span class="p">(</span><span class="n">question</span><span class="p">,</span> <span class="n">entities</span><span class="p">,</span> <span class="n">graph</span><span class="p">,</span> <span class="n">max_depth</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;질문 관련 서브그래프를 컨텍스트로 구성&quot;&quot;&quot;</span>
+    <span class="n">subgraph_triples</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">for</span> <span class="n">entity</span> <span class="ow">in</span> <span class="n">entities</span><span class="p">:</span>
+        <span class="c1"># BFS로 관련 트리플 수집</span>
+        <span class="n">triples</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">bfs_triples</span><span class="p">(</span><span class="n">entity</span><span class="p">,</span> <span class="n">max_depth</span><span class="o">=</span><span class="n">max_depth</span><span class="p">)</span>
+        <span class="n">subgraph_triples</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">triples</span><span class="p">)</span>
+
+    <span class="c1"># 트리플을 자연어로 변환</span>
+    <span class="n">context</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">&quot;- </span><span class="si">{</span><span class="n">h</span><span class="si">}</span><span class="s2">는 </span><span class="si">{</span><span class="n">r</span><span class="si">}</span><span class="s2"> 관계로 </span><span class="si">{</span><span class="n">t</span><span class="si">}</span><span class="s2">와 연결됨&quot;</span>
+        <span class="k">for</span> <span class="n">h</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">subgraph_triples</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">context</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id8">
+<h2>27.5 그래프 RAG 활용 사례<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>도메인</p></th>
+<th class="head"><p>활용</p></th>
+<th class="head"><p>이점</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>의학/바이오</p></td>
+<td><p>약물-질병-유전자 관계 검색</p></td>
+<td><p>다중 관계 추론</p></td>
+</tr>
+<tr class="row-odd"><td><p>법률</p></td>
+<td><p>판례-법조문-개념 연결</p></td>
+<td><p>구조적 근거 제시</p></td>
+</tr>
+<tr class="row-even"><td><p>기업 지식관리</p></td>
+<td><p>프로젝트-인력-기술 매핑</p></td>
+<td><p>조직 내 지식 탐색</p></td>
+</tr>
+<tr class="row-odd"><td><p>학술 연구</p></td>
+<td><p>논문-저자-주제 네트워크</p></td>
+<td><p>연구 동향 파악</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id9">
+<h2>27.6 그래프 기반 RAG의 과제와 해결 방안<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
+<section id="id10">
+<h3>주요 과제<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>그래프 구축 비용</strong>: 지식 그래프 생성 및 유지 관리 비용</p></li>
+<li><p><strong>불완전성</strong>: 그래프에 누락된 관계 존재</p></li>
+<li><p><strong>스케일링</strong>: 대규모 그래프에서의 검색 효율</p></li>
+<li><p><strong>동적 업데이트</strong>: 새로운 정보 반영</p></li>
+</ol>
+</section>
+<section id="id11">
+<h3>해결 방안<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>LLM 기반 자동 그래프 구축</strong>: LLM으로 텍스트에서 트리플 자동 추출</p></li>
+<li><p><strong>그래프 완성(Graph Completion)</strong>: 누락된 관계 예측</p></li>
+<li><p><strong>증분 업데이트</strong>: 새 문서 추가 시 그래프 증분 갱신</p></li>
+<li><p><strong>하이브리드 검색</strong>: 그래프가 부족한 부분은 벡터 검색으로 보완</p></li>
+</ul>
+</section>
+</section>
+<section id="id12">
+<h2>27.7 요약<a class="headerlink" href="#id12" title="Link to this heading">#</a></h2>
+<div class="important admonition">
+<p class="admonition-title">Chapter Summary</p>
+<ul class="simple">
+<li><p>Graph RAG는 <strong>벡터 검색 + 지식 그래프</strong>를 결합한 하이브리드 접근</p></li>
+<li><p>엔티티 간 <strong>관계와 구조적 정보</strong>를 활용하여 더 정확한 검색/생성 가능</p></li>
+<li><p>Neo4j + LLM으로 <strong>자연어 → Cypher 쿼리</strong> 변환 자동화</p></li>
+<li><p>그래프 임베딩(TransE, Node2Vec)으로 유사도 기반 그래프 검색</p></li>
+<li><p>의학, 법률, 학술 등 <strong>관계가 중요한 도메인</strong>에서 특히 효과적</p></li>
+</ul>
+</div>
+<section id="id13">
+<h3>핵심 논문<a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Edge et al. (2024) - “From Local to Global: A Graph RAG Approach to Query-Focused Summarization”</p></li>
+<li><p>Pan et al. (2024) - “Unifying Large Language Models and Knowledge Graphs: A Roadmap”</p></li>
+</ul>
+</section>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -360,7 +659,7 @@
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">이전</p>
-        <p class="prev-next-title">(작성 예정)</p>
+        <p class="prev-next-title">26장: 검색 증강 생성(RAG)</p>
       </div>
     </a>
     <a class="right-next"
@@ -368,7 +667,7 @@
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">다음</p>
-        <p class="prev-next-title">(작성 예정)</p>
+        <p class="prev-next-title">28장: 고급 RAG</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -378,6 +677,54 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 내용
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">27.1 그래프 기반 지식 표현 개요</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#knowledge-graph">지식 그래프(Knowledge Graph)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#triple">트리플(Triple) 구조</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#llm">LLM을 활용한 지식 그래프 구축</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">27.2 그래프 기반 RAG 아키텍처 설계</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">하이브리드 RAG 아키텍처</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#neo4j">Neo4j 기반 구현</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#llm-cypher">LLM이 생성하는 Cypher 쿼리 예시</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">27.3 그래프 임베딩을 활용한 검색 성능 향상</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-embedding">그래프 임베딩(Graph Embedding)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">텍스트 + 그래프 임베딩 결합</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">27.4 그래프 구조를 사용한 질의 확장과 생성 통합</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#query-expansion">질의 확장 (Query Expansion)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">컨텍스트 그래프 구성</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">27.5 그래프 RAG 활용 사례</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">27.6 그래프 기반 RAG의 과제와 해결 방안</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">주요 과제</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">해결 방안</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">27.7 요약</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">핵심 논문</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>
