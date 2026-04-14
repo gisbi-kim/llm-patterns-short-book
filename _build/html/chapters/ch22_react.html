@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>22장: 추리 및 실행(ReAct) &#8212; LLM 디자인 패턴: 고급 프롬프트 엔지니어링 &amp; RAG</title>
+    <title>1-3장: 추리 및 실행(ReAct) &#8212; LLM 디자인 패턴: 고급 프롬프트 엔지니어링 &amp; RAG</title>
   
   
   
@@ -65,8 +65,8 @@
     <link rel="canonical" href="https://gisbi-kim.github.io/llm-design-patterns-ebook/chapters/ch22_react.html" />
     <link rel="index" title="색인" href="../genindex.html" />
     <link rel="search" title="검색" href="../search.html" />
-    <link rel="next" title="23장: 무관찰 추리(ReWOO)" href="ch23_rewoo.html" />
-    <link rel="prev" title="21장: 사고 트리(Tree-of-Thoughts) 프롬프팅" href="ch21_tot.html" />
+    <link rel="next" title="1-4장: 무관찰 추리(ReWOO)" href="ch23_rewoo.html" />
+    <link rel="prev" title="1-2장: 사고 트리(Tree-of-Thoughts) 프롬프팅" href="ch21_tot.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="ko"/>
   <meta name="docsearch:version" content="" />
@@ -156,22 +156,22 @@
 </button></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
-        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 4: 고급 프롬프트 엔지니어링 기술</span></p>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 1: 고급 프롬프트 엔지니어링 기술</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="ch20_cot.html">20장: 사고 연쇄(Chain-of-Thought) 프롬프팅</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch21_tot.html">21장: 사고 트리(Tree-of-Thoughts) 프롬프팅</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">22장: 추리 및 실행(ReAct)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch23_rewoo.html">23장: 무관찰 추리(ReWOO)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch24_reflection.html">24장: 반성 기법(Reflection)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch25_multi_step_reasoning.html">25장: 자동 다단계 추리와 도구 사용</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch20_cot.html">1-1장: 사고 연쇄(Chain-of-Thought) 프롬프팅</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch21_tot.html">1-2장: 사고 트리(Tree-of-Thoughts) 프롬프팅</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">1-3장: 추리 및 실행(ReAct)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch23_rewoo.html">1-4장: 무관찰 추리(ReWOO)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch24_reflection.html">1-5장: 반성 기법(Reflection)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch25_multi_step_reasoning.html">1-6장: 자동 다단계 추리와 도구 사용</a></li>
 </ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 5: 검색 및 지식 통합</span></p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 2: 검색 및 지식 통합</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="ch26_rag.html">26장: 검색 증강 생성(RAG)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch27_graph_rag.html">27장: 그래프 기반 RAG</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch28_advanced_rag.html">28장: 고급 RAG</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch29_rag_evaluation.html">29장: RAG 시스템 평가</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch30_agentic_patterns.html">30장: 에이전틱 패턴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch26_rag.html">2-1장: 검색 증강 생성(RAG)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch27_graph_rag.html">2-2장: 그래프 기반 RAG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch28_advanced_rag.html">2-3장: 고급 RAG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch29_rag_evaluation.html">2-4장: RAG 시스템 평가</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch30_agentic_patterns.html">2-5장: 에이전틱 패턴</a></li>
 </ul>
 
     </div>
@@ -307,7 +307,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>22장: 추리 및 실행(ReAct)</h1>
+    <h1>1-3장: 추리 및 실행(ReAct)</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -317,38 +317,38 @@
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">22.1 랭체인으로 ReAct 구현</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">1-3.1 랭체인으로 ReAct 구현</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">ReAct 패턴의 핵심</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">기본 구현</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">22.1.1 ReAct 문서 저장소</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">1-3.1.1 ReAct 문서 저장소</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lcel-react">22.2 LCEL로 ReAct 에이전트 구축하기</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reactsingleinputoutputparser">22.2.1 ReActSingleInputOutputParser</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#agentexecutor">22.2.2 AgentExecutor로 에이전트를 실행</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lcel-react">1-3.2 LCEL로 ReAct 에이전트 구축하기</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reactsingleinputoutputparser">1-3.2.1 ReActSingleInputOutputParser</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#agentexecutor">1-3.2.2 AgentExecutor로 에이전트를 실행</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">22.3 과업을 완료하고 문제를 해결하기</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">1-3.3 과업을 완료하고 문제를 해결하기</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">ReAct의 과업 해결 패턴</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">실전 예시: 멀티 소스 정보 통합</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">22.4 ReAct의 성능 평가</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">1-3.4 ReAct의 성능 평가</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">벤치마크 결과</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">ReAct가 우수한 이유</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">22.5 안전, 제어, 윤리적 고려 사항</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">1-3.5 안전, 제어, 윤리적 고려 사항</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">안전 제어 메커니즘</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">주요 고려사항</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">22.6 한계 및 향후 방향</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">1-3.6 한계 및 향후 방향</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">현재 한계</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">향후 방향</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">22.7 요약</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">1-3.7 요약</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">핵심 논문</a></li>
 </ul>
 </li>
@@ -364,14 +364,14 @@
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="react">
-<h1>22장: 추리 및 실행(ReAct)<a class="headerlink" href="#react" title="Link to this heading">#</a></h1>
+<h1>1-3장: 추리 및 실행(ReAct)<a class="headerlink" href="#react" title="Link to this heading">#</a></h1>
 <div class="tip admonition">
 <p class="admonition-title">핵심 요약</p>
 <p>ReAct(Reasoning + Acting)는 LLM이 <strong>추론(Thought)과 행동(Action)을 교차 수행</strong>하여
 외부 환경과 상호작용하면서 문제를 해결하는 프레임워크이다.</p>
 </div>
 <section id="id1">
-<h2>22.1 랭체인으로 ReAct 구현<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<h2>1-3.1 랭체인으로 ReAct 구현<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <section id="id2">
 <h3>ReAct 패턴의 핵심<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
 <p>ReAct는 LLM의 추론 능력과 외부 도구 사용 능력을 결합한다.</p>
@@ -420,7 +420,7 @@
 </div>
 </section>
 <section id="id4">
-<h3>22.1.1 ReAct 문서 저장소<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<h3>1-3.1.1 ReAct 문서 저장소<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
 <p>ReAct에서 **검색 도구(Retriever)**를 활용한 QA 시스템:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">langchain.document_loaders</span><span class="w"> </span><span class="kn">import</span> <span class="n">TextLoader</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">langchain.vectorstores</span><span class="w"> </span><span class="kn">import</span> <span class="n">FAISS</span>
@@ -443,7 +443,7 @@
 </section>
 </section>
 <section id="lcel-react">
-<h2>22.2 LCEL로 ReAct 에이전트 구축하기<a class="headerlink" href="#lcel-react" title="Link to this heading">#</a></h2>
+<h2>1-3.2 LCEL로 ReAct 에이전트 구축하기<a class="headerlink" href="#lcel-react" title="Link to this heading">#</a></h2>
 <p>LangChain Expression Language(LCEL)를 사용한 더 유연한 구현:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.prompts</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChatPromptTemplate</span><span class="p">,</span> <span class="n">MessagesPlaceholder</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">langchain.agents.format_scratchpad</span><span class="w"> </span><span class="kn">import</span> <span class="n">format_to_openai_function_messages</span>
@@ -472,7 +472,7 @@
 </pre></div>
 </div>
 <section id="reactsingleinputoutputparser">
-<h3>22.2.1 ReActSingleInputOutputParser<a class="headerlink" href="#reactsingleinputoutputparser" title="Link to this heading">#</a></h3>
+<h3>1-3.2.1 ReActSingleInputOutputParser<a class="headerlink" href="#reactsingleinputoutputparser" title="Link to this heading">#</a></h3>
 <p>ReAct 에이전트의 출력을 파싱하는 핵심 컴포넌트:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">langchain.agents.output_parsers</span><span class="w"> </span><span class="kn">import</span> <span class="n">ReActSingleInputOutputParser</span>
 
@@ -486,7 +486,7 @@
 </div>
 </section>
 <section id="agentexecutor">
-<h3>22.2.2 AgentExecutor로 에이전트를 실행<a class="headerlink" href="#agentexecutor" title="Link to this heading">#</a></h3>
+<h3>1-3.2.2 AgentExecutor로 에이전트를 실행<a class="headerlink" href="#agentexecutor" title="Link to this heading">#</a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">langchain.agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">AgentExecutor</span>
 
 <span class="n">executor</span> <span class="o">=</span> <span class="n">AgentExecutor</span><span class="p">(</span>
@@ -504,7 +504,7 @@
 </section>
 </section>
 <section id="id5">
-<h2>22.3 과업을 완료하고 문제를 해결하기<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<h2>1-3.3 과업을 완료하고 문제를 해결하기<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
 <section id="id6">
 <h3>ReAct의 과업 해결 패턴<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>[단순 검색]
@@ -537,7 +537,7 @@ Finish
 </section>
 </section>
 <section id="id8">
-<h2>22.4 ReAct의 성능 평가<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
+<h2>1-3.4 ReAct의 성능 평가<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
 <section id="id9">
 <h3>벤치마크 결과<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -584,7 +584,7 @@ Finish
 </section>
 </section>
 <section id="id11">
-<h2>22.5 안전, 제어, 윤리적 고려 사항<a class="headerlink" href="#id11" title="Link to this heading">#</a></h2>
+<h2>1-3.5 안전, 제어, 윤리적 고려 사항<a class="headerlink" href="#id11" title="Link to this heading">#</a></h2>
 <section id="id12">
 <h3>안전 제어 메커니즘<a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">SafeAgentExecutor</span><span class="p">(</span><span class="n">AgentExecutor</span><span class="p">):</span>
@@ -613,7 +613,7 @@ Finish
 </section>
 </section>
 <section id="id14">
-<h2>22.6 한계 및 향후 방향<a class="headerlink" href="#id14" title="Link to this heading">#</a></h2>
+<h2>1-3.6 한계 및 향후 방향<a class="headerlink" href="#id14" title="Link to this heading">#</a></h2>
 <section id="id15">
 <h3>현재 한계<a class="headerlink" href="#id15" title="Link to this heading">#</a></h3>
 <ol class="arabic simple">
@@ -634,7 +634,7 @@ Finish
 </section>
 </section>
 <section id="id17">
-<h2>22.7 요약<a class="headerlink" href="#id17" title="Link to this heading">#</a></h2>
+<h2>1-3.7 요약<a class="headerlink" href="#id17" title="Link to this heading">#</a></h2>
 <div class="important admonition">
 <p class="admonition-title">Chapter Summary</p>
 <ul class="simple">
@@ -691,7 +691,7 @@ Finish
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">이전</p>
-        <p class="prev-next-title">21장: 사고 트리(Tree-of-Thoughts) 프롬프팅</p>
+        <p class="prev-next-title">1-2장: 사고 트리(Tree-of-Thoughts) 프롬프팅</p>
       </div>
     </a>
     <a class="right-next"
@@ -699,7 +699,7 @@ Finish
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">다음</p>
-        <p class="prev-next-title">23장: 무관찰 추리(ReWOO)</p>
+        <p class="prev-next-title">1-4장: 무관찰 추리(ReWOO)</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -721,38 +721,38 @@ Finish
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">22.1 랭체인으로 ReAct 구현</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">1-3.1 랭체인으로 ReAct 구현</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">ReAct 패턴의 핵심</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">기본 구현</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">22.1.1 ReAct 문서 저장소</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">1-3.1.1 ReAct 문서 저장소</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lcel-react">22.2 LCEL로 ReAct 에이전트 구축하기</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reactsingleinputoutputparser">22.2.1 ReActSingleInputOutputParser</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#agentexecutor">22.2.2 AgentExecutor로 에이전트를 실행</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lcel-react">1-3.2 LCEL로 ReAct 에이전트 구축하기</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reactsingleinputoutputparser">1-3.2.1 ReActSingleInputOutputParser</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#agentexecutor">1-3.2.2 AgentExecutor로 에이전트를 실행</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">22.3 과업을 완료하고 문제를 해결하기</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">1-3.3 과업을 완료하고 문제를 해결하기</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">ReAct의 과업 해결 패턴</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">실전 예시: 멀티 소스 정보 통합</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">22.4 ReAct의 성능 평가</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">1-3.4 ReAct의 성능 평가</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">벤치마크 결과</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">ReAct가 우수한 이유</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">22.5 안전, 제어, 윤리적 고려 사항</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">1-3.5 안전, 제어, 윤리적 고려 사항</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">안전 제어 메커니즘</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">주요 고려사항</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">22.6 한계 및 향후 방향</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">1-3.6 한계 및 향후 방향</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">현재 한계</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">향후 방향</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">22.7 요약</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">1-3.7 요약</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">핵심 논문</a></li>
 </ul>
 </li>

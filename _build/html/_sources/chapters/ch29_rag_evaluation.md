@@ -1,4 +1,4 @@
-# 29장: RAG 시스템 평가
+# 2-4장: RAG 시스템 평가
 
 ```{admonition} 핵심 요약
 :class: tip
@@ -6,18 +6,18 @@ RAG 시스템 평가는 **검색 품질**과 **생성 품질**을 모두 측정�
 자동화된 지표와 인간 평가를 결합한 다면적 접근이 필요하다.
 ```
 
-## 29.1 RAG 시스템 평가의 도전 과제
+## 2-4.1 RAG 시스템 평가의 도전 과제
 
-### 29.1.1 검색과 생성의 상호작용
+### 2-4.1.1 검색과 생성의 상호작용
 
 검색이 좋아도 생성이 나쁠 수 있고, 그 반대도 가능하다.
 **어느 컴포넌트가 최종 품질에 영향을 미치는지** 분리(attribution)하기 어렵다.
 
-### 29.1.2 컨텍스트 민감형 평가
+### 2-4.1.2 컨텍스트 민감형 평가
 
 같은 질문도 검색된 문서에 따라 답변이 달라지므로, 평가가 검색 결과에 의존적이다.
 
-### 29.1.3~29.1.8 기타 도전 과제
+### 2-4.1.3~2-4.1.8 기타 도전 과제
 
 | 과제 | 설명 |
 |------|------|
@@ -28,9 +28,9 @@ RAG 시스템 평가는 **검색 품질**과 **생성 품질**을 모두 측정�
 | 동적 지식 | 시간에 따라 변하는 정보의 최신성 평가 |
 | 계산 비용 | 대규모 평가의 시간/비용 부담 |
 
-## 29.2 검색 품질 평가 지표
+## 2-4.2 검색 품질 평가 지표
 
-### 29.2.1 Recall@k
+### 2-4.2.1 Recall@k
 
 상위 $k$개의 검색 결과에 관련 문서가 포함된 비율:
 
@@ -44,7 +44,7 @@ def recall_at_k(retrieved_ids: list, relevant_ids: set, k: int) -> float:
     return len(top_k & relevant_ids) / len(relevant_ids)
 ```
 
-### 29.2.2 Precision@k
+### 2-4.2.2 Precision@k
 
 상위 $k$개 중 실제로 관련 있는 문서의 비율:
 
@@ -52,7 +52,7 @@ $$
 \text{Precision@k} = \frac{|\text{relevant docs in top-k}|}{k}
 $$
 
-### 29.2.3 평균 역순위(MRR)
+### 2-4.2.3 평균 역순위(MRR)
 
 첫 번째 관련 문서의 순위에 대한 역수:
 
@@ -73,7 +73,7 @@ def mrr(queries_results: list[tuple[list, set]]) -> float:
     return sum(reciprocal_ranks) / len(reciprocal_ranks)
 ```
 
-### 29.2.4 정규화된 할인 누적 이득(NDCG@k)
+### 2-4.2.4 정규화된 할인 누적 이득(NDCG@k)
 
 순위가 높을수록 가중치를 더 부여:
 
@@ -102,15 +102,15 @@ def ndcg_at_k(relevances: list[int], k: int) -> float:
     return dcg / idcg if idcg > 0 else 0.0
 ```
 
-## 29.3 검색 지표에 관한 고려 사항
+## 2-4.3 검색 지표에 관한 고려 사항
 
 - **k 값 선택**: LLM 컨텍스트 윈도우와 비용을 고려하여 결정 (보통 k=3~10)
 - **관련도 이진 vs 등급**: 이진(0/1)보다 등급(0~3)이 더 세밀한 평가 가능
 - **지표 간 트레이드오프**: Recall을 높이면 Precision이 낮아지는 경향
 
-## 29.4 검색된 정보의 관련성 평가
+## 2-4.4 검색된 정보의 관련성 평가
 
-### 29.4.1 LLM-as-Judge로 관련성 평가
+### 2-4.4.1 LLM-as-Judge로 관련성 평가
 
 ```python
 def llm_relevance_judge(question: str, document: str, llm) -> dict:
@@ -129,9 +129,9 @@ def llm_relevance_judge(question: str, document: str, llm) -> dict:
     return parse_evaluation(llm.invoke(prompt))
 ```
 
-## 29.5 검색이 생성 성능에 미치는 영향 측정
+## 2-4.5 검색이 생성 성능에 미치는 영향 측정
 
-### 29.5.1 주요 지표
+### 2-4.5.1 주요 지표
 
 | 지표 | 설명 | 측정 방법 |
 |------|------|----------|
@@ -167,9 +167,9 @@ result = evaluate(
 print(result)
 ```
 
-## 29.6 RAG 시스템의 종단 간 평가
+## 2-4.6 RAG 시스템의 종단 간 평가
 
-### 29.6.1 평가 전략
+### 2-4.6.1 평가 전략
 
 ```python
 class RAGEvaluator:
@@ -208,9 +208,9 @@ class RAGEvaluator:
                 for k in metrics}
 ```
 
-## 29.7 RAG에 대한 인간 평가 기법
+## 2-4.7 RAG에 대한 인간 평가 기법
 
-### 29.7.1 인간 평가 모범 사례
+### 2-4.7.1 인간 평가 모범 사례
 
 - **이중 평가**: 최소 2명의 평가자가 독립적으로 평가
 - **명확한 가이드라인**: 평가 기준과 예시를 상세히 제공
@@ -226,7 +226,7 @@ class RAGEvaluator:
 5. 근거 (1-5): 답변의 근거가 명시되어 있는가?
 ```
 
-## 29.8 RAG 평가용 벤치마크와 데이터셋
+## 2-4.8 RAG 평가용 벤치마크와 데이터셋
 
 | 벤치마크 | 과업 유형 | 규모 | 특징 |
 |---------|----------|------|------|
@@ -236,7 +236,7 @@ class RAGEvaluator:
 | KILT | 다양한 지식 과업 | 여러 | 통합 벤치마크 |
 | RGB | RAG 특화 | - | 노이즈, 반사실 포함 |
 
-## 29.9 요약
+## 2-4.9 요약
 
 ```{admonition} Chapter Summary
 :class: important

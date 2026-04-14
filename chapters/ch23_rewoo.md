@@ -1,4 +1,4 @@
-# 23장: 무관찰 추리(ReWOO)
+# 1-4장: 무관찰 추리(ReWOO)
 
 ```{admonition} 핵심 요약
 :class: tip
@@ -6,7 +6,7 @@ ReWOO(Reasoning Without Observation)는 ReAct의 개선 버전으로,
 **모든 추론과 계획을 먼저 수립**한 뒤 도구를 실행하여 토큰 소비와 지연을 크게 줄이는 기법이다.
 ```
 
-## 23.1 랭그래프로 ReWOO 구현하기
+## 1-4.1 랭그래프로 ReWOO 구현하기
 
 ### ReAct vs ReWOO
 
@@ -111,7 +111,7 @@ Plan: 1인당 GDP를 계산한다
 
 `#E3`의 입력에서 `#E1`과 `#E2`는 Worker 실행 시 실제 결과로 치환된다.
 
-## 23.2 ReWOO의 장점
+## 1-4.2 ReWOO의 장점
 
 ### 토큰 효율성
 
@@ -158,7 +158,7 @@ async def parallel_worker(state: ReWOOState) -> ReWOOState:
 2. **디버깅 용이**: 계획과 실행이 분리되어 어느 단계에서 문제가 있는지 쉽게 파악
 3. **비용 예측 가능**: LLM 호출 횟수가 고정적 (2회)
 
-## 23.3 품질 평가와 윤리적 고려 사항
+## 1-4.3 품질 평가와 윤리적 고려 사항
 
 ### 품질 평가
 
@@ -193,14 +193,14 @@ def evaluate_rewoo(task, plan, results, answer, gold_answer):
 - **ReWOO 선택**: 비용/지연 최적화가 중요하고, 과업이 비교적 예측 가능한 경우
 ```
 
-## 23.4 미래 방향
+## 1-4.4 미래 방향
 
 - **Adaptive ReWOO**: 계획 실패 시 자동으로 재계획하는 하이브리드 방식
 - **Hierarchical Planning**: 상위 계획 → 하위 세부 계획의 계층적 접근
 - **Learning to Plan**: 과거 성공/실패 경험에서 계획 패턴 학습
 - **ReWOO + Self-Consistency**: 여러 계획을 생성하고 최적의 것 선택
 
-## 23.5 요약
+## 1-4.5 요약
 
 ```{admonition} Chapter Summary
 :class: important

@@ -1,4 +1,4 @@
-# 26장: 검색 증강 생성(RAG)
+# 2-1장: 검색 증강 생성(RAG)
 
 ```{admonition} 핵심 요약
 :class: tip
@@ -6,7 +6,7 @@ RAG(Retrieval-Augmented Generation)는 LLM의 지식을 **외부 문서 검색�
 최신 정보 반영과 환각(hallucination) 감소를 달성하는 핵심 아키텍처 패턴이다.
 ```
 
-## 26.1 간단한 RAG 시스템 구축
+## 2-1.1 간단한 RAG 시스템 구축
 
 ### RAG의 기본 구조
 
@@ -69,9 +69,9 @@ rag_chain = (
 answer = rag_chain.invoke("트랜스포머의 어텐션 메커니즘은 어떻게 작동하나요?")
 ```
 
-## 26.2 검색을 위한 임베딩과 색인 기법
+## 2-1.2 검색을 위한 임베딩과 색인 기법
 
-### 26.2.1 임베딩(Embedding)
+### 2-1.2.1 임베딩(Embedding)
 
 텍스트를 고차원 벡터 공간에 매핑하여 의미적 유사도를 계산할 수 있게 한다.
 
@@ -89,7 +89,7 @@ $$
 | e5-mistral-7b-instruct | 4096 | ~66 | 오픈소스, 대형 |
 | Cohere embed-v3 | 1024 | ~65 | 다국어 강점 |
 
-### 26.2.2 색인(Indexing)
+### 2-1.2.2 색인(Indexing)
 
 #### Flat Index (brute-force)
 ```python
@@ -123,7 +123,7 @@ index.hnsw.efSearch = 64
 | HNSW | O(log N) | 높음 | 98%+ | 1M~100M |
 | PQ | O(√N) | 낮음 | 85%+ | > 10M |
 
-### 26.2.3 임베딩, 색인, 검색 시연
+### 2-1.2.3 임베딩, 색인, 검색 시연
 
 ```python
 import faiss
@@ -155,7 +155,7 @@ for i, idx in enumerate(indices[0]):
     print(f"Rank {i+1}: {documents[idx]} (score: {distances[0][i]:.4f})")
 ```
 
-## 26.3 검색 질의 작성 전략
+## 2-1.3 검색 질의 작성 전략
 
 ### Query Transformation 기법
 
@@ -192,7 +192,7 @@ def multi_query_retrieval(question: str, retriever, llm) -> list:
     return list(all_docs)
 ```
 
-## 26.4 검색된 정보를 LLM 생성과 통합하기
+## 2-1.4 검색된 정보를 LLM 생성과 통합하기
 
 ### 컨텍스트 압축(Context Compression)
 
@@ -225,7 +225,7 @@ citation_prompt = """
 """
 ```
 
-## 26.5 RAG의 도전 과제와 발전 방향
+## 2-1.5 RAG의 도전 과제와 발전 방향
 
 ### 주요 도전 과제
 
@@ -237,7 +237,7 @@ citation_prompt = """
 | 환각 | 검색 결과를 왜곡 | Faithful generation |
 | 최신성 | 인덱스 업데이트 지연 | Streaming indexing |
 
-## 26.6 요약
+## 2-1.6 요약
 
 ```{admonition} Chapter Summary
 :class: important

@@ -1,4 +1,4 @@
-# 28장: 고급 RAG
+# 2-3장: 고급 RAG
 
 ```{admonition} 핵심 요약
 :class: tip
@@ -6,7 +6,7 @@
 정교한 기법을 적용하여 검색과 생성 품질을 크게 향상시킨다.
 ```
 
-## 28.1 다단계 및 반복 검색 기법
+## 2-3.1 다단계 및 반복 검색 기법
 
 ### Iterative Retrieval
 
@@ -70,7 +70,7 @@ class RecursiveRetriever:
         return current_docs
 ```
 
-## 28.2 컨텍스트와 과업에 기반한 적응형 검색
+## 2-3.2 컨텍스트와 과업에 기반한 적응형 검색
 
 ### Self-RAG (자기 반성적 RAG)
 
@@ -135,7 +135,7 @@ class SelfRAG:
   └── Incorrect → 웹 검색으로 대체
 ```
 
-## 28.3 메타학습을 통한 검색 개선
+## 2-3.3 메타학습을 통한 검색 개선
 
 ### 검색 전략 자동 선택
 
@@ -158,7 +158,7 @@ class MetaRetriever:
         return strategy(question)
 ```
 
-## 28.4 RAG와 다른 프롬프팅 기법의 결합
+## 2-3.4 RAG와 다른 프롬프팅 기법의 결합
 
 ### RAG + CoT
 
@@ -196,7 +196,7 @@ web_tool = Tool(
 agent = initialize_agent([rag_tool, web_tool], llm)
 ```
 
-## 28.5 RAG의 모호성과 불확실성 처리
+## 2-3.5 RAG의 모호성과 불확실성 처리
 
 ### 충돌하는 정보 처리
 
@@ -231,7 +231,7 @@ def score_response_confidence(question, context, answer, llm):
     return llm.invoke(prompt)
 ```
 
-## 28.6 RAG의 대규모 지식 기반 확장
+## 2-3.6 RAG의 대규모 지식 기반 확장
 
 ### Scaling 전략
 
@@ -242,7 +242,7 @@ def score_response_confidence(question, context, answer, llm):
 | 라우팅 | 질의 유형에 따라 다른 인덱스 검색 | 다중 도메인 |
 | 캐싱 | 빈번한 질의 결과 캐싱 | 높은 QPS |
 
-## 28.7 RAG 연구의 미래 방향
+## 2-3.7 RAG 연구의 미래 방향
 
 - **Long-context RAG**: 100K+ 토큰 윈도우에서의 RAG 최적화
 - **Multimodal RAG**: 이미지, 표, 차트를 포함한 검색 및 생성
@@ -250,7 +250,7 @@ def score_response_confidence(question, context, answer, llm):
 - **Personalized RAG**: 사용자별 맞춤형 검색 및 생성
 - **Evaluation-driven RAG**: 자동 평가 기반 RAG 파이프라인 최적화
 
-## 28.8 요약
+## 2-3.8 요약
 
 ```{admonition} Chapter Summary
 :class: important

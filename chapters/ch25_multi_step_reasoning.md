@@ -1,4 +1,4 @@
-# 25장: 자동 다단계 추리와 도구 사용
+# 1-6장: 자동 다단계 추리와 도구 사용
 
 ```{admonition} 핵심 요약
 :class: tip
@@ -6,7 +6,7 @@
 자동으로 하위 과업으로 분해**하고, 적절한 도구를 선택·실행하여 해결하는 통합 프레임워크이다.
 ```
 
-## 25.1 복잡한 과업 분해를 위한 프롬프팅 설계
+## 1-6.1 복잡한 과업 분해를 위한 프롬프팅 설계
 
 ### 과업 분해(Task Decomposition) 패턴
 
@@ -52,7 +52,7 @@ decomposition_prompt = """
 | 재귀 분해 | 하위 과업을 다시 분해 | 매우 복잡한 과업 |
 | 조건 분해 | 중간 결과에 따라 다음 단계 결정 | 분기가 있는 과업 |
 
-## 25.2 외부 도구 통합
+## 1-6.2 외부 도구 통합
 
 ### 도구 정의 및 레지스트리
 
@@ -125,7 +125,7 @@ tool_selection_prompt = """
 """
 ```
 
-## 25.3 자동 도구 선택 및 사용 구현
+## 1-6.3 자동 도구 선택 및 사용 구현
 
 ### ART(Automatic Reasoning and Tool-use) 구현
 
@@ -190,7 +190,7 @@ class AutoReasoningAgent:
         return self.llm.invoke(prompt)
 ```
 
-## 25.4 복잡한 문제 해결
+## 1-6.4 복잡한 문제 해결
 
 ### 예시: 연구 논문 서베이 자동화
 
@@ -209,7 +209,7 @@ async def automated_survey(topic: str) -> str:
     return agent.solve(task)
 ```
 
-## 25.5 다단계 추리와 도구 사용 평가
+## 1-6.5 다단계 추리와 도구 사용 평가
 
 ### 평가 차원
 
@@ -241,7 +241,7 @@ def evaluate_multi_step(task, plan, execution_trace, final_answer, gold):
     return metrics
 ```
 
-## 25.6 도전 과제와 미래 방향
+## 1-6.6 도전 과제와 미래 방향
 
 ### 현재 도전 과제
 
@@ -257,7 +257,7 @@ def evaluate_multi_step(task, plan, execution_trace, final_answer, gold):
 - **Meta-Reasoning**: 언제 도구를 쓸지, 언제 내부 지식을 쓸지 자동 판단
 - **Collaborative Agents**: 여러 전문 에이전트가 협력하여 복잡한 과업 해결
 
-## 25.7 요약
+## 1-6.7 요약
 
 ```{admonition} Chapter Summary
 :class: important

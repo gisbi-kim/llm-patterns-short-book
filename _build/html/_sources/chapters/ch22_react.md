@@ -1,4 +1,4 @@
-# 22장: 추리 및 실행(ReAct)
+# 1-3장: 추리 및 실행(ReAct)
 
 ```{admonition} 핵심 요약
 :class: tip
@@ -6,7 +6,7 @@ ReAct(Reasoning + Acting)는 LLM이 **추론(Thought)과 행동(Action)을 교�
 외부 환경과 상호작용하면서 문제를 해결하는 프레임워크이다.
 ```
 
-## 22.1 랭체인으로 ReAct 구현
+## 1-3.1 랭체인으로 ReAct 구현
 
 ### ReAct 패턴의 핵심
 
@@ -56,7 +56,7 @@ agent = initialize_agent(
 result = agent.run("한국의 1인당 GDP는 얼마인가요?")
 ```
 
-### 22.1.1 ReAct 문서 저장소
+### 1-3.1.1 ReAct 문서 저장소
 
 ReAct에서 **검색 도구(Retriever)**를 활용한 QA 시스템:
 
@@ -79,7 +79,7 @@ retriever_tool = create_retriever_tool(
 )
 ```
 
-## 22.2 LCEL로 ReAct 에이전트 구축하기
+## 1-3.2 LCEL로 ReAct 에이전트 구축하기
 
 LangChain Expression Language(LCEL)를 사용한 더 유연한 구현:
 
@@ -110,7 +110,7 @@ agent_chain = (
 )
 ```
 
-### 22.2.1 ReActSingleInputOutputParser
+### 1-3.2.1 ReActSingleInputOutputParser
 
 ReAct 에이전트의 출력을 파싱하는 핵심 컴포넌트:
 
@@ -125,7 +125,7 @@ parser = ReActSingleInputOutputParser()
 # → AgentFinish(return_values={"output": "결과입니다"}, log=...)
 ```
 
-### 22.2.2 AgentExecutor로 에이전트를 실행
+### 1-3.2.2 AgentExecutor로 에이전트를 실행
 
 ```python
 from langchain.agents import AgentExecutor
@@ -142,7 +142,7 @@ executor = AgentExecutor(
 result = executor.invoke({"input": "OpenAI의 최신 모델은 무엇인가요?"})
 ```
 
-## 22.3 과업을 완료하고 문제를 해결하기
+## 1-3.3 과업을 완료하고 문제를 해결하기
 
 ### ReAct의 과업 해결 패턴
 
@@ -174,7 +174,7 @@ tools = [
 ]
 ```
 
-## 22.4 ReAct의 성능 평가
+## 1-3.4 ReAct의 성능 평가
 
 ### 벤치마크 결과
 
@@ -192,7 +192,7 @@ tools = [
 3. **오류 복구**: Observation을 통해 잘못된 추론을 교정 가능
 4. **동적 계획**: 중간 결과에 따라 다음 행동을 유연하게 조정
 
-## 22.5 안전, 제어, 윤리적 고려 사항
+## 1-3.5 안전, 제어, 윤리적 고려 사항
 
 ### 안전 제어 메커니즘
 
@@ -218,7 +218,7 @@ class SafeAgentExecutor(AgentExecutor):
 - **감사 로그(Audit Log)**: 모든 Thought-Action-Observation을 로깅
 - **비용 제한**: API 호출 횟수와 비용에 상한선 설정
 
-## 22.6 한계 및 향후 방향
+## 1-3.6 한계 및 향후 방향
 
 ### 현재 한계
 
@@ -234,7 +234,7 @@ class SafeAgentExecutor(AgentExecutor):
 - **Parallel ReAct**: 독립적인 Action들을 병렬로 실행
 - **Efficient ReAct**: 불필요한 추론 단계를 줄이는 최적화
 
-## 22.7 요약
+## 1-3.7 요약
 
 ```{admonition} Chapter Summary
 :class: important

@@ -1,4 +1,4 @@
-# 24장: 반성 기법(Reflection)
+# 1-5장: 반성 기법(Reflection)
 
 ```{admonition} 핵심 요약
 :class: tip
@@ -6,7 +6,7 @@
 반복적인 자기 피드백 루프를 통해 출력 품질을 점진적으로 향상시킨다.
 ```
 
-## 24.1 자기반성을 위한 프롬프트 디자인
+## 1-5.1 자기반성을 위한 프롬프트 디자인
 
 ### 기본 반성 패턴
 
@@ -76,7 +76,7 @@ def role_based_reflection(question: str) -> str:
     return final
 ```
 
-## 24.2 반복적 개선 구현
+## 1-5.2 반복적 개선 구현
 
 ### Reflexion 프레임워크
 
@@ -138,7 +138,7 @@ $$
 
 일반적으로 $\Delta Q_i$는 반복이 진행될수록 감소하며, 2~3회 반복에서 대부분의 개선이 이루어진다.
 
-## 24.3 오류 수정
+## 1-5.3 오류 수정
 
 ### 오류 유형별 반성 전략
 
@@ -168,7 +168,7 @@ def code_reflection(task: str, code: str, error: str) -> str:
     return llm.invoke(prompt)
 ```
 
-## 24.4 반성의 영향 평가
+## 1-5.4 반성의 영향 평가
 
 ### 평가 메트릭
 
@@ -201,7 +201,7 @@ def evaluate_reflection_impact(task, initial_answer, reflected_answer,
 특히 모델이 올바른 답을 잘못된 것으로 판단하여 "과도 수정(overcorrection)"하는 경우가 있다.
 ```
 
-## 24.5 효과적인 반성 구현의 과제
+## 1-5.5 효과적인 반성 구현의 과제
 
 1. **자기 편향(Self-bias)**: 자신의 출력을 객관적으로 평가하기 어려움
 2. **과도 수정**: 올바른 내용을 불필요하게 변경
@@ -215,14 +215,14 @@ def evaluate_reflection_impact(task, initial_answer, reflected_answer,
 - **변화량 모니터링**: 개선이 미미하면 조기 종료
 - **다수결**: 여러 반성 결과의 합의(consensus)
 
-## 24.6 미래 방향
+## 1-5.6 미래 방향
 
 - **Multi-Agent Reflection**: 여러 에이전트 간 상호 비평과 개선
 - **Learned Reflection**: 반성 능력 자체를 파인튜닝으로 학습
 - **Selective Reflection**: 반성이 필요한 경우를 자동으로 감지
 - **Hierarchical Reflection**: 세부 사항 → 구조 → 전체의 계층적 반성
 
-## 24.7 요약
+## 1-5.7 요약
 
 ```{admonition} Chapter Summary
 :class: important

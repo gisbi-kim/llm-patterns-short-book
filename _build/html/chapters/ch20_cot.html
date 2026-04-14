@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>20장: 사고 연쇄(Chain-of-Thought) 프롬프팅 &#8212; LLM 디자인 패턴: 고급 프롬프트 엔지니어링 &amp; RAG</title>
+    <title>1-1장: 사고 연쇄(Chain-of-Thought) 프롬프팅 &#8212; LLM 디자인 패턴: 고급 프롬프트 엔지니어링 &amp; RAG</title>
   
   
   
@@ -67,7 +67,7 @@
     <link rel="canonical" href="https://gisbi-kim.github.io/llm-design-patterns-ebook/chapters/ch20_cot.html" />
     <link rel="index" title="색인" href="../genindex.html" />
     <link rel="search" title="검색" href="../search.html" />
-    <link rel="next" title="21장: 사고 트리(Tree-of-Thoughts) 프롬프팅" href="ch21_tot.html" />
+    <link rel="next" title="1-2장: 사고 트리(Tree-of-Thoughts) 프롬프팅" href="ch21_tot.html" />
     <link rel="prev" title="LLM 디자인 패턴: 고급 프롬프트 엔지니어링 &amp; RAG" href="../intro.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="ko"/>
@@ -158,22 +158,22 @@
 </button></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
-        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 4: 고급 프롬프트 엔지니어링 기술</span></p>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 1: 고급 프롬프트 엔지니어링 기술</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">20장: 사고 연쇄(Chain-of-Thought) 프롬프팅</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch21_tot.html">21장: 사고 트리(Tree-of-Thoughts) 프롬프팅</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch22_react.html">22장: 추리 및 실행(ReAct)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch23_rewoo.html">23장: 무관찰 추리(ReWOO)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch24_reflection.html">24장: 반성 기법(Reflection)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch25_multi_step_reasoning.html">25장: 자동 다단계 추리와 도구 사용</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">1-1장: 사고 연쇄(Chain-of-Thought) 프롬프팅</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch21_tot.html">1-2장: 사고 트리(Tree-of-Thoughts) 프롬프팅</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch22_react.html">1-3장: 추리 및 실행(ReAct)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch23_rewoo.html">1-4장: 무관찰 추리(ReWOO)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch24_reflection.html">1-5장: 반성 기법(Reflection)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch25_multi_step_reasoning.html">1-6장: 자동 다단계 추리와 도구 사용</a></li>
 </ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 5: 검색 및 지식 통합</span></p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 2: 검색 및 지식 통합</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="ch26_rag.html">26장: 검색 증강 생성(RAG)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch27_graph_rag.html">27장: 그래프 기반 RAG</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch28_advanced_rag.html">28장: 고급 RAG</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch29_rag_evaluation.html">29장: RAG 시스템 평가</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch30_agentic_patterns.html">30장: 에이전틱 패턴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch26_rag.html">2-1장: 검색 증강 생성(RAG)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch27_graph_rag.html">2-2장: 그래프 기반 RAG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch28_advanced_rag.html">2-3장: 고급 RAG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch29_rag_evaluation.html">2-4장: RAG 시스템 평가</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch30_agentic_patterns.html">2-5장: 에이전틱 패턴</a></li>
 </ul>
 
     </div>
@@ -309,7 +309,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>20장: 사고 연쇄(Chain-of-Thought) 프롬프팅</h1>
+    <h1>1-1장: 사고 연쇄(Chain-of-Thought) 프롬프팅</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -319,34 +319,34 @@
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cot">20.1 효과적인 CoT 프롬프트 디자인</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cot">1-1.1 효과적인 CoT 프롬프트 디자인</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">CoT란 무엇인가?</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zero-shot-cot-vs-few-shot-cot">Zero-shot CoT vs Few-shot CoT</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">효과적인 CoT 프롬프트의 원칙</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">20.2 문제 해결을 위한 CoT 프롬프팅 사용</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">1-1.2 문제 해결을 위한 CoT 프롬프팅 사용</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">적용 가능한 문제 유형</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">실전 예시: 다단계 수학 문제</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">20.3 CoT 프롬프팅을 다른 기법과 결합하기</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">1-1.3 CoT 프롬프팅을 다른 기법과 결합하기</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#self-consistency">Self-Consistency (자기 일관성)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cot-few-shot-role-prompting">CoT + Few-shot + Role Prompting</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">20.4 CoT 프롬프팅 출력을 평가하기</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">1-1.4 CoT 프롬프팅 출력을 평가하기</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">평가 차원</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">평가 지표</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">20.5 CoT 프롬프팅의 한계</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">1-1.5 CoT 프롬프팅의 한계</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">주요 한계점</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">해결 방향</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">20.6 미래 방향</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">20.7 요약</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">1-1.6 미래 방향</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">1-1.7 요약</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">핵심 논문</a></li>
 </ul>
 </li>
@@ -362,14 +362,14 @@
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="chain-of-thought">
-<h1>20장: 사고 연쇄(Chain-of-Thought) 프롬프팅<a class="headerlink" href="#chain-of-thought" title="Link to this heading">#</a></h1>
+<h1>1-1장: 사고 연쇄(Chain-of-Thought) 프롬프팅<a class="headerlink" href="#chain-of-thought" title="Link to this heading">#</a></h1>
 <div class="tip admonition">
 <p class="admonition-title">핵심 요약</p>
 <p>Chain-of-Thought(CoT) 프롬프팅은 LLM에게 <strong>중간 추론 단계를 명시적으로 생성</strong>하도록 유도하여,
 복잡한 문제 해결 능력을 비약적으로 향상시키는 기법이다.</p>
 </div>
 <section id="cot">
-<h2>20.1 효과적인 CoT 프롬프트 디자인<a class="headerlink" href="#cot" title="Link to this heading">#</a></h2>
+<h2>1-1.1 효과적인 CoT 프롬프트 디자인<a class="headerlink" href="#cot" title="Link to this heading">#</a></h2>
 <section id="id1">
 <h3>CoT란 무엇인가?<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
 <p>CoT 프롬프팅은 Wei et al. (2022)이 제안한 기법으로, LLM이 최종 답변에 도달하기 전에
@@ -424,7 +424,7 @@ P(\text{answer} | \text{question}) \rightarrow P(\text{step}_1, \text{step}_2, \
 </section>
 </section>
 <section id="id3">
-<h2>20.2 문제 해결을 위한 CoT 프롬프팅 사용<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<h2>1-1.2 문제 해결을 위한 CoT 프롬프팅 사용<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <section id="id4">
 <h3>적용 가능한 문제 유형<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -489,7 +489,7 @@ P(\text{answer} | \text{question}) \rightarrow P(\text{step}_1, \text{step}_2, \
 </section>
 </section>
 <section id="id6">
-<h2>20.3 CoT 프롬프팅을 다른 기법과 결합하기<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<h2>1-1.3 CoT 프롬프팅을 다른 기법과 결합하기<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
 <section id="self-consistency">
 <h3>Self-Consistency (자기 일관성)<a class="headerlink" href="#self-consistency" title="Link to this heading">#</a></h3>
 <p>Wang et al. (2022)이 제안한 방법으로, <strong>여러 번의 CoT 추론 경로를 샘플링</strong>한 뒤
@@ -547,7 +547,7 @@ P(\text{answer} | \text{question}) \rightarrow P(\text{step}_1, \text{step}_2, \
 </section>
 </section>
 <section id="id7">
-<h2>20.4 CoT 프롬프팅 출력을 평가하기<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
+<h2>1-1.4 CoT 프롬프팅 출력을 평가하기<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
 <section id="id8">
 <h3>평가 차원<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
 <ol class="arabic simple">
@@ -587,7 +587,7 @@ P(\text{answer} | \text{question}) \rightarrow P(\text{step}_1, \text{step}_2, \
 </section>
 </section>
 <section id="id10">
-<h2>20.5 CoT 프롬프팅의 한계<a class="headerlink" href="#id10" title="Link to this heading">#</a></h2>
+<h2>1-1.5 CoT 프롬프팅의 한계<a class="headerlink" href="#id10" title="Link to this heading">#</a></h2>
 <section id="id11">
 <h3>주요 한계점<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
 <ol class="arabic simple">
@@ -625,7 +625,7 @@ P(\text{answer} | \text{question}) \rightarrow P(\text{step}_1, \text{step}_2, \
 </section>
 </section>
 <section id="id13">
-<h2>20.6 미래 방향<a class="headerlink" href="#id13" title="Link to this heading">#</a></h2>
+<h2>1-1.6 미래 방향<a class="headerlink" href="#id13" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><strong>Process Reward Models (PRM)</strong>: 각 추론 단계에 대한 보상 모델 학습</p></li>
 <li><p><strong>Faithful CoT</strong>: 내부 연산과 일치하는 추론 과정 생성</p></li>
@@ -635,7 +635,7 @@ P(\text{answer} | \text{question}) \rightarrow P(\text{step}_1, \text{step}_2, \
 </ul>
 </section>
 <section id="id14">
-<h2>20.7 요약<a class="headerlink" href="#id14" title="Link to this heading">#</a></h2>
+<h2>1-1.7 요약<a class="headerlink" href="#id14" title="Link to this heading">#</a></h2>
 <div class="important admonition">
 <p class="admonition-title">Chapter Summary</p>
 <ul class="simple">
@@ -701,7 +701,7 @@ P(\text{answer} | \text{question}) \rightarrow P(\text{step}_1, \text{step}_2, \
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">다음</p>
-        <p class="prev-next-title">21장: 사고 트리(Tree-of-Thoughts) 프롬프팅</p>
+        <p class="prev-next-title">1-2장: 사고 트리(Tree-of-Thoughts) 프롬프팅</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -723,34 +723,34 @@ P(\text{answer} | \text{question}) \rightarrow P(\text{step}_1, \text{step}_2, \
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cot">20.1 효과적인 CoT 프롬프트 디자인</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cot">1-1.1 효과적인 CoT 프롬프트 디자인</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">CoT란 무엇인가?</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zero-shot-cot-vs-few-shot-cot">Zero-shot CoT vs Few-shot CoT</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">효과적인 CoT 프롬프트의 원칙</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">20.2 문제 해결을 위한 CoT 프롬프팅 사용</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">1-1.2 문제 해결을 위한 CoT 프롬프팅 사용</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">적용 가능한 문제 유형</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">실전 예시: 다단계 수학 문제</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">20.3 CoT 프롬프팅을 다른 기법과 결합하기</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">1-1.3 CoT 프롬프팅을 다른 기법과 결합하기</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#self-consistency">Self-Consistency (자기 일관성)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cot-few-shot-role-prompting">CoT + Few-shot + Role Prompting</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">20.4 CoT 프롬프팅 출력을 평가하기</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">1-1.4 CoT 프롬프팅 출력을 평가하기</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">평가 차원</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">평가 지표</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">20.5 CoT 프롬프팅의 한계</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">1-1.5 CoT 프롬프팅의 한계</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">주요 한계점</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">해결 방향</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">20.6 미래 방향</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">20.7 요약</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">1-1.6 미래 방향</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">1-1.7 요약</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">핵심 논문</a></li>
 </ul>
 </li>

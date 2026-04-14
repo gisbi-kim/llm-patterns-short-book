@@ -1,4 +1,4 @@
-# 21장: 사고 트리(Tree-of-Thoughts) 프롬프팅
+# 1-2장: 사고 트리(Tree-of-Thoughts) 프롬프팅
 
 ```{admonition} 핵심 요약
 :class: tip
@@ -6,7 +6,7 @@ Tree-of-Thoughts(ToT)는 CoT를 확장하여, LLM이 **여러 추론 경로를 �
 각 경로를 평가하여 최적의 해를 찾는 기법이다.
 ```
 
-## 21.1 ToT 프롬프트 설계
+## 1-2.1 ToT 프롬프트 설계
 
 ### CoT에서 ToT로의 진화
 
@@ -67,7 +67,7 @@ class TreeOfThoughts:
         return float(parse_score(response))
 ```
 
-## 21.2 탐색 전략
+## 1-2.2 탐색 전략
 
 ### BFS (너비 우선 탐색)
 
@@ -138,7 +138,7 @@ def dfs_search(self, state: str, depth: int = 0,
 | API 호출 수 | 많음 | 적음~보통 |
 | 적합한 문제 | 해의 공간이 넓은 문제 | 깊은 추론이 필요한 문제 |
 
-## 21.3 프루닝과 평가
+## 1-2.3 프루닝과 평가
 
 ### 가지치기(Pruning) 전략
 
@@ -166,7 +166,7 @@ evaluation_prompt = """
 """
 ```
 
-## 21.4 다단계 문제를 해결하기 위해 ToT 적용
+## 1-2.4 다단계 문제를 해결하기 위해 ToT 적용
 
 ### 적용 사례: 24 게임
 
@@ -192,7 +192,7 @@ def solve_game_of_24(numbers: list[int]) -> str:
 단계 3: 선택된 전개에 대해 3가지 결말 → 평가 → 최종 선택
 ```
 
-## 21.5 구현의 도전 과제
+## 1-2.5 구현의 도전 과제
 
 1. **비용 문제**: BFS with beam=3, depth=3이면 최소 27회 이상의 API 호출 필요
 2. **평가의 신뢰성**: LLM 자체가 평가자인 경우 편향 가능성
@@ -206,14 +206,14 @@ def solve_game_of_24(numbers: list[int]) -> str:
 - 캐싱을 통해 동일/유사 상태의 중복 평가 방지
 ```
 
-## 21.6 미래 방향
+## 1-2.6 미래 방향
 
 - **Monte Carlo Tree Search (MCTS)** 통합: AlphaGo 방식의 탐색을 LLM에 적용
 - **학습 가능한 평가자**: 별도의 value network 학습
 - **적응형 탐색 깊이**: 문제 난이도에 따라 자동으로 탐색 깊이 조절
 - **병렬 탐색**: 여러 경로를 동시에 탐색하여 지연 시간 감소
 
-## 21.7 요약
+## 1-2.7 요약
 
 ```{admonition} Chapter Summary
 :class: important

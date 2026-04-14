@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>25장: 자동 다단계 추리와 도구 사용 &#8212; LLM 디자인 패턴: 고급 프롬프트 엔지니어링 &amp; RAG</title>
+    <title>1-6장: 자동 다단계 추리와 도구 사용 &#8212; LLM 디자인 패턴: 고급 프롬프트 엔지니어링 &amp; RAG</title>
   
   
   
@@ -65,8 +65,8 @@
     <link rel="canonical" href="https://gisbi-kim.github.io/llm-design-patterns-ebook/chapters/ch25_multi_step_reasoning.html" />
     <link rel="index" title="색인" href="../genindex.html" />
     <link rel="search" title="검색" href="../search.html" />
-    <link rel="next" title="26장: 검색 증강 생성(RAG)" href="ch26_rag.html" />
-    <link rel="prev" title="24장: 반성 기법(Reflection)" href="ch24_reflection.html" />
+    <link rel="next" title="2-1장: 검색 증강 생성(RAG)" href="ch26_rag.html" />
+    <link rel="prev" title="1-5장: 반성 기법(Reflection)" href="ch24_reflection.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="ko"/>
   <meta name="docsearch:version" content="" />
@@ -156,22 +156,22 @@
 </button></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
-        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 4: 고급 프롬프트 엔지니어링 기술</span></p>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 1: 고급 프롬프트 엔지니어링 기술</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="ch20_cot.html">20장: 사고 연쇄(Chain-of-Thought) 프롬프팅</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch21_tot.html">21장: 사고 트리(Tree-of-Thoughts) 프롬프팅</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch22_react.html">22장: 추리 및 실행(ReAct)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch23_rewoo.html">23장: 무관찰 추리(ReWOO)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch24_reflection.html">24장: 반성 기법(Reflection)</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">25장: 자동 다단계 추리와 도구 사용</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch20_cot.html">1-1장: 사고 연쇄(Chain-of-Thought) 프롬프팅</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch21_tot.html">1-2장: 사고 트리(Tree-of-Thoughts) 프롬프팅</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch22_react.html">1-3장: 추리 및 실행(ReAct)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch23_rewoo.html">1-4장: 무관찰 추리(ReWOO)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch24_reflection.html">1-5장: 반성 기법(Reflection)</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">1-6장: 자동 다단계 추리와 도구 사용</a></li>
 </ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 5: 검색 및 지식 통합</span></p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 2: 검색 및 지식 통합</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="ch26_rag.html">26장: 검색 증강 생성(RAG)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch27_graph_rag.html">27장: 그래프 기반 RAG</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch28_advanced_rag.html">28장: 고급 RAG</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch29_rag_evaluation.html">29장: RAG 시스템 평가</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch30_agentic_patterns.html">30장: 에이전틱 패턴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch26_rag.html">2-1장: 검색 증강 생성(RAG)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch27_graph_rag.html">2-2장: 그래프 기반 RAG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch28_advanced_rag.html">2-3장: 고급 RAG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch29_rag_evaluation.html">2-4장: RAG 시스템 평가</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch30_agentic_patterns.html">2-5장: 에이전틱 패턴</a></li>
 </ul>
 
     </div>
@@ -307,7 +307,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>25장: 자동 다단계 추리와 도구 사용</h1>
+    <h1>1-6장: 자동 다단계 추리와 도구 사용</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -317,35 +317,35 @@
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">25.1 복잡한 과업 분해를 위한 프롬프팅 설계</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">1-6.1 복잡한 과업 분해를 위한 프롬프팅 설계</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#task-decomposition">과업 분해(Task Decomposition) 패턴</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">실전 예시: 경쟁사 분석 과업</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">분해 전략</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">25.2 외부 도구 통합</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">1-6.2 외부 도구 통합</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">도구 정의 및 레지스트리</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">도구 선택 프롬프트</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">25.3 자동 도구 선택 및 사용 구현</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">1-6.3 자동 도구 선택 및 사용 구현</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#art-automatic-reasoning-and-tool-use">ART(Automatic Reasoning and Tool-use) 구현</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">25.4 복잡한 문제 해결</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">1-6.4 복잡한 문제 해결</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">예시: 연구 논문 서베이 자동화</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">25.5 다단계 추리와 도구 사용 평가</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">1-6.5 다단계 추리와 도구 사용 평가</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">평가 차원</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">25.6 도전 과제와 미래 방향</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">1-6.6 도전 과제와 미래 방향</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">현재 도전 과제</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">미래 방향</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">25.7 요약</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">1-6.7 요약</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">핵심 논문</a></li>
 </ul>
 </li>
@@ -361,14 +361,14 @@
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
-<h1>25장: 자동 다단계 추리와 도구 사용<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<h1>1-6장: 자동 다단계 추리와 도구 사용<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
 <div class="tip admonition">
 <p class="admonition-title">핵심 요약</p>
 <p>자동 다단계 추리(ART: Automatic Reasoning and Tool-use)는 LLM이 <strong>복잡한 과업을
 자동으로 하위 과업으로 분해</strong>하고, 적절한 도구를 선택·실행하여 해결하는 통합 프레임워크이다.</p>
 </div>
 <section id="id2">
-<h2>25.1 복잡한 과업 분해를 위한 프롬프팅 설계<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<h2>1-6.1 복잡한 과업 분해를 위한 프롬프팅 설계<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <section id="task-decomposition">
 <h3>과업 분해(Task Decomposition) 패턴<a class="headerlink" href="#task-decomposition" title="Link to this heading">#</a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">decomposition_prompt</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
@@ -436,7 +436,7 @@
 </section>
 </section>
 <section id="id5">
-<h2>25.2 외부 도구 통합<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<h2>1-6.2 외부 도구 통합<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
 <section id="id6">
 <h3>도구 정의 및 레지스트리<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
@@ -510,7 +510,7 @@
 </section>
 </section>
 <section id="id8">
-<h2>25.3 자동 도구 선택 및 사용 구현<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
+<h2>1-6.3 자동 도구 선택 및 사용 구현<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
 <section id="art-automatic-reasoning-and-tool-use">
 <h3>ART(Automatic Reasoning and Tool-use) 구현<a class="headerlink" href="#art-automatic-reasoning-and-tool-use" title="Link to this heading">#</a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">AutoReasoningAgent</span><span class="p">:</span>
@@ -576,7 +576,7 @@
 </section>
 </section>
 <section id="id9">
-<h2>25.4 복잡한 문제 해결<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
+<h2>1-6.4 복잡한 문제 해결<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
 <section id="id10">
 <h3>예시: 연구 논문 서베이 자동화<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">automated_survey</span><span class="p">(</span><span class="n">topic</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -596,7 +596,7 @@
 </section>
 </section>
 <section id="id11">
-<h2>25.5 다단계 추리와 도구 사용 평가<a class="headerlink" href="#id11" title="Link to this heading">#</a></h2>
+<h2>1-6.5 다단계 추리와 도구 사용 평가<a class="headerlink" href="#id11" title="Link to this heading">#</a></h2>
 <section id="id12">
 <h3>평가 차원<a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">evaluate_multi_step</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">plan</span><span class="p">,</span> <span class="n">execution_trace</span><span class="p">,</span> <span class="n">final_answer</span><span class="p">,</span> <span class="n">gold</span><span class="p">):</span>
@@ -629,7 +629,7 @@
 </section>
 </section>
 <section id="id13">
-<h2>25.6 도전 과제와 미래 방향<a class="headerlink" href="#id13" title="Link to this heading">#</a></h2>
+<h2>1-6.6 도전 과제와 미래 방향<a class="headerlink" href="#id13" title="Link to this heading">#</a></h2>
 <section id="id14">
 <h3>현재 도전 과제<a class="headerlink" href="#id14" title="Link to this heading">#</a></h3>
 <ol class="arabic simple">
@@ -650,7 +650,7 @@
 </section>
 </section>
 <section id="id16">
-<h2>25.7 요약<a class="headerlink" href="#id16" title="Link to this heading">#</a></h2>
+<h2>1-6.7 요약<a class="headerlink" href="#id16" title="Link to this heading">#</a></h2>
 <div class="important admonition">
 <p class="admonition-title">Chapter Summary</p>
 <ul class="simple">
@@ -708,7 +708,7 @@
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">이전</p>
-        <p class="prev-next-title">24장: 반성 기법(Reflection)</p>
+        <p class="prev-next-title">1-5장: 반성 기법(Reflection)</p>
       </div>
     </a>
     <a class="right-next"
@@ -716,7 +716,7 @@
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">다음</p>
-        <p class="prev-next-title">26장: 검색 증강 생성(RAG)</p>
+        <p class="prev-next-title">2-1장: 검색 증강 생성(RAG)</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -738,35 +738,35 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">25.1 복잡한 과업 분해를 위한 프롬프팅 설계</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">1-6.1 복잡한 과업 분해를 위한 프롬프팅 설계</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#task-decomposition">과업 분해(Task Decomposition) 패턴</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">실전 예시: 경쟁사 분석 과업</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">분해 전략</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">25.2 외부 도구 통합</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">1-6.2 외부 도구 통합</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">도구 정의 및 레지스트리</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">도구 선택 프롬프트</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">25.3 자동 도구 선택 및 사용 구현</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">1-6.3 자동 도구 선택 및 사용 구현</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#art-automatic-reasoning-and-tool-use">ART(Automatic Reasoning and Tool-use) 구현</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">25.4 복잡한 문제 해결</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">1-6.4 복잡한 문제 해결</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">예시: 연구 논문 서베이 자동화</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">25.5 다단계 추리와 도구 사용 평가</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">1-6.5 다단계 추리와 도구 사용 평가</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">평가 차원</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">25.6 도전 과제와 미래 방향</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">1-6.6 도전 과제와 미래 방향</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">현재 도전 과제</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">미래 방향</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">25.7 요약</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">1-6.7 요약</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">핵심 논문</a></li>
 </ul>
 </li>

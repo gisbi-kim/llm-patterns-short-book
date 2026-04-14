@@ -1,4 +1,4 @@
-# 27장: 그래프 기반 RAG
+# 2-2장: 그래프 기반 RAG
 
 ```{admonition} 핵심 요약
 :class: tip
@@ -6,7 +6,7 @@ Graph RAG는 전통적 벡터 기반 RAG를 **지식 그래프(Knowledge Graph)*
 엔티티 간 관계와 구조적 정보를 활용한 더 정확한 검색과 생성을 달성한다.
 ```
 
-## 27.1 그래프 기반 지식 표현 개요
+## 2-2.1 그래프 기반 지식 표현 개요
 
 ### 지식 그래프(Knowledge Graph)
 
@@ -52,7 +52,7 @@ for rel in graph_documents[0].relationships:
     print(f"Edge: {rel.source.id} --[{rel.type}]--> {rel.target.id}")
 ```
 
-## 27.2 그래프 기반 RAG 아키텍처 설계
+## 2-2.2 그래프 기반 RAG 아키텍처 설계
 
 ### 하이브리드 RAG 아키텍처
 
@@ -101,7 +101,7 @@ MATCH (c)-[:DEVELOPED]->(other:Model)
 RETURN c.name AS company, collect(other.name) AS models
 ```
 
-## 27.3 그래프 임베딩을 활용한 검색 성능 향상
+## 2-2.3 그래프 임베딩을 활용한 검색 성능 향상
 
 ### 그래프 임베딩(Graph Embedding)
 
@@ -140,7 +140,7 @@ def hybrid_embedding(text: str, entity: str,
     return alpha * text_emb + (1 - alpha) * graph_emb_projected
 ```
 
-## 27.4 그래프 구조를 사용한 질의 확장과 생성 통합
+## 2-2.4 그래프 구조를 사용한 질의 확장과 생성 통합
 
 ### 질의 확장 (Query Expansion)
 
@@ -184,7 +184,7 @@ def build_context_subgraph(question, entities, graph, max_depth=2):
     return context
 ```
 
-## 27.5 그래프 RAG 활용 사례
+## 2-2.5 그래프 RAG 활용 사례
 
 | 도메인 | 활용 | 이점 |
 |--------|------|------|
@@ -193,7 +193,7 @@ def build_context_subgraph(question, entities, graph, max_depth=2):
 | 기업 지식관리 | 프로젝트-인력-기술 매핑 | 조직 내 지식 탐색 |
 | 학술 연구 | 논문-저자-주제 네트워크 | 연구 동향 파악 |
 
-## 27.6 그래프 기반 RAG의 과제와 해결 방안
+## 2-2.6 그래프 기반 RAG의 과제와 해결 방안
 
 ### 주요 과제
 
@@ -209,7 +209,7 @@ def build_context_subgraph(question, entities, graph, max_depth=2):
 - **증분 업데이트**: 새 문서 추가 시 그래프 증분 갱신
 - **하이브리드 검색**: 그래프가 부족한 부분은 벡터 검색으로 보완
 
-## 27.7 요약
+## 2-2.7 요약
 
 ```{admonition} Chapter Summary
 :class: important

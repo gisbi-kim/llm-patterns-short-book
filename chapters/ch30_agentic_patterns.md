@@ -1,4 +1,4 @@
-# 30장: 에이전틱 패턴
+# 2-5장: 에이전틱 패턴
 
 ```{admonition} 핵심 요약
 :class: tip
@@ -6,7 +6,7 @@
 목표 설정, 계획, 도구 사용, 메모리 관리, 학습을 통해 복잡한 과업을 해결하는 시스템 아키텍처이다.
 ```
 
-## 30.1 LLM 기반 에이전틱 AI 시스템 소개
+## 2-5.1 LLM 기반 에이전틱 AI 시스템 소개
 
 ### 에이전트의 핵심 구성 요소
 
@@ -42,7 +42,7 @@
 | 계획 | 없음 | 목표 분해 및 계획 |
 | 자율성 | 없음 | 독립적 의사결정 |
 
-## 30.2 LLM 기반 에이전트에서의 목표 설정과 계획
+## 2-5.2 LLM 기반 에이전트에서의 목표 설정과 계획
 
 ### 계획 수립 패턴
 
@@ -98,7 +98,7 @@ def dynamic_replan(goal, initial_plan, execution_results, llm):
     return llm.invoke(prompt)
 ```
 
-## 30.3 LLM 에이전트를 위한 메모리 구현 및 상태 관리
+## 2-5.3 LLM 에이전트를 위한 메모리 구현 및 상태 관리
 
 ### 메모리 유형
 
@@ -170,7 +170,7 @@ graph.add_conditional_edges(
 )
 ```
 
-## 30.4 LLM 기반 에이전트의 의사결정 및 행동 선택
+## 2-5.4 LLM 기반 에이전트의 의사결정 및 행동 선택
 
 ### 도구 선택 전략
 
@@ -219,7 +219,7 @@ class MultiAgentSystem:
         return final
 ```
 
-## 30.5 에이전틱 LLM 시스템에서의 학습과 적응
+## 2-5.5 에이전틱 LLM 시스템에서의 학습과 적응
 
 ### 경험 기반 학습
 
@@ -240,7 +240,7 @@ class LearningAgent:
         self.heuristics.update(parse_lessons(lessons))
 ```
 
-## 30.6 LLM 기반 에이전틱 AI의 윤리적 고려 사항과 안전
+## 2-5.6 LLM 기반 에이전틱 AI의 윤리적 고려 사항과 안전
 
 ### 안전 프레임워크
 
@@ -268,7 +268,7 @@ class SafetyGuard:
         return True, "승인됨"
 ```
 
-## 30.7 LLM을 사용하는 에이전틱 AI의 미래 전망
+## 2-5.7 LLM을 사용하는 에이전틱 AI의 미래 전망
 
 - **Autonomous Agents**: 최소한의 인간 개입으로 복잡한 과업 수행
 - **Multi-Agent Systems**: 전문화된 에이전트들의 협업
@@ -276,7 +276,7 @@ class SafetyGuard:
 - **Lifelong Learning**: 경험을 통한 지속적 능력 향상
 - **Trustworthy Agents**: 투명하고 예측 가능한 행동 보장
 
-## 30.8 요약
+## 2-5.8 요약
 
 ```{admonition} Chapter Summary
 :class: important
@@ -287,7 +287,7 @@ class SafetyGuard:
 - **안전 프레임워크**(행동 제한, 감시, 인간 감독, 중단 메커니즘)가 필수
 ```
 
-## 30.9 LLM 패턴의 미래 방향과 개발
+## 2-5.9 LLM 패턴의 미래 방향과 개발
 
 이 eBook에서 다룬 패턴들의 통합 방향:
 

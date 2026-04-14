@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>21장: 사고 트리(Tree-of-Thoughts) 프롬프팅 &#8212; LLM 디자인 패턴: 고급 프롬프트 엔지니어링 &amp; RAG</title>
+    <title>1-2장: 사고 트리(Tree-of-Thoughts) 프롬프팅 &#8212; LLM 디자인 패턴: 고급 프롬프트 엔지니어링 &amp; RAG</title>
   
   
   
@@ -67,8 +67,8 @@
     <link rel="canonical" href="https://gisbi-kim.github.io/llm-design-patterns-ebook/chapters/ch21_tot.html" />
     <link rel="index" title="색인" href="../genindex.html" />
     <link rel="search" title="검색" href="../search.html" />
-    <link rel="next" title="22장: 추리 및 실행(ReAct)" href="ch22_react.html" />
-    <link rel="prev" title="20장: 사고 연쇄(Chain-of-Thought) 프롬프팅" href="ch20_cot.html" />
+    <link rel="next" title="1-3장: 추리 및 실행(ReAct)" href="ch22_react.html" />
+    <link rel="prev" title="1-1장: 사고 연쇄(Chain-of-Thought) 프롬프팅" href="ch20_cot.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="ko"/>
   <meta name="docsearch:version" content="" />
@@ -158,22 +158,22 @@
 </button></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
-        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 4: 고급 프롬프트 엔지니어링 기술</span></p>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 1: 고급 프롬프트 엔지니어링 기술</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="ch20_cot.html">20장: 사고 연쇄(Chain-of-Thought) 프롬프팅</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">21장: 사고 트리(Tree-of-Thoughts) 프롬프팅</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch22_react.html">22장: 추리 및 실행(ReAct)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch23_rewoo.html">23장: 무관찰 추리(ReWOO)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch24_reflection.html">24장: 반성 기법(Reflection)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch25_multi_step_reasoning.html">25장: 자동 다단계 추리와 도구 사용</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch20_cot.html">1-1장: 사고 연쇄(Chain-of-Thought) 프롬프팅</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">1-2장: 사고 트리(Tree-of-Thoughts) 프롬프팅</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch22_react.html">1-3장: 추리 및 실행(ReAct)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch23_rewoo.html">1-4장: 무관찰 추리(ReWOO)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch24_reflection.html">1-5장: 반성 기법(Reflection)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch25_multi_step_reasoning.html">1-6장: 자동 다단계 추리와 도구 사용</a></li>
 </ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 5: 검색 및 지식 통합</span></p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 2: 검색 및 지식 통합</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="ch26_rag.html">26장: 검색 증강 생성(RAG)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch27_graph_rag.html">27장: 그래프 기반 RAG</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch28_advanced_rag.html">28장: 고급 RAG</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch29_rag_evaluation.html">29장: RAG 시스템 평가</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch30_agentic_patterns.html">30장: 에이전틱 패턴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch26_rag.html">2-1장: 검색 증강 생성(RAG)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch27_graph_rag.html">2-2장: 그래프 기반 RAG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch28_advanced_rag.html">2-3장: 고급 RAG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch29_rag_evaluation.html">2-4장: RAG 시스템 평가</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch30_agentic_patterns.html">2-5장: 에이전틱 패턴</a></li>
 </ul>
 
     </div>
@@ -309,7 +309,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>21장: 사고 트리(Tree-of-Thoughts) 프롬프팅</h1>
+    <h1>1-2장: 사고 트리(Tree-of-Thoughts) 프롬프팅</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -319,31 +319,31 @@
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tot">21.1 ToT 프롬프트 설계</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tot">1-2.1 ToT 프롬프트 설계</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cot-tot">CoT에서 ToT로의 진화</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">핵심 구성 요소</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">ToT 프롬프트 구조</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">21.2 탐색 전략</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">1-2.2 탐색 전략</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bfs">BFS (너비 우선 탐색)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dfs">DFS (깊이 우선 탐색)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bfs-vs-dfs">BFS vs DFS 비교</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">21.3 프루닝과 평가</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">1-2.3 프루닝과 평가</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pruning">가지치기(Pruning) 전략</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#llm">LLM을 평가자로 활용</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">21.4 다단계 문제를 해결하기 위해 ToT 적용</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">1-2.4 다단계 문제를 해결하기 위해 ToT 적용</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">적용 사례: 24 게임</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">적용 사례: 창의적 글쓰기</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">21.5 구현의 도전 과제</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">21.6 미래 방향</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">21.7 요약</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">1-2.5 구현의 도전 과제</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">1-2.6 미래 방향</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">1-2.7 요약</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">핵심 논문</a></li>
 </ul>
 </li>
@@ -359,14 +359,14 @@
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="tree-of-thoughts">
-<h1>21장: 사고 트리(Tree-of-Thoughts) 프롬프팅<a class="headerlink" href="#tree-of-thoughts" title="Link to this heading">#</a></h1>
+<h1>1-2장: 사고 트리(Tree-of-Thoughts) 프롬프팅<a class="headerlink" href="#tree-of-thoughts" title="Link to this heading">#</a></h1>
 <div class="tip admonition">
 <p class="admonition-title">핵심 요약</p>
 <p>Tree-of-Thoughts(ToT)는 CoT를 확장하여, LLM이 <strong>여러 추론 경로를 트리 구조로 탐색</strong>하고
 각 경로를 평가하여 최적의 해를 찾는 기법이다.</p>
 </div>
 <section id="tot">
-<h2>21.1 ToT 프롬프트 설계<a class="headerlink" href="#tot" title="Link to this heading">#</a></h2>
+<h2>1-2.1 ToT 프롬프트 설계<a class="headerlink" href="#tot" title="Link to this heading">#</a></h2>
 <section id="cot-tot">
 <h3>CoT에서 ToT로의 진화<a class="headerlink" href="#cot-tot" title="Link to this heading">#</a></h3>
 <p>CoT가 <strong>단일 선형 추론 경로</strong>를 따르는 반면, ToT는 <strong>여러 가능한 추론 경로를 동시에 탐색</strong>한다.</p>
@@ -429,7 +429,7 @@ ToT:  질문 → 단계1a → 단계2a → 답a
 </section>
 </section>
 <section id="id3">
-<h2>21.2 탐색 전략<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<h2>1-2.2 탐색 전략<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <section id="bfs">
 <h3>BFS (너비 우선 탐색)<a class="headerlink" href="#bfs" title="Link to this heading">#</a></h3>
 <p>각 깊이(depth)에서 가장 유망한 상위 <span class="math notranslate nohighlight">\(b\)</span>개의 상태만 유지한다.</p>
@@ -523,7 +523,7 @@ S_{d+1} = \text{top-}b \left( \bigcup_{s \in S_d} \text{expand}(s) \right)
 </section>
 </section>
 <section id="id4">
-<h2>21.3 프루닝과 평가<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<h2>1-2.3 프루닝과 평가<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
 <section id="pruning">
 <h3>가지치기(Pruning) 전략<a class="headerlink" href="#pruning" title="Link to this heading">#</a></h3>
 <ol class="arabic simple">
@@ -554,7 +554,7 @@ S_{d+1} = \text{top-}b \left( \bigcup_{s \in S_d} \text{expand}(s) \right)
 </section>
 </section>
 <section id="id5">
-<h2>21.4 다단계 문제를 해결하기 위해 ToT 적용<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<h2>1-2.4 다단계 문제를 해결하기 위해 ToT 적용<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
 <section id="id6">
 <h3>적용 사례: 24 게임<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
 <p>숫자 4개로 사칙연산을 사용하여 24를 만드는 문제.</p>
@@ -580,7 +580,7 @@ S_{d+1} = \text{top-}b \left( \bigcup_{s \in S_d} \text{expand}(s) \right)
 </section>
 </section>
 <section id="id8">
-<h2>21.5 구현의 도전 과제<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
+<h2>1-2.5 구현의 도전 과제<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
 <li><p><strong>비용 문제</strong>: BFS with beam=3, depth=3이면 최소 27회 이상의 API 호출 필요</p></li>
 <li><p><strong>평가의 신뢰성</strong>: LLM 자체가 평가자인 경우 편향 가능성</p></li>
@@ -597,7 +597,7 @@ S_{d+1} = \text{top-}b \left( \bigcup_{s \in S_d} \text{expand}(s) \right)
 </div>
 </section>
 <section id="id9">
-<h2>21.6 미래 방향<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
+<h2>1-2.6 미래 방향<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><strong>Monte Carlo Tree Search (MCTS)</strong> 통합: AlphaGo 방식의 탐색을 LLM에 적용</p></li>
 <li><p><strong>학습 가능한 평가자</strong>: 별도의 value network 학습</p></li>
@@ -606,7 +606,7 @@ S_{d+1} = \text{top-}b \left( \bigcup_{s \in S_d} \text{expand}(s) \right)
 </ul>
 </section>
 <section id="id10">
-<h2>21.7 요약<a class="headerlink" href="#id10" title="Link to this heading">#</a></h2>
+<h2>1-2.7 요약<a class="headerlink" href="#id10" title="Link to this heading">#</a></h2>
 <div class="important admonition">
 <p class="admonition-title">Chapter Summary</p>
 <ul class="simple">
@@ -663,7 +663,7 @@ S_{d+1} = \text{top-}b \left( \bigcup_{s \in S_d} \text{expand}(s) \right)
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">이전</p>
-        <p class="prev-next-title">20장: 사고 연쇄(Chain-of-Thought) 프롬프팅</p>
+        <p class="prev-next-title">1-1장: 사고 연쇄(Chain-of-Thought) 프롬프팅</p>
       </div>
     </a>
     <a class="right-next"
@@ -671,7 +671,7 @@ S_{d+1} = \text{top-}b \left( \bigcup_{s \in S_d} \text{expand}(s) \right)
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">다음</p>
-        <p class="prev-next-title">22장: 추리 및 실행(ReAct)</p>
+        <p class="prev-next-title">1-3장: 추리 및 실행(ReAct)</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -693,31 +693,31 @@ S_{d+1} = \text{top-}b \left( \bigcup_{s \in S_d} \text{expand}(s) \right)
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tot">21.1 ToT 프롬프트 설계</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tot">1-2.1 ToT 프롬프트 설계</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cot-tot">CoT에서 ToT로의 진화</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">핵심 구성 요소</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">ToT 프롬프트 구조</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">21.2 탐색 전략</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">1-2.2 탐색 전략</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bfs">BFS (너비 우선 탐색)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dfs">DFS (깊이 우선 탐색)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bfs-vs-dfs">BFS vs DFS 비교</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">21.3 프루닝과 평가</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">1-2.3 프루닝과 평가</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pruning">가지치기(Pruning) 전략</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#llm">LLM을 평가자로 활용</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">21.4 다단계 문제를 해결하기 위해 ToT 적용</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">1-2.4 다단계 문제를 해결하기 위해 ToT 적용</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">적용 사례: 24 게임</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">적용 사례: 창의적 글쓰기</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">21.5 구현의 도전 과제</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">21.6 미래 방향</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">21.7 요약</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">1-2.5 구현의 도전 과제</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">1-2.6 미래 방향</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">1-2.7 요약</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">핵심 논문</a></li>
 </ul>
 </li>

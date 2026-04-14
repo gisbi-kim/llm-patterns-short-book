@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>27장: 그래프 기반 RAG &#8212; LLM 디자인 패턴: 고급 프롬프트 엔지니어링 &amp; RAG</title>
+    <title>2-2장: 그래프 기반 RAG &#8212; LLM 디자인 패턴: 고급 프롬프트 엔지니어링 &amp; RAG</title>
   
   
   
@@ -67,8 +67,8 @@
     <link rel="canonical" href="https://gisbi-kim.github.io/llm-design-patterns-ebook/chapters/ch27_graph_rag.html" />
     <link rel="index" title="색인" href="../genindex.html" />
     <link rel="search" title="검색" href="../search.html" />
-    <link rel="next" title="28장: 고급 RAG" href="ch28_advanced_rag.html" />
-    <link rel="prev" title="26장: 검색 증강 생성(RAG)" href="ch26_rag.html" />
+    <link rel="next" title="2-3장: 고급 RAG" href="ch28_advanced_rag.html" />
+    <link rel="prev" title="2-1장: 검색 증강 생성(RAG)" href="ch26_rag.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="ko"/>
   <meta name="docsearch:version" content="" />
@@ -158,22 +158,22 @@
 </button></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
-        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 4: 고급 프롬프트 엔지니어링 기술</span></p>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 1: 고급 프롬프트 엔지니어링 기술</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="ch20_cot.html">20장: 사고 연쇄(Chain-of-Thought) 프롬프팅</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch21_tot.html">21장: 사고 트리(Tree-of-Thoughts) 프롬프팅</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch22_react.html">22장: 추리 및 실행(ReAct)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch23_rewoo.html">23장: 무관찰 추리(ReWOO)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch24_reflection.html">24장: 반성 기법(Reflection)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch25_multi_step_reasoning.html">25장: 자동 다단계 추리와 도구 사용</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch20_cot.html">1-1장: 사고 연쇄(Chain-of-Thought) 프롬프팅</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch21_tot.html">1-2장: 사고 트리(Tree-of-Thoughts) 프롬프팅</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch22_react.html">1-3장: 추리 및 실행(ReAct)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch23_rewoo.html">1-4장: 무관찰 추리(ReWOO)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch24_reflection.html">1-5장: 반성 기법(Reflection)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch25_multi_step_reasoning.html">1-6장: 자동 다단계 추리와 도구 사용</a></li>
 </ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 5: 검색 및 지식 통합</span></p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 2: 검색 및 지식 통합</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="ch26_rag.html">26장: 검색 증강 생성(RAG)</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">27장: 그래프 기반 RAG</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch28_advanced_rag.html">28장: 고급 RAG</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch29_rag_evaluation.html">29장: RAG 시스템 평가</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch30_agentic_patterns.html">30장: 에이전틱 패턴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch26_rag.html">2-1장: 검색 증강 생성(RAG)</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">2-2장: 그래프 기반 RAG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch28_advanced_rag.html">2-3장: 고급 RAG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch29_rag_evaluation.html">2-4장: RAG 시스템 평가</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch30_agentic_patterns.html">2-5장: 에이전틱 패턴</a></li>
 </ul>
 
     </div>
@@ -309,7 +309,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>27장: 그래프 기반 RAG</h1>
+    <h1>2-2장: 그래프 기반 RAG</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -319,35 +319,35 @@
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">27.1 그래프 기반 지식 표현 개요</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">2-2.1 그래프 기반 지식 표현 개요</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#knowledge-graph">지식 그래프(Knowledge Graph)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#triple">트리플(Triple) 구조</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#llm">LLM을 활용한 지식 그래프 구축</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">27.2 그래프 기반 RAG 아키텍처 설계</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">2-2.2 그래프 기반 RAG 아키텍처 설계</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">하이브리드 RAG 아키텍처</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#neo4j">Neo4j 기반 구현</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#llm-cypher">LLM이 생성하는 Cypher 쿼리 예시</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">27.3 그래프 임베딩을 활용한 검색 성능 향상</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">2-2.3 그래프 임베딩을 활용한 검색 성능 향상</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-embedding">그래프 임베딩(Graph Embedding)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">텍스트 + 그래프 임베딩 결합</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">27.4 그래프 구조를 사용한 질의 확장과 생성 통합</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">2-2.4 그래프 구조를 사용한 질의 확장과 생성 통합</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#query-expansion">질의 확장 (Query Expansion)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">컨텍스트 그래프 구성</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">27.5 그래프 RAG 활용 사례</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">27.6 그래프 기반 RAG의 과제와 해결 방안</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">2-2.5 그래프 RAG 활용 사례</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">2-2.6 그래프 기반 RAG의 과제와 해결 방안</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">주요 과제</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">해결 방안</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">27.7 요약</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">2-2.7 요약</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">핵심 논문</a></li>
 </ul>
 </li>
@@ -363,14 +363,14 @@
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="rag">
-<h1>27장: 그래프 기반 RAG<a class="headerlink" href="#rag" title="Link to this heading">#</a></h1>
+<h1>2-2장: 그래프 기반 RAG<a class="headerlink" href="#rag" title="Link to this heading">#</a></h1>
 <div class="tip admonition">
 <p class="admonition-title">핵심 요약</p>
 <p>Graph RAG는 전통적 벡터 기반 RAG를 **지식 그래프(Knowledge Graph)**와 결합하여,
 엔티티 간 관계와 구조적 정보를 활용한 더 정확한 검색과 생성을 달성한다.</p>
 </div>
 <section id="id1">
-<h2>27.1 그래프 기반 지식 표현 개요<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<h2>2-2.1 그래프 기반 지식 표현 개요<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <section id="knowledge-graph">
 <h3>지식 그래프(Knowledge Graph)<a class="headerlink" href="#knowledge-graph" title="Link to this heading">#</a></h3>
 <p>엔티티(노드)와 관계(엣지)로 구조화된 지식 표현:</p>
@@ -418,7 +418,7 @@
 </section>
 </section>
 <section id="id2">
-<h2>27.2 그래프 기반 RAG 아키텍처 설계<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<h2>2-2.2 그래프 기반 RAG 아키텍처 설계<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <section id="id3">
 <h3>하이브리드 RAG 아키텍처<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>[사용자 질문]
@@ -468,7 +468,7 @@
 </section>
 </section>
 <section id="id4">
-<h2>27.3 그래프 임베딩을 활용한 검색 성능 향상<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<h2>2-2.3 그래프 임베딩을 활용한 검색 성능 향상<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
 <section id="graph-embedding">
 <h3>그래프 임베딩(Graph Embedding)<a class="headerlink" href="#graph-embedding" title="Link to this heading">#</a></h3>
 <p>노드와 엣지를 벡터 공간에 매핑하여 유사도 검색 가능:</p>
@@ -507,7 +507,7 @@
 </section>
 </section>
 <section id="id6">
-<h2>27.4 그래프 구조를 사용한 질의 확장과 생성 통합<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<h2>2-2.4 그래프 구조를 사용한 질의 확장과 생성 통합<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
 <section id="query-expansion">
 <h3>질의 확장 (Query Expansion)<a class="headerlink" href="#query-expansion" title="Link to this heading">#</a></h3>
 <p>그래프의 이웃 관계를 활용하여 검색 범위 확대:</p>
@@ -551,7 +551,7 @@
 </section>
 </section>
 <section id="id8">
-<h2>27.5 그래프 RAG 활용 사례<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
+<h2>2-2.5 그래프 RAG 활용 사례<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>도메인</p></th>
@@ -581,7 +581,7 @@
 </div>
 </section>
 <section id="id9">
-<h2>27.6 그래프 기반 RAG의 과제와 해결 방안<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
+<h2>2-2.6 그래프 기반 RAG의 과제와 해결 방안<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
 <section id="id10">
 <h3>주요 과제<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
 <ol class="arabic simple">
@@ -602,7 +602,7 @@
 </section>
 </section>
 <section id="id12">
-<h2>27.7 요약<a class="headerlink" href="#id12" title="Link to this heading">#</a></h2>
+<h2>2-2.7 요약<a class="headerlink" href="#id12" title="Link to this heading">#</a></h2>
 <div class="important admonition">
 <p class="admonition-title">Chapter Summary</p>
 <ul class="simple">
@@ -659,7 +659,7 @@
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">이전</p>
-        <p class="prev-next-title">26장: 검색 증강 생성(RAG)</p>
+        <p class="prev-next-title">2-1장: 검색 증강 생성(RAG)</p>
       </div>
     </a>
     <a class="right-next"
@@ -667,7 +667,7 @@
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">다음</p>
-        <p class="prev-next-title">28장: 고급 RAG</p>
+        <p class="prev-next-title">2-3장: 고급 RAG</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -689,35 +689,35 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">27.1 그래프 기반 지식 표현 개요</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">2-2.1 그래프 기반 지식 표현 개요</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#knowledge-graph">지식 그래프(Knowledge Graph)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#triple">트리플(Triple) 구조</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#llm">LLM을 활용한 지식 그래프 구축</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">27.2 그래프 기반 RAG 아키텍처 설계</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">2-2.2 그래프 기반 RAG 아키텍처 설계</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">하이브리드 RAG 아키텍처</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#neo4j">Neo4j 기반 구현</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#llm-cypher">LLM이 생성하는 Cypher 쿼리 예시</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">27.3 그래프 임베딩을 활용한 검색 성능 향상</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">2-2.3 그래프 임베딩을 활용한 검색 성능 향상</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-embedding">그래프 임베딩(Graph Embedding)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">텍스트 + 그래프 임베딩 결합</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">27.4 그래프 구조를 사용한 질의 확장과 생성 통합</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">2-2.4 그래프 구조를 사용한 질의 확장과 생성 통합</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#query-expansion">질의 확장 (Query Expansion)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">컨텍스트 그래프 구성</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">27.5 그래프 RAG 활용 사례</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">27.6 그래프 기반 RAG의 과제와 해결 방안</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">2-2.5 그래프 RAG 활용 사례</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">2-2.6 그래프 기반 RAG의 과제와 해결 방안</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">주요 과제</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">해결 방안</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">27.7 요약</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">2-2.7 요약</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">핵심 논문</a></li>
 </ul>
 </li>

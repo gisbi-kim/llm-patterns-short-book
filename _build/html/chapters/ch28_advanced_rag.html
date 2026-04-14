@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>28장: 고급 RAG &#8212; LLM 디자인 패턴: 고급 프롬프트 엔지니어링 &amp; RAG</title>
+    <title>2-3장: 고급 RAG &#8212; LLM 디자인 패턴: 고급 프롬프트 엔지니어링 &amp; RAG</title>
   
   
   
@@ -65,8 +65,8 @@
     <link rel="canonical" href="https://gisbi-kim.github.io/llm-design-patterns-ebook/chapters/ch28_advanced_rag.html" />
     <link rel="index" title="색인" href="../genindex.html" />
     <link rel="search" title="검색" href="../search.html" />
-    <link rel="next" title="29장: RAG 시스템 평가" href="ch29_rag_evaluation.html" />
-    <link rel="prev" title="27장: 그래프 기반 RAG" href="ch27_graph_rag.html" />
+    <link rel="next" title="2-4장: RAG 시스템 평가" href="ch29_rag_evaluation.html" />
+    <link rel="prev" title="2-2장: 그래프 기반 RAG" href="ch27_graph_rag.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="ko"/>
   <meta name="docsearch:version" content="" />
@@ -156,22 +156,22 @@
 </button></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
-        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 4: 고급 프롬프트 엔지니어링 기술</span></p>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 1: 고급 프롬프트 엔지니어링 기술</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="ch20_cot.html">20장: 사고 연쇄(Chain-of-Thought) 프롬프팅</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch21_tot.html">21장: 사고 트리(Tree-of-Thoughts) 프롬프팅</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch22_react.html">22장: 추리 및 실행(ReAct)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch23_rewoo.html">23장: 무관찰 추리(ReWOO)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch24_reflection.html">24장: 반성 기법(Reflection)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch25_multi_step_reasoning.html">25장: 자동 다단계 추리와 도구 사용</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch20_cot.html">1-1장: 사고 연쇄(Chain-of-Thought) 프롬프팅</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch21_tot.html">1-2장: 사고 트리(Tree-of-Thoughts) 프롬프팅</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch22_react.html">1-3장: 추리 및 실행(ReAct)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch23_rewoo.html">1-4장: 무관찰 추리(ReWOO)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch24_reflection.html">1-5장: 반성 기법(Reflection)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch25_multi_step_reasoning.html">1-6장: 자동 다단계 추리와 도구 사용</a></li>
 </ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 5: 검색 및 지식 통합</span></p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 2: 검색 및 지식 통합</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="ch26_rag.html">26장: 검색 증강 생성(RAG)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch27_graph_rag.html">27장: 그래프 기반 RAG</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">28장: 고급 RAG</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch29_rag_evaluation.html">29장: RAG 시스템 평가</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch30_agentic_patterns.html">30장: 에이전틱 패턴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch26_rag.html">2-1장: 검색 증강 생성(RAG)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch27_graph_rag.html">2-2장: 그래프 기반 RAG</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">2-3장: 고급 RAG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch29_rag_evaluation.html">2-4장: RAG 시스템 평가</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch30_agentic_patterns.html">2-5장: 에이전틱 패턴</a></li>
 </ul>
 
     </div>
@@ -307,7 +307,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>28장: 고급 RAG</h1>
+    <h1>2-3장: 고급 RAG</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -317,36 +317,36 @@
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">28.1 다단계 및 반복 검색 기법</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">2-3.1 다단계 및 반복 검색 기법</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iterative-retrieval">Iterative Retrieval</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recursive-retrieval">Recursive Retrieval</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">28.2 컨텍스트와 과업에 기반한 적응형 검색</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">2-3.2 컨텍스트와 과업에 기반한 적응형 검색</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#self-rag-rag">Self-RAG (자기 반성적 RAG)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#crag-corrective-rag">CRAG (Corrective RAG)</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">28.3 메타학습을 통한 검색 개선</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">2-3.3 메타학습을 통한 검색 개선</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">검색 전략 자동 선택</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">28.4 RAG와 다른 프롬프팅 기법의 결합</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">2-3.4 RAG와 다른 프롬프팅 기법의 결합</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rag-cot">RAG + CoT</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rag-react">RAG + ReAct</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">28.5 RAG의 모호성과 불확실성 처리</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">2-3.5 RAG의 모호성과 불확실성 처리</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">충돌하는 정보 처리</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">신뢰도 점수 부여</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">28.6 RAG의 대규모 지식 기반 확장</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">2-3.6 RAG의 대규모 지식 기반 확장</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scaling">Scaling 전략</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">28.7 RAG 연구의 미래 방향</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">28.8 요약</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">2-3.7 RAG 연구의 미래 방향</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">2-3.8 요약</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">핵심 논문</a></li>
 </ul>
 </li>
@@ -362,14 +362,14 @@
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="rag">
-<h1>28장: 고급 RAG<a class="headerlink" href="#rag" title="Link to this heading">#</a></h1>
+<h1>2-3장: 고급 RAG<a class="headerlink" href="#rag" title="Link to this heading">#</a></h1>
 <div class="tip admonition">
 <p class="admonition-title">핵심 요약</p>
 <p>고급 RAG는 기본 RAG의 한계를 극복하기 위해 <strong>다단계 검색, 적응형 검색, 메타학습</strong> 등
 정교한 기법을 적용하여 검색과 생성 품질을 크게 향상시킨다.</p>
 </div>
 <section id="id1">
-<h2>28.1 다단계 및 반복 검색 기법<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<h2>2-3.1 다단계 및 반복 검색 기법<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <section id="iterative-retrieval">
 <h3>Iterative Retrieval<a class="headerlink" href="#iterative-retrieval" title="Link to this heading">#</a></h3>
 <p>한 번의 검색으로 부족할 때, <strong>여러 라운드의 검색을 반복</strong>:</p>
@@ -431,7 +431,7 @@ Level 3: 관련 섹션의 구체적 단락 검색 → 최종 컨텍스트
 </section>
 </section>
 <section id="id2">
-<h2>28.2 컨텍스트와 과업에 기반한 적응형 검색<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<h2>2-3.2 컨텍스트와 과업에 기반한 적응형 검색<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <section id="self-rag-rag">
 <h3>Self-RAG (자기 반성적 RAG)<a class="headerlink" href="#self-rag-rag" title="Link to this heading">#</a></h3>
 <p>모델이 스스로 <strong>검색 필요성을 판단</strong>하고 <strong>검색 결과의 관련성을 평가</strong>:</p>
@@ -495,7 +495,7 @@ Level 3: 관련 섹션의 구체적 단락 검색 → 최종 컨텍스트
 </section>
 </section>
 <section id="id3">
-<h2>28.3 메타학습을 통한 검색 개선<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<h2>2-3.3 메타학습을 통한 검색 개선<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <section id="id4">
 <h3>검색 전략 자동 선택<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">MetaRetriever</span><span class="p">:</span>
@@ -519,7 +519,7 @@ Level 3: 관련 섹션의 구체적 단락 검색 → 최종 컨텍스트
 </section>
 </section>
 <section id="id5">
-<h2>28.4 RAG와 다른 프롬프팅 기법의 결합<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<h2>2-3.4 RAG와 다른 프롬프팅 기법의 결합<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
 <section id="rag-cot">
 <h3>RAG + CoT<a class="headerlink" href="#rag-cot" title="Link to this heading">#</a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">rag_cot_prompt</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
@@ -558,7 +558,7 @@ Level 3: 관련 섹션의 구체적 단락 검색 → 최종 컨텍스트
 </section>
 </section>
 <section id="id6">
-<h2>28.5 RAG의 모호성과 불확실성 처리<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<h2>2-3.5 RAG의 모호성과 불확실성 처리<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
 <section id="id7">
 <h3>충돌하는 정보 처리<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">conflict_prompt</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
@@ -594,7 +594,7 @@ Level 3: 관련 섹션의 구체적 단락 검색 → 최종 컨텍스트
 </section>
 </section>
 <section id="id9">
-<h2>28.6 RAG의 대규모 지식 기반 확장<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
+<h2>2-3.6 RAG의 대규모 지식 기반 확장<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
 <section id="scaling">
 <h3>Scaling 전략<a class="headerlink" href="#scaling" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -627,7 +627,7 @@ Level 3: 관련 섹션의 구체적 단락 검색 → 최종 컨텍스트
 </section>
 </section>
 <section id="id10">
-<h2>28.7 RAG 연구의 미래 방향<a class="headerlink" href="#id10" title="Link to this heading">#</a></h2>
+<h2>2-3.7 RAG 연구의 미래 방향<a class="headerlink" href="#id10" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><strong>Long-context RAG</strong>: 100K+ 토큰 윈도우에서의 RAG 최적화</p></li>
 <li><p><strong>Multimodal RAG</strong>: 이미지, 표, 차트를 포함한 검색 및 생성</p></li>
@@ -637,7 +637,7 @@ Level 3: 관련 섹션의 구체적 단락 검색 → 최종 컨텍스트
 </ul>
 </section>
 <section id="id11">
-<h2>28.8 요약<a class="headerlink" href="#id11" title="Link to this heading">#</a></h2>
+<h2>2-3.8 요약<a class="headerlink" href="#id11" title="Link to this heading">#</a></h2>
 <div class="important admonition">
 <p class="admonition-title">Chapter Summary</p>
 <ul class="simple">
@@ -695,7 +695,7 @@ Level 3: 관련 섹션의 구체적 단락 검색 → 최종 컨텍스트
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">이전</p>
-        <p class="prev-next-title">27장: 그래프 기반 RAG</p>
+        <p class="prev-next-title">2-2장: 그래프 기반 RAG</p>
       </div>
     </a>
     <a class="right-next"
@@ -703,7 +703,7 @@ Level 3: 관련 섹션의 구체적 단락 검색 → 최종 컨텍스트
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">다음</p>
-        <p class="prev-next-title">29장: RAG 시스템 평가</p>
+        <p class="prev-next-title">2-4장: RAG 시스템 평가</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -725,36 +725,36 @@ Level 3: 관련 섹션의 구체적 단락 검색 → 최종 컨텍스트
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">28.1 다단계 및 반복 검색 기법</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">2-3.1 다단계 및 반복 검색 기법</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iterative-retrieval">Iterative Retrieval</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recursive-retrieval">Recursive Retrieval</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">28.2 컨텍스트와 과업에 기반한 적응형 검색</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">2-3.2 컨텍스트와 과업에 기반한 적응형 검색</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#self-rag-rag">Self-RAG (자기 반성적 RAG)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#crag-corrective-rag">CRAG (Corrective RAG)</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">28.3 메타학습을 통한 검색 개선</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">2-3.3 메타학습을 통한 검색 개선</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">검색 전략 자동 선택</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">28.4 RAG와 다른 프롬프팅 기법의 결합</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">2-3.4 RAG와 다른 프롬프팅 기법의 결합</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rag-cot">RAG + CoT</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rag-react">RAG + ReAct</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">28.5 RAG의 모호성과 불확실성 처리</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">2-3.5 RAG의 모호성과 불확실성 처리</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">충돌하는 정보 처리</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">신뢰도 점수 부여</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">28.6 RAG의 대규모 지식 기반 확장</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">2-3.6 RAG의 대규모 지식 기반 확장</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scaling">Scaling 전략</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">28.7 RAG 연구의 미래 방향</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">28.8 요약</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">2-3.7 RAG 연구의 미래 방향</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">2-3.8 요약</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">핵심 논문</a></li>
 </ul>
 </li>

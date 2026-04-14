@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>26장: 검색 증강 생성(RAG) &#8212; LLM 디자인 패턴: 고급 프롬프트 엔지니어링 &amp; RAG</title>
+    <title>2-1장: 검색 증강 생성(RAG) &#8212; LLM 디자인 패턴: 고급 프롬프트 엔지니어링 &amp; RAG</title>
   
   
   
@@ -67,8 +67,8 @@
     <link rel="canonical" href="https://gisbi-kim.github.io/llm-design-patterns-ebook/chapters/ch26_rag.html" />
     <link rel="index" title="색인" href="../genindex.html" />
     <link rel="search" title="검색" href="../search.html" />
-    <link rel="next" title="27장: 그래프 기반 RAG" href="ch27_graph_rag.html" />
-    <link rel="prev" title="25장: 자동 다단계 추리와 도구 사용" href="ch25_multi_step_reasoning.html" />
+    <link rel="next" title="2-2장: 그래프 기반 RAG" href="ch27_graph_rag.html" />
+    <link rel="prev" title="1-6장: 자동 다단계 추리와 도구 사용" href="ch25_multi_step_reasoning.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="ko"/>
   <meta name="docsearch:version" content="" />
@@ -158,22 +158,22 @@
 </button></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
-        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 4: 고급 프롬프트 엔지니어링 기술</span></p>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 1: 고급 프롬프트 엔지니어링 기술</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="ch20_cot.html">20장: 사고 연쇄(Chain-of-Thought) 프롬프팅</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch21_tot.html">21장: 사고 트리(Tree-of-Thoughts) 프롬프팅</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch22_react.html">22장: 추리 및 실행(ReAct)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch23_rewoo.html">23장: 무관찰 추리(ReWOO)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch24_reflection.html">24장: 반성 기법(Reflection)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch25_multi_step_reasoning.html">25장: 자동 다단계 추리와 도구 사용</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch20_cot.html">1-1장: 사고 연쇄(Chain-of-Thought) 프롬프팅</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch21_tot.html">1-2장: 사고 트리(Tree-of-Thoughts) 프롬프팅</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch22_react.html">1-3장: 추리 및 실행(ReAct)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch23_rewoo.html">1-4장: 무관찰 추리(ReWOO)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch24_reflection.html">1-5장: 반성 기법(Reflection)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch25_multi_step_reasoning.html">1-6장: 자동 다단계 추리와 도구 사용</a></li>
 </ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 5: 검색 및 지식 통합</span></p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Part 2: 검색 및 지식 통합</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">26장: 검색 증강 생성(RAG)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch27_graph_rag.html">27장: 그래프 기반 RAG</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch28_advanced_rag.html">28장: 고급 RAG</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch29_rag_evaluation.html">29장: RAG 시스템 평가</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ch30_agentic_patterns.html">30장: 에이전틱 패턴</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">2-1장: 검색 증강 생성(RAG)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch27_graph_rag.html">2-2장: 그래프 기반 RAG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch28_advanced_rag.html">2-3장: 고급 RAG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch29_rag_evaluation.html">2-4장: RAG 시스템 평가</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch30_agentic_patterns.html">2-5장: 에이전틱 패턴</a></li>
 </ul>
 
     </div>
@@ -309,7 +309,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>26장: 검색 증강 생성(RAG)</h1>
+    <h1>2-1장: 검색 증강 생성(RAG)</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -319,38 +319,38 @@
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">26.1 간단한 RAG 시스템 구축</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">2-1.1 간단한 RAG 시스템 구축</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">RAG의 기본 구조</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#langchain">기본 구현 (LangChain)</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">26.2 검색을 위한 임베딩과 색인 기법</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#embedding">26.2.1 임베딩(Embedding)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">2-1.2 검색을 위한 임베딩과 색인 기법</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#embedding">2-1.2.1 임베딩(Embedding)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">주요 임베딩 모델 비교</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#indexing">26.2.2 색인(Indexing)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#indexing">2-1.2.2 색인(Indexing)</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#flat-index-brute-force">Flat Index (brute-force)</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ivf-inverted-file-index">IVF (Inverted File Index)</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hnsw-hierarchical-navigable-small-world">HNSW (Hierarchical Navigable Small World)</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">색인 방법 비교</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">26.2.3 임베딩, 색인, 검색 시연</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">2-1.2.3 임베딩, 색인, 검색 시연</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">26.3 검색 질의 작성 전략</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">2-1.3 검색 질의 작성 전략</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#query-transformation">Query Transformation 기법</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#llm">26.4 검색된 정보를 LLM 생성과 통합하기</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#llm">2-1.4 검색된 정보를 LLM 생성과 통합하기</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#context-compression">컨텍스트 압축(Context Compression)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#citation">출처 표시(Citation)</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">26.5 RAG의 도전 과제와 발전 방향</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">2-1.5 RAG의 도전 과제와 발전 방향</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">주요 도전 과제</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">26.6 요약</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">2-1.6 요약</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">핵심 논문</a></li>
 </ul>
 </li>
@@ -366,14 +366,14 @@
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="rag">
-<h1>26장: 검색 증강 생성(RAG)<a class="headerlink" href="#rag" title="Link to this heading">#</a></h1>
+<h1>2-1장: 검색 증강 생성(RAG)<a class="headerlink" href="#rag" title="Link to this heading">#</a></h1>
 <div class="tip admonition">
 <p class="admonition-title">핵심 요약</p>
 <p>RAG(Retrieval-Augmented Generation)는 LLM의 지식을 <strong>외부 문서 검색으로 보강</strong>하여,
 최신 정보 반영과 환각(hallucination) 감소를 달성하는 핵심 아키텍처 패턴이다.</p>
 </div>
 <section id="id1">
-<h2>26.1 간단한 RAG 시스템 구축<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<h2>2-1.1 간단한 RAG 시스템 구축<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <section id="id2">
 <h3>RAG의 기본 구조<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>[사용자 질문]
@@ -437,9 +437,9 @@
 </section>
 </section>
 <section id="id3">
-<h2>26.2 검색을 위한 임베딩과 색인 기법<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<h2>2-1.2 검색을 위한 임베딩과 색인 기법<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <section id="embedding">
-<h3>26.2.1 임베딩(Embedding)<a class="headerlink" href="#embedding" title="Link to this heading">#</a></h3>
+<h3>2-1.2.1 임베딩(Embedding)<a class="headerlink" href="#embedding" title="Link to this heading">#</a></h3>
 <p>텍스트를 고차원 벡터 공간에 매핑하여 의미적 유사도를 계산할 수 있게 한다.</p>
 <div class="math notranslate nohighlight">
 \[
@@ -487,7 +487,7 @@
 </div>
 </section>
 <section id="indexing">
-<h3>26.2.2 색인(Indexing)<a class="headerlink" href="#indexing" title="Link to this heading">#</a></h3>
+<h3>2-1.2.2 색인(Indexing)<a class="headerlink" href="#indexing" title="Link to this heading">#</a></h3>
 <section id="flat-index-brute-force">
 <h4>Flat Index (brute-force)<a class="headerlink" href="#flat-index-brute-force" title="Link to this heading">#</a></h4>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># 정확하지만 느림 - 소규모 데이터에 적합</span>
@@ -556,7 +556,7 @@
 </div>
 </section>
 <section id="id6">
-<h3>26.2.3 임베딩, 색인, 검색 시연<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<h3>2-1.2.3 임베딩, 색인, 검색 시연<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">faiss</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sentence_transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">SentenceTransformer</span>
@@ -589,7 +589,7 @@
 </section>
 </section>
 <section id="id7">
-<h2>26.3 검색 질의 작성 전략<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
+<h2>2-1.3 검색 질의 작성 전략<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
 <section id="query-transformation">
 <h3>Query Transformation 기법<a class="headerlink" href="#query-transformation" title="Link to this heading">#</a></h3>
 <ol class="arabic simple">
@@ -628,7 +628,7 @@
 </section>
 </section>
 <section id="llm">
-<h2>26.4 검색된 정보를 LLM 생성과 통합하기<a class="headerlink" href="#llm" title="Link to this heading">#</a></h2>
+<h2>2-1.4 검색된 정보를 LLM 생성과 통합하기<a class="headerlink" href="#llm" title="Link to this heading">#</a></h2>
 <section id="context-compression">
 <h3>컨텍스트 압축(Context Compression)<a class="headerlink" href="#context-compression" title="Link to this heading">#</a></h3>
 <p>검색된 문서에서 질문과 관련된 부분만 추출:</p>
@@ -661,7 +661,7 @@
 </section>
 </section>
 <section id="id8">
-<h2>26.5 RAG의 도전 과제와 발전 방향<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
+<h2>2-1.5 RAG의 도전 과제와 발전 방향<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
 <section id="id9">
 <h3>주요 도전 과제<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -698,7 +698,7 @@
 </section>
 </section>
 <section id="id10">
-<h2>26.6 요약<a class="headerlink" href="#id10" title="Link to this heading">#</a></h2>
+<h2>2-1.6 요약<a class="headerlink" href="#id10" title="Link to this heading">#</a></h2>
 <div class="important admonition">
 <p class="admonition-title">Chapter Summary</p>
 <ul class="simple">
@@ -755,7 +755,7 @@
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">이전</p>
-        <p class="prev-next-title">25장: 자동 다단계 추리와 도구 사용</p>
+        <p class="prev-next-title">1-6장: 자동 다단계 추리와 도구 사용</p>
       </div>
     </a>
     <a class="right-next"
@@ -763,7 +763,7 @@
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">다음</p>
-        <p class="prev-next-title">27장: 그래프 기반 RAG</p>
+        <p class="prev-next-title">2-2장: 그래프 기반 RAG</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -785,38 +785,38 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">26.1 간단한 RAG 시스템 구축</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">2-1.1 간단한 RAG 시스템 구축</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">RAG의 기본 구조</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#langchain">기본 구현 (LangChain)</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">26.2 검색을 위한 임베딩과 색인 기법</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#embedding">26.2.1 임베딩(Embedding)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">2-1.2 검색을 위한 임베딩과 색인 기법</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#embedding">2-1.2.1 임베딩(Embedding)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">주요 임베딩 모델 비교</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#indexing">26.2.2 색인(Indexing)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#indexing">2-1.2.2 색인(Indexing)</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#flat-index-brute-force">Flat Index (brute-force)</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ivf-inverted-file-index">IVF (Inverted File Index)</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hnsw-hierarchical-navigable-small-world">HNSW (Hierarchical Navigable Small World)</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">색인 방법 비교</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">26.2.3 임베딩, 색인, 검색 시연</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">2-1.2.3 임베딩, 색인, 검색 시연</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">26.3 검색 질의 작성 전략</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">2-1.3 검색 질의 작성 전략</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#query-transformation">Query Transformation 기법</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#llm">26.4 검색된 정보를 LLM 생성과 통합하기</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#llm">2-1.4 검색된 정보를 LLM 생성과 통합하기</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#context-compression">컨텍스트 압축(Context Compression)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#citation">출처 표시(Citation)</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">26.5 RAG의 도전 과제와 발전 방향</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">2-1.5 RAG의 도전 과제와 발전 방향</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">주요 도전 과제</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">26.6 요약</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">2-1.6 요약</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">핵심 논문</a></li>
 </ul>
 </li>
