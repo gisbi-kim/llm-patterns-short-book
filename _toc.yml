@@ -1,0 +1,20 @@
+format: jb-book
+root: intro
+
+parts:
+  - caption: "Part 4: 고급 프롬프트 엔지니어링 기술"
+    chapters:
+      - file: chapters/ch20_cot
+      - file: chapters/ch21_tot
+      - file: chapters/ch22_react
+      - file: chapters/ch23_rewoo
+      - file: chapters/ch24_reflection
+      - file: chapters/ch25_multi_step_reasoning
+
+  - caption: "Part 5: 검색 및 지식 통합"
+    chapters:
+      - file: chapters/ch26_rag
+      - file: chapters/ch27_graph_rag
+      - file: chapters/ch28_advanced_rag
+      - file: chapters/ch29_rag_evaluation
+      - file: chapters/ch30_agentic_patterns

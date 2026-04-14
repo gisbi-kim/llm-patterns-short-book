@@ -1,0 +1,39 @@
+# Book settings
+title: "LLM 디자인 패턴: 고급 프롬프트 엔지니어링 & RAG"
+author: "Study Notes by gisbi-kim"
+copyright: "2026"
+logo: ""
+
+execute:
+  execute_notebooks: "off"
+
+parse:
+  myst_enable_extensions:
+    - amsmath
+    - colon_fence
+    - deflist
+    - dollarmath
+    - html_admonition
+    - html_image
+    - linkify
+    - replacements
+    - smartquotes
+    - substitution
+    - tasklist
+
+html:
+  use_issues_button: false
+  use_repository_button: true
+  use_edit_page_button: false
+  home_page_in_navbar: true
+  baseurl: "https://gisbi-kim.github.io/llm-design-patterns-ebook/"
+
+repository:
+  url: "https://github.com/gisbi-kim/llm-design-patterns-ebook"
+  branch: main
+
+sphinx:
+  config:
+    language: ko
+    html_theme_options:
+      navigation_with_keys: true
